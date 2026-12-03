@@ -882,7 +882,21 @@ body.present.idle{cursor:none}
   const seqOf = (i) => seq.findIndex((x) => x.p === i);
   let presenting = false, pos = 0, hold = false, idle = 0;
 
+  /* Slide titles stay on one line: shrink a long title step by step down to a floor (phones may still wrap) */
+  function fitTitles() {
+    parts.forEach((p) => {
+      const h = p.querySelector('.ph-h h1');
+      if (!h || h.classList.contains('team')) return;
+      h.style.fontSize = '';
+      if (!h.offsetHeight || (!presenting && innerWidth < 641)) return;
+      let size = parseFloat(getComputedStyle(h).fontSize);
+      const floor = presenting ? 28 : 21, oneLine = () => h.offsetHeight <= size * 1.2 * 1.35;
+      while (!oneLine() && size > floor) { size -= 1; h.style.fontSize = size + 'px'; }
+    });
+  }
+
   function fit() {
+    fitTitles();
     parts.forEach((p) => { if (!presenting || p !== parts[cur]) { p.style.zoom = ''; delete p.dataset.no; const b = p.querySelector('.fb'); b.style.zoom = ''; b.style.width = ''; b.style.marginTop = ''; } });
     divider.style.zoom = '';
     if (!presenting) return;
