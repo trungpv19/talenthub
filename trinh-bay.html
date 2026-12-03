@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trình bày dự án TalentHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Project presentation for TalentHub: 8 sections in a vertical menu, one slide-like part at a time.
    Outline and text follow the team's "Khung Website" sheet (v2); market numbers come from the report
    "Nhu cầu thị trường 2023–2025". The page scrolls top to bottom; present mode shows one 16:9 slide at a time.
-   THEME follows the team's TopCV slide template (1806_Template Presentation): Arial, dark navy canvas with a green
-   glow and faint chevron, green #00DD64 titles and big section numbers with halftone dots, white cards with a green
-   edge and green number blocks. Dark tokens apply to the canvas; .card and friends reset to light tokens. */
+   THEME follows the Neurovia reference the owner picked (2026-12-03); see the theme block below. */
 :root{color-scheme:light;--bg:#F8FAFC;--surface:#FFFFFF;--sunken:#F1F5F9;--line:#E2E8F0;--line-strong:#CBD5E1;--fg:#0F172A;--fg-2:#475569;--fg-3:#64748B;--accent:#00B14F;--accent-hover:#009643;--accent-soft:#EAF8F0;--accent-text:#00873D;--uv:#0284C7;--uv-soft:#E0F2FE;--warn:#B45309;--warn-soft:#FEF3C7;--danger:#B91C1C;--r:8px;--r-lg:12px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -120,8 +120,8 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 .opt>div{padding:10px 12px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--fg-2)}
 .opt b{color:var(--fg)}
 .shot-l{display:grid;gap:20px;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);align-items:start}
-.shot{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -12px rgba(15,23,42,.18)}
-.shot::after{content:"";position:absolute;inset:auto 0 0;height:48px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+.shot{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0B0910;box-shadow:0 26px 50px -28px rgba(0,0,0,.95)}
+.shot::after{content:none}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;border-radius:var(--r);border:1px solid #A7DFBE;background:var(--surface);color:var(--accent-text);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
@@ -142,7 +142,7 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 .note .badge{background:var(--surface);flex:none}
 .b-hi{background:#FEE2E2;color:var(--danger)}
 /* Market data: stat units, source lines, bar and column charts (green = highlighted value, slate = the rest) */
-.stat-v.hl{color:#00873D}
+.stat-v.hl{color:var(--accent-text)}
 .src-n{margin:14px 0 0;font-size:12.5px;color:var(--fg-3)}
 .g21{display:grid;gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr)}
 .g21>.stack{grid-auto-rows:1fr}
@@ -151,17 +151,17 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 .bar-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) 64px;align-items:center;gap:12px;font-size:14px;color:var(--fg-2)}
 .bar-r small{color:var(--fg-3);font-size:12px}
 .bar-t{height:14px;border-radius:4px;background:var(--sunken);overflow:hidden}
-.bar-t i{display:block;height:100%;width:var(--w);border-radius:0 4px 4px 0;background:#334155}
-.bar-r.hl .bar-t i{background:#00873D}
+.bar-t i{display:block;height:100%;width:var(--w);border-radius:0 4px 4px 0;background:rgba(255,255,255,.34)}
+.bar-r.hl .bar-t i{background:var(--grad)}
 .bar-r b{color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
 .lc{display:block;width:100%;height:auto}
-.lc text{font:12px Arial,Helvetica,sans-serif;fill:#64748B}
-.lc .v text{font-size:13px;font-weight:700;fill:#0F172A}
+.lc text{font:12px var(--font);fill:rgba(255,255,255,.55)}
+.lc .v text{font-size:13px;font-weight:700;fill:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:13px;color:var(--fg-2)}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .rank>div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:14px 20px;border-bottom:1px solid var(--line)}
 .rank>div:last-child{border-bottom:0}
-.rank .rn{font-size:34px;font-weight:700;line-height:1;color:#00B14F}
+.rank .rn{font-size:34px;font-weight:700;line-height:1}
 .rank b{display:block;color:var(--fg);font-size:16px}
 .rank p{margin:2px 0 0;color:var(--fg-2);font-size:14px}
 .tag-ok{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
@@ -172,36 +172,62 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 @media(max-width:640px){.bar-r{grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px}.bar-r>span:first-child{grid-column:1/-1}}
 .b-block{background:var(--danger);color:#fff}
 
-/* ---- TopCV template theme ---- */
-:root{color-scheme:dark;--fg:#FFFFFF;--fg-2:#CBD5E1;--fg-3:#94A3B8;--line:rgba(255,255,255,.14);--line-strong:rgba(255,255,255,.3);--surface:rgba(255,255,255,.06);--sunken:rgba(255,255,255,.09);--bg:rgba(255,255,255,.04);--accent-soft:rgba(0,221,100,.14);--accent-text:#00DD64;--navy:#212F3F;--brand-2:#00DD64}
-.card,.tile,.shot,.pain>div,.opt>div,.note{--fg:#0F172A;--fg-2:#475569;--fg-3:#64748B;--line:#E2E8F0;--line-strong:#CBD5E1;--surface:#FFFFFF;--sunken:#F1F5F9;--bg:#F8FAFC;--accent-soft:#EAF8F0;--accent-text:#00873D;color:var(--fg)}
-body{font-family:Arial,Helvetica,sans-serif;background:#1F2A3A;min-height:100vh;min-height:100dvh}
-body::before{background:#1F2A3A}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M520 -120 L1180 450 L520 1020 L860 1020 L1520 450 L860 -120 Z' fill='%23ffffff' fill-opacity='.035' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(1100px 680px at 0% 100%,rgba(0,177,79,.5),transparent 62%),radial-gradient(800px 520px at 100% 100%,rgba(0,177,79,.18),transparent 60%),linear-gradient(160deg,#2A2741 0%,#1F2A3A 48%,#183832 100%)}
-.topnav{background:rgba(25,32,46,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.08)}
-.part h1{color:var(--brand-2);font-weight:700;letter-spacing:-.01em}
-h2,h3,.stat-v{font-weight:700}
-.card h2{color:var(--navy)}
-.card h3,.tile b{color:#00B14F}
-.card{border-color:rgba(0,177,79,.55);box-shadow:0 14px 34px -16px rgba(0,0,0,.6)}
-.num{background:#00B14F;color:#fff;border-radius:6px;font-weight:700}
-.btn{border-color:rgba(0,221,100,.45)}
-.btn-primary{color:#fff}
-.mi.on .mi-n,.eyebrow b{color:var(--brand-2)}
+/* ---- Neurovia-style theme (owner 2026-12-03): near-black canvas with a violet glow top right and an orange
+   glow bottom left, dark glass cards with a thin violet→orange gradient edge, white titles with the part before
+   the colon in gradient text, pill buttons (gradient primary, hairline outline), Be Vietnam Pro (a geometric sans
+   like the reference's Sora, but with full Vietnamese glyphs). One accent pair only: orange #F26B2A, violet #9B5CFF. ---- */
+:root{color-scheme:dark;--font:"Be Vietnam Pro",Arial,Helvetica,sans-serif;
+  --fg:#FFFFFF;--fg-2:rgba(255,255,255,.74);--fg-3:rgba(255,255,255,.52);
+  --line:rgba(255,255,255,.1);--line-strong:rgba(255,255,255,.24);
+  --surface:rgba(255,255,255,.04);--sunken:rgba(255,255,255,.07);--bg:rgba(255,255,255,.03);
+  --accent:#F26B2A;--accent-hover:#FF7E40;--accent-soft:rgba(242,107,42,.14);--accent-text:#FF8A4C;
+  --violet:#9B5CFF;--uv:#9B5CFF;--uv-soft:rgba(155,92,255,.16);--warn:#FBBF24;--warn-soft:rgba(251,191,36,.12);--danger:#F87171;
+  --grad:linear-gradient(90deg,#FA500A 0%,#6207BC 100%);
+  --card:#0B0910;--r:10px;--r-lg:20px;
+  --canvas:radial-gradient(900px 620px at 100% 0%,rgba(98,7,188,.34),transparent 62%),radial-gradient(900px 640px at 0% 100%,rgba(250,80,10,.2),transparent 62%),radial-gradient(700px 500px at 55% 55%,rgba(98,7,188,.08),transparent 70%),#050409}
+body{font-family:var(--font);background:#050409;color:var(--fg);min-height:100vh;min-height:100dvh}
+body::before{background:#050409}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--canvas)}
+.topnav{background:rgba(8,6,12,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.08)}
+.logo{background:var(--grad);border-radius:50%}
+.brand .app{border-left-color:var(--line)}
+/* Gradient text: eyebrow number, section numbers, menu number, title prefix, highlighted values */
+.hero-n,.dv-n{align-self:flex-start;width:fit-content}
+.gt,.eyebrow b,.mi.on .mi-n,.hero-n,.dv-n,.rank .rn{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.part h1{color:#fff;font-weight:600;letter-spacing:-.02em}
+h2,h3,.stat-v{font-weight:600}
+/* Cards: dark glass with a 1px violet→orange edge and a faint violet glow in the top-left corner */
+.card{border:1px solid transparent;border-radius:var(--r-lg);background:radial-gradient(560px 240px at 0% 0%,rgba(98,7,188,.18),transparent 70%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,rgba(124,58,237,.8),rgba(255,255,255,.07) 45%,rgba(250,80,10,.7)) border-box;box-shadow:0 26px 50px -30px rgba(0,0,0,.95)}
+.card h3,.tile b{color:var(--accent-text)}
+.tile,.pain>div,.opt>div{background:rgba(255,255,255,.035);border-color:var(--line);border-radius:14px}
+.tile.focus{border-color:rgba(242,107,42,.5);background:var(--accent-soft)}
+.num{background:var(--grad);color:#fff;font-weight:700}
+.btn{height:40px;padding:0 20px;border-radius:40px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:500 14px var(--font)}
+.btn:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4)}
+.btn-primary{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+.btn-primary:hover{background:var(--grad);border-color:transparent;filter:brightness(1.12)}
+.mi:hover,.si:hover{background:rgba(255,255,255,.05)}
+.mi.on{background:rgba(255,255,255,.06);color:#fff}
+.si.on{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
+.sub{border-left-color:var(--line)}
+.note{background:var(--accent-soft);color:var(--fg-2)}.note b{color:#fff}
+.b-uv{background:var(--uv-soft);color:#C4A3FF}.b-ph{color:var(--warn)}.b-hi{background:rgba(248,113,113,.15);color:#FCA5A5}
+.tbl th{background:rgba(255,255,255,.03)}
 /* Team notes anywhere: one floating "Ghi chú" button opens claude.ai's own comment composer on selected text,
    or arms a pick mode where the next click anchors the note to whatever was clicked. Shown only where the
    comments capability resolves (the claude.ai artifact view), never in present mode. */
 .ph-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .note-fab{position:fixed;right:20px;bottom:20px;z-index:45;display:none;height:44px;padding:0 18px;border-radius:999px;box-shadow:0 10px 28px -8px rgba(0,0,0,.6)}
 body.can-comment:not(.present) .note-fab{display:inline-flex}
-.note-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:45;display:none;padding:8px 14px;border-radius:10px;background:#0B1018;border:1px solid rgba(255,255,255,.15);color:#E2E8F0;font-size:13.5px}
+.note-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:45;display:none;padding:8px 14px;border-radius:10px;background:#0B0910;border:1px solid rgba(255,255,255,.15);color:#E2E8F0;font-size:13.5px}
 body.note-pick .note-tip{display:block}
 body.note-pick main{cursor:crosshair}
-body.note-pick main *:hover{outline:2px dashed #00DD64;outline-offset:2px}
+body.note-pick main *:hover{outline:2px dashed var(--accent-text);outline-offset:2px}
 @media(max-width:640px){.note-fab{right:12px;bottom:12px}}
 /* Numbered main points (competitor traits): one green number per point so the three read as siblings */
 .pt-h{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.pt-n{flex:none;width:36px;height:36px;border-radius:10px;background:#00B14F;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:700}
+.pt-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:700}
 .pt .pt-h h2{font-size:18px;line-height:1.35}
 .pt-b{margin:0;padding:16px 20px;color:var(--fg-2)}
 .g2>.pt .pt-h{min-height:84px}
@@ -209,50 +235,51 @@ body.note-pick main *:hover{outline:2px dashed #00DD64;outline-offset:2px}
 .mx-l{display:grid;gap:16px;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);align-items:start}
 .mx-card{padding:16px 16px 14px}
 .mx{width:100%;min-width:620px;table-layout:fixed;border-collapse:separate;border-spacing:4px;font-size:13.5px;line-height:1.35}
-.mx thead th{background:#212F3F;color:#fff;font-weight:700;padding:8px 10px;border-radius:5px;text-align:center}
+.mx thead th{background:rgba(255,255,255,.09);color:#fff;font-weight:700;padding:8px 10px;border-radius:5px;text-align:center}
 .mx thead th:first-child{text-align:left;width:24%}
-.mx tbody th{text-align:left;padding:8px 10px;border-radius:5px;background:var(--bg);color:var(--fg);font-weight:700}
+.mx tbody th{text-align:left;padding:8px 10px;border-radius:5px;background:rgba(255,255,255,.05);color:var(--fg);font-weight:700}
 .mx tbody th small{display:block;font-weight:400;color:var(--fg-3)}
-.mx td{padding:8px;border-radius:5px;background:#EEF1F4;text-align:center;color:var(--fg-2)}
+.mx td{padding:8px;border-radius:5px;background:rgba(255,255,255,.035);text-align:center;color:var(--fg-2)}
 .mx td b{display:block;color:var(--fg)}
-.mx td.p1{background:#00873D;color:#fff}.mx td.p2{background:#2E62B0;color:#fff}.mx td.p1 b,.mx td.p2 b{color:#fff}
+.mx td.p1{background:#C2410C;color:#fff}.mx td.p2{background:#6D28D9;color:#fff}.mx td.p1 b,.mx td.p2 b{color:#fff}
 .mx td.na{color:var(--fg-3)}.mx td i{color:var(--fg-3)}
 .mx-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 4px 0;font-size:13px;color:var(--fg-2)}
 .mx-key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
-.mx-key .k1{background:#00873D}.mx-key .k2{background:#2E62B0}.mx-key .k0{background:#EEF1F4;box-shadow:inset 0 0 0 1px #CBD5E1}
+.mx-key .k1{background:#C2410C}.mx-key .k2{background:#6D28D9}.mx-key .k0{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line-strong)}
 .gd{padding:16px 20px}
-.gd-k{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:#00873D}.gd2 .gd-k{background:#2E62B0}
+.gd-k{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:#C2410C}.gd2 .gd-k{background:#6D28D9}
 .gd h3{margin:10px 0 6px;color:var(--fg);font-size:16px}.gd ul.dl{margin-bottom:6px}
-@media(max-width:1100px){.mx-l{grid-template-columns:minmax(0,1fr)}}
-/* Section 02 charts: donut, progress bar and vertical columns (one green hue, darker = newer; dashed = estimate) */
+/* Page view: the matrix needs the full column width (wider webfont), so the phase cards drop below it */
+@media(max-width:1600px){body:not(.present) .mx-l{grid-template-columns:minmax(0,1fr)}}
+/* Section 02 charts: donut, progress bar and vertical columns (violet → orange along the theme gradient, orange = newest; dashed = estimate) */
 .dn-b{display:flex;flex-direction:column;align-items:center;text-align:center}
 .donut{width:min(240px,100%);height:auto}
-.donut .dn-v{font:700 34px Arial,Helvetica,sans-serif;fill:#00873D}.donut .dn-l{font:700 13px Arial,Helvetica,sans-serif;fill:#0F172A}
+.donut .dn-v{font:700 34px var(--font);fill:#fff}.donut .dn-l{font:600 13px var(--font);fill:rgba(255,255,255,.74)}
 .dn-c{margin:6px 0 0;font-size:13px;color:var(--fg-3)}
-.fn{margin:12px 0 0;font-size:13.5px;font-style:italic;color:var(--fg-2);text-align:left}.fn.on-dark{margin:0;color:#CBD5E1}
-.bar-t.pb{display:block;height:16px;margin:10px 0 8px;border-radius:8px}.bar-t.pb i{background:#00873D;border-radius:8px}
+.fn{margin:12px 0 0;font-size:13.5px;font-style:italic;color:var(--fg-2);text-align:left}.fn.on-dark{margin:0;color:var(--fg-2)}
+.bar-t.pb{display:block;height:16px;margin:10px 0 8px;border-radius:8px}.bar-t.pb i{background:var(--grad);border-radius:8px}
 .pb-l{margin:0;font-weight:700;color:var(--fg)}
-.vc{display:flex;align-items:flex-end;gap:24px;height:200px;padding:0 12px;border-bottom:2px solid #CBD5E1}
+.vc{display:flex;align-items:flex-end;gap:24px;height:200px;padding:0 12px;border-bottom:2px solid rgba(255,255,255,.22)}
 .vc>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
-.vc b{font-size:19px;color:var(--fg);font-variant-numeric:tabular-nums}.vc b.hl{color:#00873D}
+.vc b{font-size:19px;color:var(--fg);font-variant-numeric:tabular-nums}.vc b.hl{color:var(--accent-text)}
 .vc i{display:block;width:100%;max-width:120px;height:calc((100% - 34px) * var(--h));border-radius:4px 4px 0 0}
-.vc .s1{background:#A7D7B8}.vc .s2{background:#4CAF7A}.vc .s3{background:#00873D}
-.vc .est{background:rgba(0,135,61,.55);border:2px dashed #00873D;border-bottom:0}
+.vc .s1{background:#4C2A85}.vc .s2{background:#9A3A8C}.vc .s3{background:#F26B2A}
+.vc .est{background:rgba(242,107,42,.34);border:2px dashed #F26B2A;border-bottom:0}
 .vc-x{display:flex;gap:24px;padding:8px 12px 0}.vc-x span{flex:1;text-align:center;font-size:13.5px;color:var(--fg-2)}.vc-x b{color:var(--fg)}
 .call-h{margin:0 0 4px;color:var(--fg)!important;font-size:16px}
 /* Section poster: the present-mode divider slide in miniature, opening each section on the page */
-.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;margin:0 0 28px;padding:52px 32px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -22px rgba(0,0,0,.75);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M520 -120 L1180 450 L520 1020 L860 1020 L1520 450 L860 -120 Z' fill='%23ffffff' fill-opacity='.035' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(900px 560px at 0% 100%,rgba(0,177,79,.5),transparent 62%),radial-gradient(700px 460px at 100% 100%,rgba(0,177,79,.18),transparent 60%),linear-gradient(160deg,#2A2741 0%,#1F2A3A 48%,#183832 100%)}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;margin:0 0 28px;padding:52px 32px 22px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.12);box-shadow:0 26px 50px -28px rgba(0,0,0,.95);background:var(--canvas)}
 .hero-b{position:absolute;top:18px;left:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff}
 .hero-b .logo{width:22px;height:22px;border-radius:6px;font-size:10px}
-.hero-n{font-size:72px;font-weight:700;line-height:.9;color:var(--brand-2);letter-spacing:-.03em;position:relative}
+.hero-n{font-size:72px;font-weight:700;line-height:1;letter-spacing:-.03em;position:relative}
 .hero-t{margin-top:6px;font-size:24px;font-weight:700;color:#fff;position:relative;line-height:1.25;text-wrap:balance;max-width:24ch}
 .hero-l{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;position:relative;max-width:640px}
-.hero-l li{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#CBD5E1;font-size:12.5px}
+.hero-l li{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--fg-2);font-size:12.5px}
 .hero svg{position:absolute;right:16px;top:0;height:100%;width:auto}
 .team small,.team-n small,.dv-team small{display:block;font-weight:600;letter-spacing:0}
 .part h1.team{font-size:40px;line-height:1.1;letter-spacing:.02em}.team small{font-size:.55em;color:#fff;margin-top:6px}
 .team-n{font-size:20px;font-weight:700;letter-spacing:.03em;color:var(--fg);line-height:1.2}.team-n small{font-size:15px;color:var(--fg-2)}
-.dv-team{padding-left:10px;border-left:1px solid rgba(255,255,255,.25);font-weight:700;letter-spacing:.03em;color:#fff;line-height:1.15}.dv-team small{font-size:.8em;color:#CBD5E1}
+.dv-team{padding-left:10px;border-left:1px solid rgba(255,255,255,.25);font-weight:700;letter-spacing:.03em;color:#fff;line-height:1.15}.dv-team small{font-size:.8em;color:var(--fg-2)}
 body:not(.present) .hero+.ph-h .eyebrow{display:none}
 @media(max-width:640px){.hero{min-height:200px;padding:52px 20px 20px}.hero-b{left:20px}.hero-n{font-size:64px}.hero-t{font-size:21px}.hero svg{opacity:.35}}
 
@@ -263,9 +290,9 @@ body:not(.present) .hero+.ph-h .eyebrow{display:none}
    layout never changes with window size or orientation. Content too tall for the frame shrinks inside it (.fit). */
 body.present .topnav,body.present .menu,body.present .hero{display:none}
 body.present .shell{display:block;max-width:none;padding:0;margin:0}
-body.present main{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#0B1018}
+body.present main{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#000}
 .divider{display:none}
-body.present .part.on,body.present.on-divider .divider{display:block;position:relative;width:1440px;height:810px;padding:52px 72px 56px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M520 -120 L1180 450 L520 1020 L860 1020 L1520 450 L860 -120 Z' fill='%23ffffff' fill-opacity='.035' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(900px 560px at 0% 100%,rgba(0,177,79,.5),transparent 62%),radial-gradient(700px 460px at 100% 100%,rgba(0,177,79,.18),transparent 60%),linear-gradient(160deg,#2A2741 0%,#1F2A3A 48%,#183832 100%)}
+body.present .part.on,body.present.on-divider .divider{display:block;position:relative;width:1440px;height:810px;padding:52px 72px 56px;overflow:hidden;background:var(--canvas)}
 body.present.on-divider .part.on{display:none}
 body.present.on-divider .divider{animation:in .25s ease-out}
 body.present .part.on::after,body.present .divider::after{content:attr(data-no);position:absolute;right:36px;bottom:20px;font-size:13px;color:rgba(255,255,255,.4)}
@@ -298,14 +325,14 @@ body.present .part.on .fb{margin:0 0 auto;flex:none}
 @media(max-height:500px){body.present #pbar{right:8px;bottom:8px;padding:2px}body.present .pbar button{height:28px;min-width:28px;padding:0 8px;font-size:12px}body.present .pbar .pc{font-size:11px}}
 .dv-b{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#fff}
 
-.dv-n{margin-top:150px;font-size:200px;font-weight:700;line-height:.85;letter-spacing:-.04em;color:var(--brand-2);position:relative}
+.dv-n{margin-top:150px;font-size:200px;font-weight:700;line-height:1;letter-spacing:-.04em;position:relative}
 .dv-t{margin-top:20px;max-width:21ch;text-wrap:balance;font-size:46px;font-weight:700;line-height:1.15;color:#fff;position:relative}
 .dv-l{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:780px;position:relative}
-.dv-l li{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#CBD5E1;font-size:15px}
+.dv-l li{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--fg-2);font-size:15px}
 .divider svg{position:absolute;right:60px;top:0;height:100%;width:auto}
-body.present .pbar{display:flex;align-items:center;gap:4px;position:fixed;right:16px;bottom:16px;z-index:60;padding:4px;border-radius:10px;background:rgba(20,26,38,.82);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.35;transition:opacity .2s}
+body.present .pbar{display:flex;align-items:center;gap:4px;position:fixed;right:16px;bottom:16px;z-index:60;padding:4px;border-radius:10px;background:rgba(11,9,16,.84);border:1px solid rgba(255,255,255,.12);border-radius:40px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.35;transition:opacity .2s}
 body.present .pbar:hover,body.present .pbar:focus-within,body.present.awake .pbar{opacity:1}
-.pbar button{height:34px;min-width:34px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#fff;font:600 13px Arial,Helvetica,sans-serif;cursor:pointer}
+.pbar button{height:34px;min-width:34px;padding:0 10px;border:0;border-radius:20px;background:transparent;color:#fff;font:600 13px var(--font);cursor:pointer}
 .pbar button:hover{background:rgba(255,255,255,.12)}
 .pbar .pc{padding:0 8px;color:#CBD5E1;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 body.present{cursor:default}
@@ -373,8 +400,9 @@ body.present.idle{cursor:none}
         <section class="card"><div class="card-h"><h2>Tỷ trọng lao động phi chính thức*</h2></div>
           <div class="card-b dn-b">
             <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="61,5% lao động có việc làm là phi chính thức, tức 32,4 triệu người, 9 tháng 2026">
-              <circle cx="100" cy="100" r="80" fill="none" stroke="#E2E8F0" stroke-width="28"/>
-              <circle cx="100" cy="100" r="80" fill="none" stroke="#00873D" stroke-width="28" stroke-dasharray="309.1 502.7" transform="rotate(-90 100 100)"><title>Phi chính thức: 61,5%</title></circle>
+              <defs><linearGradient id="dn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FA500A"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
+              <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="28"/>
+              <circle cx="100" cy="100" r="80" fill="none" stroke="url(#dn-g)" stroke-width="28" stroke-dasharray="309.1 502.7" transform="rotate(-90 100 100)"><title>Phi chính thức: 61,5%</title></circle>
               <text x="100" y="102" text-anchor="middle" class="dn-v">61,5%</text>
               <text x="100" y="126" text-anchor="middle" class="dn-l">32,4 triệu người</text>
             </svg>
@@ -795,13 +823,15 @@ body.present.idle{cursor:none}
   });
 
   /* Halftone chevron of dots, like the template's section divider slides: dots grow toward the band's centre line */
+  let dotsN = 0;
   function dots(w, h, step, band) {
     let c = '';
     for (let y = 6; y < h; y += step) for (let x = 6; x < w; x += step) {
       const t = y / h, xc = (t < .6 ? .12 + t / .6 * .62 : .74 - (t - .6) / .4 * .4) * w, d = Math.abs(x - xc);
       if (d < band) { const k = 1 - d / band; c += '<circle cx="' + x + '" cy="' + y + '" r="' + (step * .08 + step * .26 * k * (.45 + .55 * t)).toFixed(1) + '" opacity="' + (.2 + .8 * k).toFixed(2) + '"/>'; }
     }
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" fill="#00DD64" aria-hidden="true">' + c + '</svg>';
+    const id = 'dg' + (++dotsN);
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" fill="url(#' + id + ')" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#FA500A"/></linearGradient></defs>' + c + '</svg>';
   }
   const DOTS = dots(380, 220, 13, 58);
 
@@ -812,6 +842,12 @@ body.present.idle{cursor:none}
     const tag = '<b>' + pad(i) + '</b> · ';
     if (ey) ey.innerHTML = tag + esc(SECS[i][1]);
     else p.querySelector('h1').insertAdjacentHTML('beforebegin', '<div class="eyebrow">' + tag + esc(SECS[i][1]) + '</div>');
+    /* Neurovia-style accent: the label before the colon ("Nguồn cung:") is set in gradient text */
+    const h = p.querySelector('h1');
+    if (h && !h.classList.contains('team') && !h.querySelector('.gt') && h.childElementCount === 0) {
+      const m = h.textContent.match(/^([^:]{2,40}:)(\s.*)$/);
+      if (m) h.innerHTML = '<span class="gt">' + esc(m[1]) + '</span>' + esc(m[2]);
+    }
     if (secParts(p.dataset.sec)[0] === p) {
       p.classList.add('sec-start');
       p.insertAdjacentHTML('afterbegin', '<div class="hero">' + DOTS + '<span class="hero-b"><span class="logo">TH</span>TalentHub</span><span class="hero-n">' + pad(i) + '</span><span class="hero-t">' + esc(SECS[i][1]) + '</span>' +
@@ -975,6 +1011,8 @@ body.present.idle{cursor:none}
   });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && presenting) present(false); });
   window.addEventListener('resize', fit);
+  /* Webfont metrics differ from the fallback: re-fit titles once Be Vietnam Pro has loaded */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   document.addEventListener('mousemove', () => { if (presenting) wake(); });
 
   /* Page view: as the reader scrolls, the part under the header becomes current (menu highlight, URL) */
