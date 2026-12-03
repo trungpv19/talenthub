@@ -1,0 +1,39 @@
+/* Visual helpers for the public pages: illustrated avatars, coloured company logos, star bars and the follow toggle. Avatars are pre-generated SVGs (tools/generate-candidate-avatar-svgs.mjs). */
+(function () {
+  const TH = window.TH;
+
+  /* Same slug rule as the generator: strip Vietnamese diacritics, kebab-case. */
+  TH.avatarSlug = function (name) {
+    return String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  };
+
+  /* Illustrated avatar; keeps the verification ring + corner mark of TH.avatar (level 1–3, experts only). */
+  TH.photo = function (name, size, level) {
+    const v = TH.VERIFY[level], big = size === 'lg' || size === 'xl';
+    return '<span class="avatar avatar-' + (size || 'md') + ' ph-photo' + (v ? ' has-v ' + v.cls : '') + '">' +
+      '<img src="assets/img/avatars/' + TH.avatarSlug(name) + '.svg" alt="" loading="lazy">' +
+      (v && big ? '<span class="av-v">' + TH.icon(v.icon, size === 'xl' ? 14 : 12) + '</span>' : '') + '</span>';
+  };
+
+  function hue(name) {
+    let h = 0;
+    for (const c of String(name)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return h % 360;
+  }
+  TH.brandHue = hue;
+  /* Company logo tile tinted by a hue derived from the name (stable per company). */
+  TH.brandLogo = function (name, size) {
+    return TH.orgLogo(name, size).replace('class="org', 'style="--h:' + hue(name) + '" class="ph-brand org');
+  };
+
+  /* Five-star bar filled to the rating, plus the number. */
+  TH.starBar = function (rating) {
+    return '<span class="ph-starbar" style="--p:' + (rating / 5 * 100).toFixed(0) + '%" aria-label="' + rating + ' trên 5 sao">★★★★★</span>' +
+      '<b class="num">' + rating.toFixed(1).replace('.', ',') + '</b>';
+  };
+
+  /* Follow toggle (data-chip adds .is-on); label swaps in CSS. */
+  TH.followBtn = function (size) {
+    return '<button class="btn ' + (size || 'btn-sm') + ' ph-follow" data-chip><span class="off">+ Theo dõi</span><span class="on">Đang theo dõi</span></button>';
+  };
+})();

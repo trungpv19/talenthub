@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trình bày dự án TalentHub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Project presentation for TalentHub: 8 sections in a vertical menu, one slide-like part at a time.
+   Outline and text follow the team's "Khung Website" sheet (v2); market numbers come from the report
+   "Nhu cầu thị trường 2023–2025". The page scrolls top to bottom; present mode shows one 16:9 slide at a time.
+   THEME follows the team's TopCV slide template (1806_Template Presentation): Arial, dark navy canvas with a green
+   glow and faint chevron, green #00DD64 titles and big section numbers with halftone dots, white cards with a green
+   edge and green number blocks. Dark tokens apply to the canvas; .card and friends reset to light tokens. */
+:root{color-scheme:light;--bg:#F8FAFC;--surface:#FFFFFF;--sunken:#F1F5F9;--line:#E2E8F0;--line-strong:#CBD5E1;--fg:#0F172A;--fg-2:#475569;--fg-3:#64748B;--accent:#00B14F;--accent-hover:#009643;--accent-soft:#EAF8F0;--accent-text:#00873D;--uv:#0284C7;--uv-soft:#E0F2FE;--warn:#B45309;--warn-soft:#FEF3C7;--danger:#B91C1C;--r:8px;--r-lg:12px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent-text);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--surface)}
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.topnav-in{min-height:60px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;color:var(--fg);font-weight:600;font-size:15px;letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.brand .app{font-weight:500;color:var(--fg-3);padding-left:10px;border-left:1px solid var(--line)}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:safe center;overflow-x:auto;scrollbar-width:none}
+.nav-link{flex:none;display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:var(--r);color:var(--fg-2);font-size:14px;font-weight:500;white-space:nowrap}
+.nav-link:hover{background:var(--sunken);color:var(--fg);text-decoration:none}
+.nav-link.is-active{color:var(--accent-text);background:var(--accent-soft)}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;padding-block:28px 56px;align-items:start}
+.menu{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin}
+.menu-h{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);margin:0 0 10px 12px}
+.menu ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mi{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 8px;padding:9px 12px;border-radius:var(--r);color:var(--fg-2);font-size:14px;font-weight:500;line-height:1.4}
+.mi:hover{background:var(--sunken);color:var(--fg);text-decoration:none}
+.mi-n{font-size:12.5px;font-weight:600;color:var(--fg-3);padding-top:1px;font-variant-numeric:tabular-nums}
+.mi-s{grid-column:2;font-size:12px;font-weight:400;color:var(--fg-3)}
+.mi.on{background:var(--accent-soft);color:var(--accent-text)}
+.mi.on .mi-n{color:var(--accent-text)}
+.sub{display:grid;gap:1px;margin:2px 0 6px 40px;padding-left:10px;border-left:1px solid var(--line)}
+.si{display:block;padding:5px 10px;border-radius:6px;font-size:13.5px;color:var(--fg-3);line-height:1.4}
+.si:hover{color:var(--fg);background:var(--sunken);text-decoration:none}
+.si.on{color:var(--fg);font-weight:600;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;font-size:11.5px;text-align:center;color:var(--fg-2);background:var(--surface)}
+
+/* Page view: every part stacked so the deck reads by scrolling; the menu follows the part in view */
+.part{scroll-margin-top:84px}
+body:not(.present) .part+.part{margin-top:48px;padding-top:44px;border-top:1px solid var(--line)}
+body:not(.present) .part.sec-start{margin-top:72px;padding-top:0;border-top:0}
+body:not(.present) main>.part:first-child{margin-top:0}
+body:not(.present) main{padding-bottom:40vh}
+body.present .part{display:none}
+body.present .part.on{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:13px;font-weight:500;color:var(--fg-3);margin-bottom:6px}
+.eyebrow b{color:var(--accent-text);font-weight:600}
+h1{font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:0}
+.lead{color:var(--fg-2);margin:8px 0 0;max-width:78ch;font-size:16px}
+.ph-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.ph-h>div{flex:1 1 min(100%,560px)}
+h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0}
+h3{font-size:15px;font-weight:600;margin:0 0 6px}
+.stack{display:grid;gap:16px}
+.g2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g5{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card-b{padding:18px 20px}
+.card-b>p:first-child{margin-top:0}
+.card-b>p:last-child{margin-bottom:0}
+.muted{color:var(--fg-3);font-size:13px}
+.k{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-3);margin:0 0 8px}
+ul.dl{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.dl li{position:relative;padding-left:18px;color:var(--fg-2)}
+ul.dl li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--line-strong)}
+ul.dl li b{color:var(--fg);font-weight:600}
+ul.pro li::before{background:var(--accent)}
+ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75em;width:8px;left:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;font-size:13px;color:var(--fg-2);background:var(--sunken)}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.b-focus{background:var(--accent-soft);color:var(--accent-text)}
+.b-ph{background:var(--warn-soft);color:var(--warn)}
+.b-uv{background:var(--uv-soft);color:#0369A1}
+.b-gray{background:var(--sunken);color:var(--fg-2)}
+.quote{border-left:3px solid var(--accent);padding:4px 0 4px 18px;font-size:18px;line-height:1.5;color:var(--fg);font-weight:500;letter-spacing:-.01em;max-width:72ch;margin:0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12.5px;font-weight:600;color:var(--fg-3);padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg-2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{color:var(--fg);font-weight:500}
+/* Numbered first cell uses a class (not a has-selector) so every browser reserves room for the badge */
+.tbl td.nc,body.present .tbl td.nc{position:relative;padding-left:52px}
+.tbl td>.num{position:absolute;left:16px;top:10px}
+.tbl-wrap{overflow-x:auto}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sunken);color:var(--fg-2);font-size:12px;font-weight:600;margin-right:8px;flex:none}
+.tile{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface)}
+.tile p{margin:2px 0 0;font-size:13.5px;color:var(--fg-2)}
+.tile.focus{border-color:#A7DFBE;background:linear-gradient(var(--accent-soft),var(--accent-soft)) padding-box}
+.tile.special{border-style:dashed;background:var(--bg)}
+.tiles{display:grid;gap:8px}
+.ph{border:1.5px dashed var(--line-strong);border-radius:var(--r-lg);background:var(--bg);color:var(--fg-2);padding:18px 20px;font-size:14px}
+.ph b{color:var(--fg);font-weight:600}
+.mem{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 14px}
+.ava{width:84px;height:84px;border-radius:50%;background:var(--sunken);border:1.5px dashed var(--line-strong);display:grid;place-items:center;color:var(--fg-3);margin-bottom:6px}
+.line{width:100%;max-width:150px;height:22px;border-radius:5px;background:var(--sunken);font-size:12.5px;color:var(--fg-3);display:grid;place-items:center}
+.line.b{height:26px;font-weight:600;color:var(--fg-2)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow .arrow{color:var(--fg-3);font-size:13px}
+.phase{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.phase:last-child{border-bottom:0}
+.phase-k{font-weight:600;color:var(--fg)}
+.phase-k span{display:block;font-size:13px;font-weight:500;color:var(--fg-3)}
+.phase ul{margin-top:2px}
+.opt{display:grid;gap:8px;margin-top:10px}
+.opt>div{padding:10px 12px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--fg-2)}
+.opt b{color:var(--fg)}
+.shot-l{display:grid;gap:20px;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);align-items:start}
+.shot{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -12px rgba(15,23,42,.18)}
+.shot::after{content:"";position:absolute;inset:auto 0 0;height:48px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;border-radius:var(--r);border:1px solid #A7DFBE;background:var(--surface);color:var(--accent-text);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--accent-soft);border-color:var(--accent);text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500}
+.pain{display:grid;gap:10px}
+.pain>div{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);color:var(--fg-2);font-size:14px}
+.pain b{color:var(--fg)}
+.stat{padding:18px 20px;display:flex;flex-direction:column}
+.stat-v{font-size:32px;font-weight:600;letter-spacing:-.025em;line-height:1.1;color:var(--fg);font-variant-numeric:tabular-nums}
+.stat-l{margin-top:6px;font-size:14px;color:var(--fg-2)}
+.stat-s{margin-top:auto;padding-top:10px;font-size:12.5px;color:var(--fg-3)}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);background:var(--warn-soft);color:#78350F;font-size:14px}
+.note b{color:#78350F}
+.note .badge{background:var(--surface);flex:none}
+.b-hi{background:#FEE2E2;color:var(--danger)}
+/* Market data: stat units, source lines, bar and column charts (green = highlighted value, slate = the rest) */
+.stat-v.hl{color:#00873D}
+.src-n{margin:14px 0 0;font-size:12.5px;color:var(--fg-3)}
+.g21{display:grid;gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr)}
+.g21>.stack{grid-auto-rows:1fr}
+.part h1{text-wrap:balance}.lead,ul.dl li,.tile p,.stat-l{text-wrap:pretty}
+.bars{display:grid;gap:12px}
+.bar-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) 64px;align-items:center;gap:12px;font-size:14px;color:var(--fg-2)}
+.bar-r small{color:var(--fg-3);font-size:12px}
+.bar-t{height:14px;border-radius:4px;background:var(--sunken);overflow:hidden}
+.bar-t i{display:block;height:100%;width:var(--w);border-radius:0 4px 4px 0;background:#334155}
+.bar-r.hl .bar-t i{background:#00873D}
+.bar-r b{color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+.lc{display:block;width:100%;height:auto}
+.lc text{font:12px Arial,Helvetica,sans-serif;fill:#64748B}
+.lc .v text{font-size:13px;font-weight:700;fill:#0F172A}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:13px;color:var(--fg-2)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.rank>div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:14px 20px;border-bottom:1px solid var(--line)}
+.rank>div:last-child{border-bottom:0}
+.rank .rn{font-size:34px;font-weight:700;line-height:1;color:#00B14F}
+.rank b{display:block;color:var(--fg);font-size:16px}
+.rank p{margin:2px 0 0;color:var(--fg-2);font-size:14px}
+.tag-ok{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+.flow-end{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tbl th.n,.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl td.n b{color:var(--fg)}
+@media(max-width:900px){.g21{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.bar-r{grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px}.bar-r>span:first-child{grid-column:1/-1}}
+.b-block{background:var(--danger);color:#fff}
+
+/* ---- TopCV template theme ---- */
+:root{color-scheme:dark;--fg:#FFFFFF;--fg-2:#CBD5E1;--fg-3:#94A3B8;--line:rgba(255,255,255,.14);--line-strong:rgba(255,255,255,.3);--surface:rgba(255,255,255,.06);--sunken:rgba(255,255,255,.09);--bg:rgba(255,255,255,.04);--accent-soft:rgba(0,221,100,.14);--accent-text:#00DD64;--navy:#212F3F;--brand-2:#00DD64}
+.card,.tile,.shot,.pain>div,.opt>div,.note{--fg:#0F172A;--fg-2:#475569;--fg-3:#64748B;--line:#E2E8F0;--line-strong:#CBD5E1;--surface:#FFFFFF;--sunken:#F1F5F9;--bg:#F8FAFC;--accent-soft:#EAF8F0;--accent-text:#00873D;color:var(--fg)}
+body{font-family:Arial,Helvetica,sans-serif;background:#1F2A3A;min-height:100vh;min-height:100dvh}
+body::before{background:#1F2A3A}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M520 -120 L1180 450 L520 1020 L860 1020 L1520 450 L860 -120 Z' fill='%23ffffff' fill-opacity='.035' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(1100px 680px at 0% 100%,rgba(0,177,79,.5),transparent 62%),radial-gradient(800px 520px at 100% 100%,rgba(0,177,79,.18),transparent 60%),linear-gradient(160deg,#2A2741 0%,#1F2A3A 48%,#183832 100%)}
+.topnav{background:rgba(25,32,46,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.08)}
+.part h1{color:var(--brand-2);font-weight:700;letter-spacing:-.01em}
+h2,h3,.stat-v{font-weight:700}
+.card h2{color:var(--navy)}
+.card h3,.tile b{color:#00B14F}
+.card{border-color:rgba(0,177,79,.55);box-shadow:0 14px 34px -16px rgba(0,0,0,.6)}
+.num{background:#00B14F;color:#fff;border-radius:6px;font-weight:700}
+.btn{border-color:rgba(0,221,100,.45)}
+.btn-primary{color:#fff}
+.mi.on .mi-n,.eyebrow b{color:var(--brand-2)}
+/* Team notes anywhere: one floating "Ghi chú" button opens claude.ai's own comment composer on selected text,
+   or arms a pick mode where the next click anchors the note to whatever was clicked. Shown only where the
+   comments capability resolves (the claude.ai artifact view), never in present mode. */
+.ph-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note-fab{position:fixed;right:20px;bottom:20px;z-index:45;display:none;height:44px;padding:0 18px;border-radius:999px;box-shadow:0 10px 28px -8px rgba(0,0,0,.6)}
+body.can-comment:not(.present) .note-fab{display:inline-flex}
+.note-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:45;display:none;padding:8px 14px;border-radius:10px;background:#0B1018;border:1px solid rgba(255,255,255,.15);color:#E2E8F0;font-size:13.5px}
+body.note-pick .note-tip{display:block}
+body.note-pick main{cursor:crosshair}
+body.note-pick main *:hover{outline:2px dashed #00DD64;outline-offset:2px}
+@media(max-width:640px){.note-fab{right:12px;bottom:12px}}
+/* Numbered main points (competitor traits): one green number per point so the three read as siblings */
+.pt-h{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.pt-n{flex:none;width:36px;height:36px;border-radius:10px;background:#00B14F;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:700}
+.pt .pt-h h2{font-size:18px;line-height:1.35}
+.pt-b{margin:0;padding:16px 20px;color:var(--fg-2)}
+.g2>.pt .pt-h{min-height:84px}
+/* Segment mapping: industry × candidate level matrix with priority fills, plus phased focus cards */
+.mx-l{display:grid;gap:16px;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);align-items:start}
+.mx-card{padding:16px 16px 14px}
+.mx{width:100%;min-width:620px;table-layout:fixed;border-collapse:separate;border-spacing:4px;font-size:13.5px;line-height:1.35}
+.mx thead th{background:#212F3F;color:#fff;font-weight:700;padding:8px 10px;border-radius:5px;text-align:center}
+.mx thead th:first-child{text-align:left;width:24%}
+.mx tbody th{text-align:left;padding:8px 10px;border-radius:5px;background:var(--bg);color:var(--fg);font-weight:700}
+.mx tbody th small{display:block;font-weight:400;color:var(--fg-3)}
+.mx td{padding:8px;border-radius:5px;background:#EEF1F4;text-align:center;color:var(--fg-2)}
+.mx td b{display:block;color:var(--fg)}
+.mx td.p1{background:#00873D;color:#fff}.mx td.p2{background:#2E62B0;color:#fff}.mx td.p1 b,.mx td.p2 b{color:#fff}
+.mx td.na{color:var(--fg-3)}.mx td i{color:var(--fg-3)}
+.mx-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 4px 0;font-size:13px;color:var(--fg-2)}
+.mx-key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.mx-key .k1{background:#00873D}.mx-key .k2{background:#2E62B0}.mx-key .k0{background:#EEF1F4;box-shadow:inset 0 0 0 1px #CBD5E1}
+.gd{padding:16px 20px;border-left:5px solid #00873D}.gd2{border-left-color:#2E62B0}
+.gd-k{font-size:13px;font-weight:700;letter-spacing:.04em;color:#00873D}.gd2 .gd-k{color:#2E62B0}
+.gd h3{margin:6px 0 6px;color:var(--fg);font-size:16px}.gd ul.dl{margin-bottom:6px}
+@media(max-width:1100px){.mx-l{grid-template-columns:minmax(0,1fr)}}
+/* Section 02 charts: donut, progress bar and vertical columns (one green hue, darker = newer; dashed = estimate) */
+.dn-b{display:flex;flex-direction:column;align-items:center;text-align:center}
+.donut{width:min(240px,100%);height:auto}
+.donut .dn-v{font:700 34px Arial,Helvetica,sans-serif;fill:#00873D}.donut .dn-l{font:700 13px Arial,Helvetica,sans-serif;fill:#0F172A}
+.dn-c{margin:6px 0 0;font-size:13px;color:var(--fg-3)}
+.fn{margin:12px 0 0;font-size:13.5px;font-style:italic;color:var(--fg-2);text-align:left}.fn.on-dark{margin:0;color:#CBD5E1}
+.bar-t.pb{display:block;height:16px;margin:10px 0 8px;border-radius:8px}.bar-t.pb i{background:#00873D;border-radius:8px}
+.pb-l{margin:0;font-weight:700;color:var(--fg)}
+.vc{display:flex;align-items:flex-end;gap:24px;height:200px;padding:0 12px;border-bottom:2px solid #CBD5E1}
+.vc>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.vc b{font-size:19px;color:var(--fg);font-variant-numeric:tabular-nums}.vc b.hl{color:#00873D}
+.vc i{display:block;width:100%;max-width:120px;height:calc((100% - 34px) * var(--h));border-radius:4px 4px 0 0}
+.vc .s1{background:#A7D7B8}.vc .s2{background:#4CAF7A}.vc .s3{background:#00873D}
+.vc .est{background:rgba(0,135,61,.55);border:2px dashed #00873D;border-bottom:0}
+.vc-x{display:flex;gap:24px;padding:8px 12px 0}.vc-x span{flex:1;text-align:center;font-size:13.5px;color:var(--fg-2)}.vc-x b{color:var(--fg)}
+.call-h{margin:0 0 4px;color:var(--fg)!important;font-size:16px}
+/* Section poster: the present-mode divider slide in miniature, opening each section on the page */
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;margin:0 0 28px;padding:52px 32px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -22px rgba(0,0,0,.75);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M520 -120 L1180 450 L520 1020 L860 1020 L1520 450 L860 -120 Z' fill='%23ffffff' fill-opacity='.035' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(900px 560px at 0% 100%,rgba(0,177,79,.5),transparent 62%),radial-gradient(700px 460px at 100% 100%,rgba(0,177,79,.18),transparent 60%),linear-gradient(160deg,#2A2741 0%,#1F2A3A 48%,#183832 100%)}
+.hero-b{position:absolute;top:18px;left:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff}
+.hero-b .logo{width:22px;height:22px;border-radius:6px;font-size:10px}
+.hero-n{font-size:72px;font-weight:700;line-height:.9;color:var(--brand-2);letter-spacing:-.03em;position:relative}
+.hero-t{margin-top:6px;font-size:24px;font-weight:700;color:#fff;position:relative;line-height:1.25;text-wrap:balance;max-width:24ch}
+.hero-l{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;position:relative;max-width:640px}
+.hero-l li{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#CBD5E1;font-size:12.5px}
+.hero svg{position:absolute;right:16px;top:0;height:100%;width:auto}
+.team small,.team-n small,.dv-team small{display:block;font-weight:600;letter-spacing:0}
+.part h1.team{font-size:40px;line-height:1.1;letter-spacing:.02em}.team small{font-size:.55em;color:#fff;margin-top:6px}
+.team-n{font-size:20px;font-weight:700;letter-spacing:.03em;color:var(--fg);line-height:1.2}.team-n small{font-size:15px;color:var(--fg-2)}
+.dv-team{padding-left:10px;border-left:1px solid rgba(255,255,255,.25);font-weight:700;letter-spacing:.03em;color:#fff;line-height:1.15}.dv-team small{font-size:.8em;color:#CBD5E1}
+body:not(.present) .hero+.ph-h .eyebrow{display:none}
+@media(max-width:640px){.hero{min-height:200px;padding:52px 20px 20px}.hero-b{left:20px}.hero-n{font-size:64px}.hero-t{font-size:21px}.hero svg{opacity:.35}}
+
+/* ---- Present mode: fullscreen, one part per screen, scaled to fit ---- */
+.present-btn{flex:none;margin-left:auto;height:36px;padding:0 14px}
+.pbar{display:none}
+/* Every slide is the same 1440x810 (16:9) frame, scaled by one factor to the screen and letterboxed, so the
+   layout never changes with window size or orientation. Content too tall for the frame shrinks inside it (.fit). */
+body.present .topnav,body.present .menu,body.present .hero{display:none}
+body.present .shell{display:block;max-width:none;padding:0;margin:0}
+body.present main{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#0B1018}
+.divider{display:none}
+body.present .part.on,body.present.on-divider .divider{display:block;position:relative;width:1440px;height:810px;padding:52px 72px 56px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M520 -120 L1180 450 L520 1020 L860 1020 L1520 450 L860 -120 Z' fill='%23ffffff' fill-opacity='.035' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(900px 560px at 0% 100%,rgba(0,177,79,.5),transparent 62%),radial-gradient(700px 460px at 100% 100%,rgba(0,177,79,.18),transparent 60%),linear-gradient(160deg,#2A2741 0%,#1F2A3A 48%,#183832 100%)}
+body.present.on-divider .part.on{display:none}
+body.present.on-divider .divider{animation:in .25s ease-out}
+body.present .part.on::after,body.present .divider::after{content:attr(data-no);position:absolute;right:36px;bottom:20px;font-size:13px;color:rgba(255,255,255,.4)}
+body.present .ph-h{margin-bottom:20px}
+body.present .ph-h>.badge{height:30px;padding:0 12px;font-size:15px;font-weight:600}
+body.present .part h1{font-size:38px}
+body.present .lead{font-size:17px;max-width:110ch}
+body.present .quote{font-size:20px}
+body.present .shot-l{grid-template-columns:minmax(0,2.5fr) minmax(250px,1fr)}
+body.present .phase{grid-template-columns:150px minmax(0,1fr)}
+body.present .card-b{padding:18px 20px}
+body.present .tbl th{padding:10px 16px}
+body.present .tbl td{padding:12px 16px}
+body.present .g21{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}
+body.present .bars{gap:16px}body.present .bar-r{font-size:15px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) 70px}body.present .bar-t{height:18px}
+body.present .rank>div{padding:18px 24px}body.present .rank b{font-size:18px}body.present .rank p{font-size:15px}
+body.present .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.present .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Wide frame: the 5 review steps run left to right, and the long fraud table packs tighter */
+body.present .pain{grid-template-columns:repeat(5,minmax(0,1fr))}body.present .pain>div{flex-direction:column;gap:8px}
+body.present .tbl-c th,body.present .tbl-c td{padding-block:7px}
+/* Short slides: roomier rows and larger chips instead of a bare lower half */
+body.present [data-id="ket-noi"] .phase{padding-block:30px}body.present [data-id="ket-noi"] .flow .tag{height:32px;padding:0 10px;font-size:14px}
+body.present [data-id="chien-dich"] .card-b{padding:26px 28px}body.present [data-id="chien-dich"] .card-b h3{font-size:18px}body.present [data-id="chien-dich"] .note{padding:18px 20px;font-size:15px}body.present .tbl-c tr:last-child td{padding-bottom:14px}
+/* Dense slides (risk table, fraud signs, pilot phases) trade spacing for type size */
+body.present .tbl ul.dl,body.present .card-b ul.dl{gap:5px}body.present .phase{padding-block:12px}body.present .card-h{padding-block:11px}
+/* Title stays put at one size on every slide; the body below it follows the title and is scaled to fill the rest */
+body.present .part.on .fit{display:flex;flex-direction:column;height:100%}
+body.present .part.on .fb{margin:0 0 auto;flex:none}
+@media(max-height:500px){body.present #pbar{right:8px;bottom:8px;padding:2px}body.present .pbar button{height:28px;min-width:28px;padding:0 8px;font-size:12px}body.present .pbar .pc{font-size:11px}}
+.dv-b{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#fff}
+
+.dv-n{margin-top:150px;font-size:200px;font-weight:700;line-height:.85;letter-spacing:-.04em;color:var(--brand-2);position:relative}
+.dv-t{margin-top:20px;max-width:21ch;text-wrap:balance;font-size:46px;font-weight:700;line-height:1.15;color:#fff;position:relative}
+.dv-l{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:780px;position:relative}
+.dv-l li{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#CBD5E1;font-size:15px}
+.divider svg{position:absolute;right:60px;top:0;height:100%;width:auto}
+body.present .pbar{display:flex;align-items:center;gap:4px;position:fixed;right:16px;bottom:16px;z-index:60;padding:4px;border-radius:10px;background:rgba(20,26,38,.82);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.35;transition:opacity .2s}
+body.present .pbar:hover,body.present .pbar:focus-within,body.present.awake .pbar{opacity:1}
+.pbar button{height:34px;min-width:34px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#fff;font:600 13px Arial,Helvetica,sans-serif;cursor:pointer}
+.pbar button:hover{background:rgba(255,255,255,.12)}
+.pbar .pc{padding:0 8px;color:#CBD5E1;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.present{cursor:default}
+body.present.idle{cursor:none}
+
+@media(max-width:1100px){.shot-l{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+  .topnav-in{flex-wrap:wrap;gap:8px 12px;padding-top:10px}.brand .app{display:none}
+  .nav-links{order:3;flex:0 0 100%;justify-content:flex-start;padding-bottom:8px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+  .shell{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:16px}
+  .menu{position:static;max-height:none;overflow:visible}
+  .menu-h,.sub,.mi-s{display:none}
+  .menu ol{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+  .menu li{flex:none}
+  .mi{display:flex;white-space:nowrap;padding:7px 12px;border:1px solid var(--line);background:var(--surface);gap:6px}
+  .mi.on{border-color:var(--accent)}
+  .mi .full{display:none}
+  .part{scroll-margin-top:128px}
+}
+@media(min-width:901px){.mi .short{display:none}}
+@media(max-width:640px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}h1{font-size:24px}.quote{font-size:16px}.phase{grid-template-columns:minmax(0,1fr)}.card-b{padding:16px}.tbl th,.tbl td{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.part.on{animation:none}}
+</style>
+
+<nav class="topnav" aria-label="TalentHub">
+  <div class="wrap topnav-in">
+    <a class="brand" href="index.html"><span class="logo">TH</span>TalentHub<span class="app">Trình bày dự án</span></a>
+    <div class="nav-links">
+      <a class="nav-link" href="home.html">Trang chủ</a>
+      <a class="nav-link" href="employer.html">Nhà tuyển dụng</a>
+      <a class="nav-link" href="candidate.html">Ứng viên</a>
+      <a class="nav-link" href="admin.html" title="Vận hành dịch vụ">VHDV</a>
+      <a class="nav-link" href="flows.html">Luồng nghiệp vụ</a>
+      <a class="nav-link is-active" aria-current="page">Trình bày</a>
+    </div>
+    <button class="btn btn-primary present-btn" type="button" data-present title="Trình chiếu toàn màn hình (phím F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Trình chiếu</button>
+  </div>
+</nav>
+
+<div class="wrap shell">
+  <nav class="menu" id="menu" aria-label="Nội dung trình bày"></nav>
+
+  <main id="main">
+
+    <!-- 01 Thông tin nhóm -->
+    <article class="part" data-sec="nhom" data-id="nhom" data-title="Thông tin nhóm">
+      <div class="ph-h"><div>
+        <h1 class="team">BÁ KHÍ<small>Không sợ khá bí</small></h1>
+      </div></div>
+      <div class="stack">
+        <div class="card"><div class="card-b" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <span class="k" style="margin:0">Tên nhóm</span><span class="team-n">BÁ KHÍ<small>Không sợ khá bí</small></span>
+        </div></div>
+        <div class="g5" id="members"></div>
+      </div>
+    </article>
+
+    <!-- 02 Vấn đề/Cơ hội -->
+    <article class="part" data-sec="van-de" data-id="nguon-cung" data-title="Nguồn cung">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Vấn đề và cơ hội</div>
+        <h1>Nguồn cung: lao động linh hoạt chiếm đa số</h1>
+      </div></div>
+      <div class="g2">
+        <section class="card"><div class="card-h"><h2>Tỷ trọng lao động phi chính thức*</h2></div>
+          <div class="card-b dn-b">
+            <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="61,5% lao động có việc làm là phi chính thức, tức 32,4 triệu người, 9 tháng 2026">
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#E2E8F0" stroke-width="28"/>
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#00873D" stroke-width="28" stroke-dasharray="309.1 502.7" transform="rotate(-90 100 100)"><title>Phi chính thức: 61,5%</title></circle>
+              <text x="100" y="102" text-anchor="middle" class="dn-v">61,5%</text>
+              <text x="100" y="126" text-anchor="middle" class="dn-l">32,4 triệu người</text>
+            </svg>
+            <p class="dn-c">trên tổng số lao động có việc làm, 9 tháng 2026</p>
+            <p class="fn">*Lao động phi chính thức là người đi làm không có hợp đồng lao động hoặc không được đóng BHXH bắt buộc. Phần lớn người làm part-time, tự do, thời vụ, theo dự án nằm trong nhóm này.</p>
+          </div></section>
+        <div class="stack">
+          <section class="card"><div class="card-h"><h2>Người lao động muốn làm việc linh hoạt</h2></div>
+            <div class="card-b">
+              <div class="stat-v hl">52,88%</div>
+              <span class="bar-t pb" style="--w:52.88%"><i></i></span>
+              <p class="pb-l">NLĐ có nhu cầu làm việc linh hoạt (Navigos Group)</p>
+            </div></section>
+          <section class="card"><div class="card-h"><h2>Kỳ vọng cụ thể của NLĐ</h2><span class="muted">Euromonitor 2025</span></div>
+            <div class="card-b"><div class="bars">
+              <div class="bar-r hl" title="Muốn làm việc tại nhà: 35%"><span>Muốn làm việc tại nhà</span><span class="bar-t" style="--w:35%"><i></i></span><b>35%</b></div>
+              <div class="bar-r hl" title="Muốn giờ làm linh hoạt: 26%"><span>Muốn giờ làm linh hoạt</span><span class="bar-t" style="--w:26%"><i></i></span><b>26%</b></div>
+              <div class="bar-r hl" title="Kỳ vọng có nhiều công việc: 22%"><span>Kỳ vọng có nhiều công việc</span><span class="bar-t" style="--w:22%"><i></i></span><b>22%</b></div>
+              <div class="bar-r hl" title="Kỳ vọng làm freelance / hợp đồng: 18%"><span>Kỳ vọng làm freelance / hợp đồng</span><span class="bar-t" style="--w:18%"><i></i></span><b>18%</b></div>
+            </div></div></section>
+        </div>
+      </div>
+      <p class="src-n">Nguồn: Cục Thống kê (9 tháng 2026); Navigos Group; Euromonitor International, khảo sát Việt Nam 2025, n=1.007.</p>
+    </article>
+
+    <article class="part" data-sec="van-de" data-id="nguon-cau" data-title="Nguồn cầu">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Vấn đề và cơ hội</div>
+        <h1>Nguồn cầu: nhu cầu lao động linh hoạt tăng mạnh</h1>
+      </div></div>
+      <div class="g2">
+        <div class="stack">
+          <section class="card"><div class="card-h"><h2>% doanh nghiệp dùng freelancer</h2></div>
+            <div class="card-b">
+              <div class="vc" role="img" aria-label="Doanh nghiệp dùng freelancer: 28% năm 2022, 42% năm 2024, ước tính 57% năm 2026">
+                <div style="--h:.491" title="2022: 28%"><b>28%</b><i class="s1"></i></div>
+                <div style="--h:.737" title="2024: 42%"><b>42%</b><i class="s2"></i></div>
+                <div style="--h:1" title="2026 (ước tính): 57%"><b class="hl">57%</b><i class="est"></i></div>
+              </div>
+              <div class="vc-x" aria-hidden="true"><span>2022</span><span>2024</span><span><b>2026 (ước tính)</b></span></div>
+            </div></section>
+          <section class="card"><div class="card-b">
+            <h3 class="call-h">Manpower (2/2026): 1 trong 4 xu hướng lớn</h3>
+            <p style="margin:0 0 10px;color:var(--fg-2)">Lực lượng lao động linh hoạt: vị trí theo dự án và freelance tăng ở các ngành</p>
+            <div class="tags"><span class="tag tag-ok">IT</span><span class="tag tag-ok">Digital marketing</span><span class="tag tag-ok">Sáng tạo nội dung</span><span class="tag tag-ok">TMĐT</span><span class="tag tag-ok">Logistics</span></div>
+          </div></section>
+        </div>
+        <div class="stack">
+          <section class="card"><div class="card-h"><h2>Kinh tế số*: nơi dùng nhiều lao động linh hoạt</h2><span class="muted">tỷ USD</span></div>
+            <div class="card-b">
+              <div class="vc" role="img" aria-label="Kinh tế số Việt Nam: 34 tỷ USD năm 2024, 41 tỷ năm 2025 (tăng 21%), 49 tỷ năm 2026 (tăng 20%)">
+                <div style="--h:.694" title="2024: 34 tỷ USD"><b>34</b><i class="s1"></i></div>
+                <div style="--h:.837" title="2025: 41 tỷ USD (+21%)"><b>41</b><i class="s2"></i></div>
+                <div style="--h:1" title="2026: 49 tỷ USD (+20%)"><b class="hl">49</b><i class="s3"></i></div>
+              </div>
+              <div class="vc-x" aria-hidden="true"><span>2024</span><span>2025 (+21%)</span><span><b>2026 (+20%)</b></span></div>
+            </div></section>
+          <div class="g2">
+            <div class="card stat"><div class="stat-v hl">57%</div><div class="stat-l">DN tăng tuyển lao động mới dịp Tết 2026 so với 2025</div></div>
+            <div class="card stat"><div class="stat-v hl">21.277</div><div class="stat-l">chỉ tiêu tuyển từ 1.871 lượt DN Hà Nội, cao điểm Tết 2026</div></div>
+          </div>
+          <p class="fn on-dark">*Kinh tế số: hoạt động kinh tế dùng công nghệ và dữ liệu số làm yếu tố chính, VD: TMĐT, di chuyển/đồ ăn, truyền thông số.</p>
+        </div>
+      </div>
+      <p class="src-n">Nguồn: ManpowerGroup VN (2/2026); Talent Hunter (2026, ước tính); e-Conomy SEA 2026; Dân trí; TT DVVL Hà Nội.</p>
+    </article>
+
+    <!-- 03 Phân tích đối thủ -->
+    <article class="part" data-sec="doi-thu" data-id="thi-truong" data-title="Đặc trưng thị trường">
+      <div class="ph-h"><div>
+        <h1>Đặc trưng chung của sản phẩm tại thị trường Việt Nam</h1>
+      </div></div>
+      <div class="stack">
+        <section class="card pt tbl-wrap">
+          <div class="pt-h"><span class="pt-n">1</span><h2>Mỗi sản phẩm phục vụ một phân khúc riêng, thị trường bị phân mảnh</h2></div>
+          <table class="tbl">
+            <thead><tr><th>Nhóm sản phẩm</th><th>Ví dụ</th><th>Tập trung vào</th></tr></thead>
+            <tbody>
+              <tr><td>Job board</td><td>TopCV, JobsGO, CareerLink, VietnamWorks</td><td>Nguồn ứng viên lớn nhưng chưa tập trung cho mảng part-time</td></tr>
+              <tr><td>App việc làm part-time</td><td>Flexin…</td><td>Lao động phổ thông, việc theo ca, gần nhà</td></tr>
+              <tr><td>Sàn freelancer</td><td>vLance, FreelancerViet, Upwork, Fiverr</td><td>Người làm theo dự án, chủ yếu IT, thiết kế, nội dung</td></tr>
+              <tr><td>Headhunter, LinkedIn</td><td>–</td><td>Chuyên gia, quản lý cấp cao</td></tr>
+              <tr><td>Facebook/Zalo, công ty cung ứng lao động</td><td>–</td><td>Thời vụ, phổ thông, tuyển gấp</td></tr>
+            </tbody></table></section>
+        <div class="g2">
+          <section class="card pt"><div class="pt-h"><span class="pt-n">2</span><h2>Một luồng ứng tuyển cho mọi đối tượng</h2></div>
+            <p class="pt-b">Job board dùng chung quy trình CV → ứng tuyển → duyệt → phỏng vấn cho cả phổ thông lẫn senior. Loại hình part-time hay thời vụ chỉ là một bộ lọc, không phải trải nghiệm riêng.</p></section>
+          <section class="card pt"><div class="pt-h"><span class="pt-n">3</span><h2>Mức độ uy tín và xác thực NTD, UV không đồng đều</h2></div>
+            <p class="pt-b">Mức độ xác thực nhà tuyển dụng và ứng viên khác nhau giữa các kênh. Ứng viên thường chỉ xác thực email hoặc số điện thoại; kênh phi chính thức gần như không xác thực.</p></section>
+        </div>
+      </div>
+    </article>
+
+    <article class="part" data-sec="doi-thu" data-id="co-hoi" data-title="Cơ hội cho TopCV">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Cơ hội cho TopCV</div>
+        <h1>Kênh uy tín, chính thống cho mọi nhóm ứng viên</h1>
+      </div></div>
+      <div class="stack">
+        <p class="quote">Trở thành kênh uy tín, chính thống phủ toàn bộ nhóm ứng viên và nhu cầu, dựa trên lợi thế nguồn ứng viên đa dạng và hệ sinh thái cộng hưởng.</p>
+        <section class="card"><div class="card-h"><h2>Mở rộng hai đầu từ vị thế hiện tại</h2><span class="muted">Đối thủ hiện tại chưa ai làm được</span></div>
+          <div class="card-b"><div class="flow">
+            <span class="badge b-uv">Lao động phổ thông</span><span class="arrow">←</span>
+            <span class="badge b-focus">Junior</span><span class="badge b-focus">Senior</span>
+            <span class="arrow">→</span><span class="badge b-uv">Chuyên gia cao cấp</span>
+          </div><p class="muted" style="margin:10px 0 0">Xanh lá: TopCV đã có vị thế. Xanh dương: nhóm mở rộng.</p></div></section>
+        <div class="g2">
+          <div class="card card-b"><h3>Nguồn ứng viên đa dạng</h3><p class="muted" style="font-size:14px;margin:0">TopCV đã có tệp junior và senior lớn cùng tệp nhà tuyển dụng quen trả phí. Thêm luồng riêng cho phổ thông và chuyên gia là mở rộng từ chỗ đã mạnh, không phải bắt đầu từ con số không.</p></div>
+          <div class="card card-b"><h3>Xác thực hai phía là khác biệt cốt lõi</h3><p class="muted" style="font-size:14px;margin:0">eKYC bằng CCCD gắn chip, xác thực bằng cấp cho senior và chuyên gia, đánh giá hai chiều và điểm uy tín cho part-time. Củng cố thương hiệu "tìm việc an toàn" của TopCV.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 Phân khúc NTD & UV -->
+    <article class="part" data-sec="phan-khuc" data-id="mapping" data-title="Mapping NTD × UV">
+      <div class="ph-h"><div>
+        <h1>Mapping phân khúc NTD × UV và thứ tự ưu tiên</h1>
+      </div></div>
+      <div class="mx-l">
+        <section class="card mx-card">
+          <div class="k">Mỗi ô: hình thức tuyển chủ yếu · ví dụ vị trí</div>
+          <div class="tbl-wrap"><table class="mx">
+            <thead><tr><th>Ngành NTD / Ứng viên</th><th>Phổ thông</th><th>Junior</th><th>Senior</th><th>Chuyên gia</th></tr></thead>
+            <tbody>
+              <tr><th>F&amp;B<small>nhà hàng, café</small></th><td class="p1"><b>Theo ca</b>Phục vụ</td><td><b>Theo ca</b>Trưởng ca</td><td class="na">Ít nhu cầu</td><td class="na">Ít nhu cầu</td></tr>
+              <tr><th>Bán lẻ<small>siêu thị, cửa hàng</small></th><td class="p1"><b>Theo ca</b>Thu ngân, PG</td><td><b>Theo ca</b>Giám sát</td><td class="na">Ít nhu cầu</td><td class="na">Ít nhu cầu</td></tr>
+              <tr><th>TMĐT, logistics<small>sàn, shop, kho vận</small></th><td class="p1"><b>Thời vụ</b>Kho, shipper, sales</td><td><b>Theo ca</b>CSKH</td><td><b>Dự án</b>Livestream</td><td class="na">Ít nhu cầu</td></tr>
+              <tr><th>Marketing, IT<small>agency, công ty số</small></th><td class="na">Ít nhu cầu</td><td class="p1"><b>Dự án</b>Design</td><td class="p1"><b>Dự án</b>Dev, MKT</td><td><b>Ngắn hạn</b>Cố vấn</td></tr>
+              <tr><th>Giáo dục<small>trung tâm, edtech</small></th><td><b>Thời vụ</b>Tư vấn tuyển sinh</td><td class="p1"><b>Theo ca</b>Trợ giảng, gia sư</td><td class="p1"><b>Theo ca</b>Giáo viên</td><td><b>Dự án</b>Thiết kế khoá học</td></tr>
+              <tr><th>Sản xuất<small>nhà máy, KCN</small></th><td class="na"><i>Scope của dự án khác</i></td><td><b>Ngắn hạn</b>QC</td><td><b>Dự án</b>Kỹ sư</td><td class="p2"><b>Dự án</b>Chuyên gia</td></tr>
+            </tbody></table></div>
+          <div class="mx-key"><span><i class="k1"></i>Ưu tiên 1</span><span><i class="k2"></i>Ưu tiên 2</span><span><i class="k0"></i>Chưa ưu tiên</span></div>
+        </section>
+        <div class="stack gd-col">
+          <div class="k">Nên tập trung theo thứ tự</div>
+          <section class="card gd gd1"><div class="gd-k">GĐ1</div>
+            <h3>F&amp;B, Bán lẻ, TMĐT × Phổ thông</h3>
+            <ul class="dl"><li>Tận dụng nhu cầu tuyển part-time của các KH hiện hữu trên TopCV</li><li>Mở rộng nguồn UV mới</li></ul>
+            <h3>Marketing, IT, Giáo dục × Junior &amp; Senior</h3>
+            <ul class="dl"><li>Convert nhu cầu của KH hiện hữu</li><li>Dựa trên nguồn UV lợi thế</li></ul></section>
+          <section class="card gd gd2"><div class="gd-k">GĐ2</div>
+            <h3>Tệp Chuyên gia cho tất cả các ngành</h3>
+            <ul class="dl"><li>Dùng các lợi thế về các tính năng Marketing UV trên sản phẩm</li></ul></section>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 Giải pháp -->
+    <article class="part" data-sec="giai-phap" data-id="diem-noi-bat" data-title="Điểm nổi bật">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Giải pháp</div>
+        <h1>Kênh chính thống, tập trung, thân thiện</h1>
+        <p class="lead">Thiết kế phù hợp cho từng nhóm ứng viên và từng nhu cầu công việc.</p>
+      </div></div>
+      <div class="stack">
+        <div class="g3">
+          <div class="tile"><span class="num">1</span><div><b>Đa dạng nhóm ứng viên</b><p>Lao động phổ thông không yêu cầu kinh nghiệm, junior, senior, chuyên gia cao cấp.</p></div></div>
+          <div class="tile"><span class="num">2</span><div><b>Đa dạng nhu cầu tuyển dụng</b><p>Part-time, ngắn hạn, mùa vụ, theo dự án.</p></div></div>
+          <div class="tile"><span class="num">3</span><div><b>Kết nối đơn giản</b><p>Trải nghiệm tìm việc thuận tiện, mỗi nhóm một luồng riêng.</p></div></div>
+          <div class="tile"><span class="num">4</span><div><b>Vận hành nhanh gọn</b><p>Thanh toán tự động.</p></div></div>
+          <div class="tile"><span class="num">5</span><div><b>Đăng tin miễn phí</b><p>Nhà tuyển dụng chỉ trả phí cho mỗi kết nối phù hợp.</p></div></div>
+          <div class="tile"><span class="num">6</span><div><b>Xác thực hai phía</b><p>Xác thực cả nhà tuyển dụng và ứng viên; điểm uy tín gộp đánh giá, xác thực, tỉ lệ hoàn thành đơn.</p></div></div>
+        </div>
+        <div><a class="src" href="flows.html" target="_blank" rel="noopener">Xem luồng nghiệp vụ giữa các vai trò ↗</a></div>
+      </div>
+    </article>
+
+    <article class="part" data-sec="giai-phap" data-id="ket-noi" data-title="Kết nối theo nhóm">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Giải pháp · Cơ chế kết nối</div>
+        <h1>Kết nối theo nhóm</h1>
+        <p class="lead">Không bắt mọi người đi chung một khuôn CV. Bước nào không cần cho nhóm đó thì bỏ.</p>
+      </div></div>
+      <section class="card">
+        <div class="phase"><div class="phase-k">Part-time F&amp;B<span>Không cần CV</span></div><div class="flow">
+          <span class="tag">Điền thông tin cơ bản</span><span class="arrow">→</span><span class="tag">Chat / phỏng vấn online</span><span class="flow-end"><span class="arrow">→</span><span class="tag tag-ok">Nhận việc</span></span></div></div>
+        <div class="phase"><div class="phase-k">Senior<span>Có CV</span></div><div class="flow">
+          <span class="tag">CV</span><span class="arrow">→</span><span class="tag">Chat / phỏng vấn nhanh</span><span class="arrow">→</span><span class="tag">Test</span><span class="arrow">→</span><span class="tag">Phỏng vấn offline</span><span class="flow-end"><span class="arrow">→</span><span class="tag tag-ok">Nhận việc</span></span></div></div>
+        <div class="phase"><div class="phase-k">Chuyên gia cao cấp<span>Chuyên trang riêng</span></div><div>
+          <p style="margin:0;color:var(--fg-2)">Cập nhật năng lực và các dự án cá nhân một cách thu hút, sống động.</p></div></div>
+      </section>
+    </article>
+
+    <article class="part" data-sec="giai-phap" data-id="man-trang-chu" data-title="Màn Trang chủ" data-shot="home" data-href="home.html#p-home">
+      <div class="ph-h"><div><div class="eyebrow">Giải pháp · Màn hình</div><h1>Trang chủ</h1></div></div>
+      <ul class="dl" data-notes>
+        <li>Hai lối vào rõ ràng: <b>nhà tuyển dụng</b> và <b>ứng viên</b>, mỗi bên một lời hứa và một nút hành động chính.</li>
+        <li>Thông điệp "Cần ai, cần bao lâu?" đặt việc ngắn hạn theo giờ, theo ngày, theo dự án lên đầu.</li>
+        <li>Top công việc và tin đăng nổi bật của nhà tuyển dụng đang cần gấp.</li>
+      </ul>
+    </article>
+
+    <article class="part" data-sec="giai-phap" data-id="man-dang-tin" data-title="Màn NTD - Đăng tin" data-shot="e-post" data-href="employer.html#e-post" data-flow="dang-tin">
+      <div class="ph-h"><div><div class="eyebrow">Giải pháp · Màn hình nhà tuyển dụng</div><h1>Đăng tin</h1></div></div>
+      <ul class="dl" data-notes>
+        <li><b>Đăng tin miễn phí</b>: chọn hình thức thời vụ / theo giờ / theo dự án, thời hạn và mức lương theo giờ.</li>
+        <li>Tin hiện ngay ở trang Tìm việc của ứng viên sau khi đăng.</li>
+        <li>Cột <b>Top ứng viên nổi bật</b> xếp theo điểm uy tín; thông tin cá nhân ẩn đến khi ứng viên đồng ý lời mời.</li>
+        <li>Dải "Vừa chốt đơn" cho thấy giao dịch đang diễn ra trên nền tảng.</li>
+      </ul>
+    </article>
+
+    <article class="part" data-sec="giai-phap" data-id="man-tim-ung-vien" data-title="Màn NTD - Tìm ứng viên" data-shot="e-search" data-href="employer.html#e-search" data-flow="tim-ung-vien">
+      <div class="ph-h"><div><div class="eyebrow">Giải pháp · Màn hình nhà tuyển dụng</div><h1>Tìm ứng viên</h1></div></div>
+      <ul class="dl" data-notes>
+        <li>Lọc theo ngành, địa điểm, cấp bậc; ô tìm kiếm gợi ý từ <b>lịch sử tìm kiếm</b>.</li>
+        <li>Ứng viên hợp với những gì nhà tuyển dụng hay tìm được xếp lên trước, sau đó theo <b>điểm uy tín</b>.</li>
+        <li>Mỗi thẻ có 3 chỉ số: đánh giá NTD, mức xác thực, tỉ lệ hoàn thành đơn.</li>
+        <li>Một nút "Mời ứng tuyển" để bắt đầu kết nối.</li>
+      </ul>
+    </article>
+
+    <article class="part" data-sec="giai-phap" data-id="man-tao-ho-so" data-title="Màn UV - Tạo hồ sơ" data-shot="c-profile" data-href="candidate.html#c-profile" data-flow="tao-ho-so">
+      <div class="ph-h"><div><div class="eyebrow">Giải pháp · Màn hình ứng viên</div><h1>Tạo hồ sơ</h1></div></div>
+      <ul class="dl" data-notes>
+        <li>Chỉ phần <b>Giới thiệu cơ bản</b> là bắt buộc; CV không bắt buộc.</li>
+        <li>Chọn hình thức mong muốn: thời vụ, ngắn hạn, theo giờ, dự án.</li>
+        <li>Ứng viên thấy <b>điểm uy tín</b> của mình và cách tăng điểm bằng xác thực.</li>
+        <li>Gói "Đẩy top hồ sơ" đưa hồ sơ lên mục nổi bật khi NTD tìm và đăng tin.</li>
+      </ul>
+    </article>
+
+    <article class="part" data-sec="giai-phap" data-id="man-tim-viec" data-title="Màn UV - Tìm việc" data-shot="c-jobs" data-href="candidate.html#c-jobs" data-flow="tim-viec">
+      <div class="ph-h"><div><div class="eyebrow">Giải pháp · Màn hình ứng viên</div><h1>Tìm việc</h1></div></div>
+      <ul class="dl" data-notes>
+        <li>Việc thời vụ, theo giờ, theo dự án; ứng tuyển bằng hồ sơ TalentHub.</li>
+        <li>Lọc theo nhóm ngành, hình thức, mức lương, cấp bậc; ô tìm kiếm có gợi ý.</li>
+        <li>Mỗi tin ghi rõ mức lương theo giờ/buổi/tháng, địa điểm và thời hạn.</li>
+      </ul>
+    </article>
+
+    <!-- 06 Mô hình thu phí -->
+    <article class="part" data-sec="doanh-thu" data-id="mo-hinh-thu-phi" data-title="Thu phí theo giai đoạn">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Mô hình thu phí</div>
+        <h1>Mô hình thu phí theo giai đoạn</h1>
+        <p class="lead">Miễn phí đăng tin để có thanh khoản trước, thu trên lượt kết nối; sau đó thêm quảng cáo, xác thực, premium và cuối cùng là trung gian thanh toán.</p>
+      </div></div>
+      <section class="card">
+        <div class="phase"><div class="phase-k">Giai đoạn 1<span>0–6 tháng</span></div><div>
+          <p style="margin:0 0 8px">Nhà tuyển dụng <b>đăng tin miễn phí</b> để thu hút tin và ứng viên. Thu phí trên <b>lượt kết nối</b>:</p>
+          <div class="opt">
+            <div><b>Ứng viên tự ứng tuyển:</b> NTD xem hồ sơ, nếu phù hợp thì dùng điểm để mở chat/call trong app lần đầu. Nền tảng không thu thập và cung cấp số điện thoại, email.</div>
+            <div><b>NTD tìm ứng viên:</b> gửi yêu cầu kết nối; sau khi ứng viên đồng ý, NTD dùng điểm để chat.</div>
+          </div>
+          <p class="muted" style="margin:10px 0 0">Hai cách trả: mua gói điểm trả trước, hoặc quét mã thanh toán cho từng lần mở chat.</p>
+        </div></div>
+        <div class="phase"><div class="phase-k">Giai đoạn 2<span>6–18 tháng</span></div><div><ul class="dl">
+          <li><b>Quảng cáo tin đăng</b> cho nhóm không hỗ trợ tin miễn phí và nhóm cần đẩy tin, tuyển gấp, chuỗi, mùa vụ. Vẫn giữ hạn mức miễn phí cơ bản để không mất nhà tuyển dụng nhỏ.</li>
+          <li><b>Quảng cáo banner</b> của nhà tuyển dụng và ứng viên.</li>
+          <li><b>Xác thực danh tính ứng viên qua eKYC</b> và tài khoản premium cho ứng viên: lập chuyên trang, quảng cáo, gợi ý cho NTD.</li>
+        </ul></div></div>
+        <div class="phase"><div class="phase-k">Giai đoạn 3<span>12–24 tháng</span></div><div><ul class="dl">
+          <li><b>Trung gian thanh toán</b> qua đối tác có giấy phép: ký quỹ, TopCV thu phí trên từng giao dịch.</li>
+          <li><b>Thẩm định năng lực:</b> NTD trả phí để TopCV làm trung gian thẩm định năng lực ứng viên.</li>
+        </ul></div></div>
+      </section>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px">
+        <a class="src" href="flows.html#thanh-toan-ket-noi" target="_blank" rel="noopener">Xem luồng NTD thanh toán mở kết nối ↗</a>
+        <a class="src" href="flows.html#thanh-toan-uv" target="_blank" rel="noopener">Xem luồng ứng viên thanh toán Premium ↗</a>
+      </div>
+    </article>
+
+    <!-- 07 Pháp lý & Rủi ro -->
+    <article class="part" data-sec="rui-ro" data-id="ma-tran" data-title="Lừa đảo và mạo danh">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Pháp lý &amp; Rủi ro · Rủi ro chính và giải pháp phòng ngừa</div>
+        <h1>Lừa đảo và mạo danh</h1>
+      </div></div>
+      <section class="card tbl-wrap"><table class="tbl tbl-c" style="min-width:760px">
+        <thead><tr><th style="width:16%">Phạm vi</th><th style="width:38%">Rủi ro chính</th><th>Giải pháp phòng ngừa</th></tr></thead>
+        <tbody>
+          <tr><td>Lừa đảo và mạo danh</td>
+            <td><ul class="dl con"><li>Tin tuyển dụng lừa đảo</li><li>Nhà tuyển dụng giả, mạo danh</li><li>Ứng viên gian lận</li><li>Chiếm tài khoản, qua mặt eKYC bằng deepfake</li><li>Gian lận thanh toán, rửa tiền, nhà tuyển dụng né trả tiền</li></ul></td>
+            <td><ul class="dl pro"><li>Xác minh hai phía (NTD và ứng viên) theo tầng: eKYC, mã số thuế, email tên miền công ty, tài khoản ngân hàng chính chủ, tương tự cơ chế xác thực tài khoản NTD hiện tại</li><li>Xác thực hai bước, giám sát hoạt động tài khoản</li><li>Chính sách cấm thu tiền ứng viên; bộ lọc tự động chặn tin có dấu hiệu lừa đảo</li><li>Ký quỹ: giữ tiền đến khi nghiệm thu, nghiệm thu theo giai đoạn với khoản lớn</li><li>Giữ trao đổi và thanh toán trong nền tảng (khi có giải pháp thanh toán), cảnh báo ngay trên tin và khung chat</li></ul></td></tr>
+        </tbody></table></section>
+    </article>
+
+    <article class="part" data-sec="rui-ro" data-id="van-hanh-phap-ly" data-title="Vận hành">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Pháp lý &amp; Rủi ro · Rủi ro chính và giải pháp phòng ngừa</div>
+        <h1>Rủi ro vận hành</h1>
+      </div></div>
+      <section class="card tbl-wrap"><table class="tbl tbl-c" style="min-width:760px">
+        <thead><tr><th style="width:16%">Phạm vi</th><th style="width:38%">Rủi ro chính</th><th>Giải pháp phòng ngừa</th></tr></thead>
+        <tbody>
+          <tr><td>Vận hành</td>
+            <td><ul class="dl con"><li>Kiểm duyệt thủ công quá tải, bỏ sót tin tinh vi (kể cả tin AI tạo hàng loạt), chặn nhầm nhà tuyển dụng thật</li><li>Xử lý báo cáo, tranh chấp chậm và thiếu nhất quán; tiền ký quỹ bị treo lâu</li><li>An toàn người dùng: quấy rối, người dưới 18 tuổi, việc có nguy cơ tai nạn nghiêm trọng</li><li>Sự cố hệ thống</li><li>Giao dịch ngoài nền tảng, truyền thông tiêu cực khi sự cố lan truyền</li></ul></td>
+            <td><ul class="dl pro"><li>Máy lọc trước, người duyệt sau, chấm điểm rủi ro; cập nhật bộ lọc hằng tuần</li><li>Kênh tiếp nhận khiếu nại; ban hành SLA xử lý báo cáo khi đã có đủ số ca</li><li>Quy trình tranh chấp rõ: thời hạn, tiêu chí phân xử, tự nghiệm thu khi quá hạn</li><li>Phân bậc kiểm soát theo giá trị công việc để cân bằng chi phí vận hành</li><li>Kịch bản ứng phó khủng hoảng</li></ul></td></tr>
+        </tbody></table></section>
+    </article>
+
+    <article class="part" data-sec="rui-ro" data-id="phap-ly" data-title="Tuân thủ pháp lý">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Pháp lý &amp; Rủi ro · Rủi ro chính và giải pháp phòng ngừa</div>
+        <h1>Tuân thủ pháp lý</h1>
+      </div></div>
+      <section class="card tbl-wrap"><table class="tbl tbl-c" style="min-width:760px">
+        <thead><tr><th style="width:16%">Phạm vi</th><th style="width:38%">Rủi ro chính</th><th>Giải pháp phòng ngừa</th></tr></thead>
+        <tbody>
+          <tr><td>Tuân thủ pháp lý</td>
+            <td><ul class="dl con"><li>Dòng tiền ký quỹ có thể cần giấy phép trung gian thanh toán</li><li>Bị xem là quan hệ lao động thay vì dịch vụ</li><li>Trách nhiệm nền tảng khi để nội dung lừa đảo tồn tại</li><li>Bản quyền sản phẩm, điều khoản sử dụng chưa rõ</li></ul></td>
+            <td><ul class="dl pro"><li>Pháp chế xác nhận mô hình dòng tiền và hợp đồng mẫu trước khi triển khai</li><li>Hợp tác ngân hàng hoặc đối tác thanh toán có giấy phép</li><li>Điều khoản dễ hiểu: phạm vi, nghiệm thu, quyền sở hữu sản phẩm, quyền đóng băng tiền</li></ul></td></tr>
+        </tbody></table></section>
+    </article>
+
+    <!-- 08 Phương án chạy thử -->
+    <article class="part" data-sec="pilot" data-id="pilot" data-title="Lộ trình thử nghiệm">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Phương án chạy thử</div>
+        <h1>Thử nghiệm có kiểm soát</h1>
+        <p class="lead">Bắt đầu với việc mô tả rõ và nhà tuyển dụng đã xác minh. Chỉ mở rộng khi đã đo được nhu cầu thật và kiểm soát được tỉ lệ vi phạm.</p>
+      </div></div>
+      <div class="stack">
+        <section class="card">
+          <div class="phase"><div class="phase-k">Giai đoạn 1<span>Thử nghiệm</span></div><div>
+            <p style="margin:0">Chỉ mở nhóm việc rủi ro thấp: Content, SEO, thiết kế, video, Marketing, chăm sóc khách hàng online, gia sư, vận hành thương mại điện tử.</p></div></div>
+          <div class="phase"><div class="phase-k">Giai đoạn 2<span>Tiêu chuẩn tin</span></div><div>
+            <p style="margin:0">Bắt buộc đủ thông tin đơn vị, người phụ trách, mô tả, thời gian, cách trả lương, hợp đồng. Cấm tin đòi ứng viên nộp tiền.</p></div></div>
+          <div class="phase"><div class="phase-k">Giai đoạn 3<span>Xác minh, kiểm duyệt</span></div><div><ul class="dl">
+            <li>Xác minh pháp lý và người đại diện tuyển dụng; đối chiếu thông tin doanh nghiệp với nội dung tin</li>
+            <li>Bộ từ khoá cảnh báo; tin rủi ro trung bình và cao chuyển duyệt thủ công</li>
+            <li>Chức năng báo cáo tin đáng ngờ; theo dõi doanh nghiệp bị phản ánh nhiều</li></ul></div></div>
+          <div class="phase"><div class="phase-k">Giai đoạn 4<span>Đánh giá</span></div><div>
+            <p style="margin:0">Đo các chỉ số đánh giá để quyết định mở rộng.</p></div></div>
+        </section>
+      </div>
+    </article>
+
+    <article class="part" data-sec="pilot" data-id="chien-dich" data-title="Hai chiến dịch">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Phương án chạy thử</div>
+        <h1>Hai chiến dịch, mở dần nhà tuyển dụng</h1>
+      </div></div>
+      <div class="stack">
+        <div class="g2">
+          <div class="card card-b"><div class="k">Chiến dịch 1</div><h3>Nhà tuyển dụng đã từng đăng tin</h3><p class="muted" style="font-size:14px;margin:0">TopCV gửi thông báo hoặc chạy chiến dịch nhỏ tới nhà tuyển dụng thân thiết. Giảm tối đa rủi ro doanh nghiệp ma.</p></div>
+          <div class="card card-b"><div class="k">Chiến dịch 2</div><h3>Thu hút nhà tuyển dụng mới</h3><p class="muted" style="font-size:14px;margin:0">Bắt đầu khi chiến dịch 1 đã có một số đơn hàng. Bước kiểm duyệt cần chặt hơn.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="part" data-sec="pilot" data-id="chi-so" data-title="Chỉ số đánh giá">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Phương án chạy thử</div>
+        <h1>Chỉ số đánh giá sau thử nghiệm</h1>
+        <p class="lead">Danh sách chỉ số từ báo cáo thị trường.</p>
+      </div></div>
+      <div class="stack">
+        <div class="g3">
+          <div class="card card-b"><div class="k">Nguồn cầu</div><ul class="dl"><li>Số nhà tuyển dụng đăng tin online</li><li>Số tin online được duyệt</li><li>Tỉ lệ doanh nghiệp quay lại đăng tin</li></ul></div>
+          <div class="card card-b"><div class="k">Nguồn cung</div><ul class="dl"><li>Lượt tìm kiếm và lượt xem tin</li><li>Số lượt ứng tuyển</li><li>Tỉ lệ ứng viên phù hợp</li></ul></div>
+          <div class="card card-b"><div class="k">An toàn và doanh thu</div><ul class="dl"><li>Tỉ lệ tin bị báo cáo hoặc vi phạm</li><li>Doanh thu từ danh mục việc làm online</li></ul></div>
+        </div>
+        <div class="card card-b"><div class="k">Thu phí khi thử nghiệm</div><p style="margin:0;color:var(--fg-2)">Đăng tin miễn phí, thu trên lượt kết nối.</p></div>
+      </div>
+    </article>
+
+    <article class="part" data-sec="pilot" data-id="du-lieu" data-title="Dữ liệu cần bổ sung">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Bước tiếp theo</div>
+        <h1>Lấp khoảng trống dữ liệu trước khi chốt mục tiêu doanh thu 2027</h1>
+      </div></div>
+      <div class="g2">
+        <section class="card"><div class="card-h"><h2>Dữ liệu cần bổ sung</h2></div><div class="card-b"><ul class="dl">
+          <li>Số tin part-time, freelance thực tế theo ngành trên TopCV và các sàn.</li>
+          <li>Quy mô nhu cầu nhóm gia sư, giáo dục trực tuyến.</li>
+          <li>Quy mô tệp chuyên gia sẵn sàng tư vấn theo dự án.</li>
+        </ul></div></section>
+        <section class="card"><div class="card-h"><h2>Rủi ro gắn với số liệu</h2></div><div class="card-b"><ul class="dl con">
+          <li>57,5% việc làm của thanh niên là phi chính thức, chỉ 41,4% tham gia BHXH.</li>
+          <li>Nhóm "CTV chốt đơn, việc online" là nơi lừa đảo nhiều nhất: xác thực nhà tuyển dụng là điều kiện để mở rộng.</li>
+        </ul></div></section>
+      </div>
+    </article>
+
+    <section class="divider" id="divider" aria-live="polite"></section>
+    <div class="pbar" id="pbar" role="toolbar" aria-label="Điều khiển trình chiếu"><button type="button" data-go="-1" aria-label="Trang trước">←</button><span class="pc" id="pcount"></span><button type="button" data-go="1" aria-label="Trang sau">→</button><button type="button" data-exit>Thoát (Esc)</button></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  const APP = ''; /* site pages are siblings: same folder on the Worker and inside the artifact */
+  /* id, number, title, short label (phone menu), status shown under the title */
+  const SECS = [
+    ['nhom', 'Thông tin nhóm', 'Nhóm', ''],
+    ['van-de', 'Vấn đề/Cơ hội', 'Vấn đề', ''],
+    ['doi-thu', 'Phân tích đối thủ', 'Đối thủ', ''],
+    ['phan-khuc', 'Phân khúc NTD & UV', 'Phân khúc', ''],
+    ['giai-phap', 'Giải pháp', 'Giải pháp', ''],
+    ['doanh-thu', 'Mô hình thu phí', 'Thu phí', ''],
+    ['rui-ro', 'Pháp lý & Rủi ro', 'Rủi ro', ''],
+    ['pilot', 'Phương án chạy thử', 'Chạy thử', '']
+  ];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pad = (i) => String(i + 1).padStart(2, '0');
+  const parts = Array.from(document.querySelectorAll('.part'));
+  const secParts = (id) => parts.filter((p) => p.dataset.sec === id);
+  const key = (p) => p.dataset.sec === p.dataset.id ? p.dataset.id : p.dataset.sec + '/' + p.dataset.id;
+
+  /* Team member placeholders */
+  document.getElementById('members').innerHTML = [1, 2, 3, 4, 5].map((n) =>
+    '<div class="card mem"><div class="ava"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>' +
+    '<div class="muted">Thành viên ' + n + '</div><div class="line b">Họ và tên</div><div class="line">Vị trí</div><div class="line">Đơn vị</div></div>').join('');
+
+  /* Screen parts: screenshot + notes + links */
+  parts.filter((p) => p.dataset.shot).forEach((p) => {
+    const notes = p.querySelector('[data-notes]');
+    const box = document.createElement('div');
+    box.className = 'shot-l';
+    box.innerHTML = '<figure class="shot"><img src="assets/img/screens/' + p.dataset.shot + '.webp" width="1280" height="800" loading="lazy" alt="Ảnh màn hình ' + esc(p.dataset.title) + ' trong bản mẫu"></figure>' +
+      '<div><div class="k">Trên màn hình này</div></div>';
+    box.lastChild.appendChild(notes);
+    box.lastChild.insertAdjacentHTML('beforeend', '<div class="btns"><a class="btn btn-primary" target="_blank" rel="noopener" href="' + APP + p.dataset.href + '">Mở màn hình ↗</a>' +
+      (p.dataset.flow ? '<a class="btn" target="_blank" rel="noopener" href="' + APP + 'flows#' + p.dataset.flow + '">Xem luồng ↗</a>' : '') + '</div>');
+    p.appendChild(box);
+  });
+
+  /* Halftone chevron of dots, like the template's section divider slides: dots grow toward the band's centre line */
+  function dots(w, h, step, band) {
+    let c = '';
+    for (let y = 6; y < h; y += step) for (let x = 6; x < w; x += step) {
+      const t = y / h, xc = (t < .6 ? .12 + t / .6 * .62 : .74 - (t - .6) / .4 * .4) * w, d = Math.abs(x - xc);
+      if (d < band) { const k = 1 - d / band; c += '<circle cx="' + x + '" cy="' + y + '" r="' + (step * .08 + step * .26 * k * (.45 + .55 * t)).toFixed(1) + '" opacity="' + (.2 + .8 * k).toFixed(2) + '"/>'; }
+    }
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" fill="#00DD64" aria-hidden="true">' + c + '</svg>';
+  }
+  const DOTS = dots(380, 220, 13, 58);
+
+  /* Eyebrow on every part is exactly the table-of-contents entry: section number · section name */
+  parts.forEach((p) => {
+    const i = SECS.findIndex((s) => s[0] === p.dataset.sec);
+    const ey = p.querySelector('.eyebrow');
+    const tag = '<b>' + pad(i) + '</b> · ';
+    if (ey) ey.innerHTML = tag + esc(SECS[i][1]);
+    else p.querySelector('h1').insertAdjacentHTML('beforebegin', '<div class="eyebrow">' + tag + esc(SECS[i][1]) + '</div>');
+    if (secParts(p.dataset.sec)[0] === p) {
+      p.classList.add('sec-start');
+      p.insertAdjacentHTML('afterbegin', '<div class="hero">' + DOTS + '<span class="hero-b"><span class="logo">TH</span>TalentHub</span><span class="hero-n">' + pad(i) + '</span><span class="hero-t">' + esc(SECS[i][1]) + '</span>' +
+        (secParts(p.dataset.sec).length > 1 ? '<ol class="hero-l">' + secParts(p.dataset.sec).map((x) => '<li>' + esc(x.dataset.title) + '</li>').join('') + '</ol>' : '') + '</div>');
+    }
+  });
+
+  /* Title-row links kept together on the right */
+  parts.forEach((p) => {
+    const ph = p.querySelector('.ph-h'), links = ph.querySelectorAll(':scope>a.btn');
+    if (!links.length) return;
+    const act = document.createElement('div');
+    act.className = 'ph-act';
+    links.forEach((a) => act.appendChild(a));
+    ph.appendChild(act);
+  });
+
+  /* Each part's content sits in .fit; everything after the title block goes in .fb, which present mode scales to the frame */
+  parts.forEach((p) => {
+    const f = document.createElement('div'), b = document.createElement('div');
+    f.className = 'fit'; b.className = 'fb';
+    while (p.firstChild) (p.firstChild.classList && /\b(hero|ph-h)\b/.test(p.firstChild.className) ? f : b).appendChild(p.firstChild);
+    f.appendChild(b); p.appendChild(f);
+  });
+
+  const menu = document.getElementById('menu');
+  let cur = -1;
+
+  function renderMenu() {
+    const p = parts[cur];
+    menu.innerHTML = '<p class="menu-h">Nội dung trình bày</p><ol>' + SECS.map((s, i) => {
+      const ps = secParts(s[0]);
+      const on = p.dataset.sec === s[0];
+      return '<li><a class="mi' + (on ? ' on' : '') + '" href="#' + key(ps[0]) + '"' + (on ? ' aria-current="true"' : '') + '><span class="mi-n">' + pad(i) + '</span>' +
+        '<span><span class="full">' + esc(s[1]) + '</span><span class="short">' + esc(s[2]) + '</span></span>' + (s[3] ? '<span class="mi-s">' + esc(s[3]) + '</span>' : '') + '</a>' +
+        (on && ps.length > 1 ? '<div class="sub">' + ps.map((x) => '<a class="si' + (x === p ? ' on' : '') + '" href="#' + key(x) + '">' + esc(x.dataset.title) + '</a>').join('') + '</div>' : '') + '</li>';
+    }).join('') + '</ol>';
+    /* Phone: the section chips scroll sideways; centre the current one without moving the page */
+    const on = menu.querySelector('.mi.on'), ol = menu.querySelector('ol');
+    if (on && window.matchMedia('(max-width:900px)').matches) ol.scrollLeft = on.offsetLeft - ol.offsetLeft - (ol.clientWidth - on.offsetWidth) / 2;
+  }
+
+  function show(i, scroll) {
+    if (!parts[i]) return;
+    if (i !== cur) {
+      if (cur >= 0) parts[cur].classList.remove('on');
+      cur = i;
+      parts[i].classList.add('on');
+      renderMenu();
+      document.title = parts[i].dataset.title + ' · Trình bày dự án TalentHub';
+    }
+    if (scroll && !presenting) parts[i].scrollIntoView({ block: 'start' });
+    fit();
+  }
+
+  function fromHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let i = parts.findIndex((p) => key(p) === h);
+    if (i < 0) i = parts.findIndex((p) => p.dataset.sec === h.split('/')[0]);
+    show(i < 0 ? 0 : i, cur >= 0 || !!location.hash);
+  }
+  /* Present mode: fullscreen when the browser allows it (an embedded frame may not), otherwise fill the window.
+     Slides run in a fixed sequence: a divider slide for each section, then its parts. */
+  const FW = 1440, FH = 810, pcount = document.getElementById('pcount'), divider = document.getElementById('divider');
+  const seq = [];
+  SECS.forEach((s, i) => { seq.push({ d: i }); secParts(s[0]).forEach((p) => seq.push({ p: parts.indexOf(p) })); });
+  seq.push({ d: -1 }); /* closing "Cảm ơn" slide */
+  const seqOf = (i) => seq.findIndex((x) => x.p === i);
+  let presenting = false, pos = 0, hold = false, idle = 0;
+
+  function fit() {
+    parts.forEach((p) => { if (!presenting || p !== parts[cur]) { p.style.zoom = ''; delete p.dataset.no; const b = p.querySelector('.fb'); b.style.zoom = ''; b.style.width = ''; b.style.marginTop = ''; } });
+    divider.style.zoom = '';
+    if (!presenting) return;
+    pcount.textContent = (pos + 1) + ' / ' + seq.length;
+    const el = document.body.classList.contains('on-divider') ? divider : parts[cur];
+    el.dataset.no = pos + 1;
+    el.style.zoom = 1;
+    if (el !== divider) {
+      const b = el.querySelector('.fb'), ph = el.querySelector('.ph-h'), cs = getComputedStyle(el);
+      const aw = FW - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const ah = FH - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - ph.offsetHeight - parseFloat(getComputedStyle(ph).marginBottom);
+      /* The box gets width aw/z so after zooming it is exactly the frame width and grids reflow to match;
+         search for the largest zoom (up to 1.6x for short slides) whose height still fits under the title */
+      const tryZ = (z) => { b.style.zoom = z.toFixed(3); b.style.width = (aw / z).toFixed(1) + 'px'; return b.getBoundingClientRect().height <= ah + 1; };
+      let lo = .45, hi = 1.6;
+      if (tryZ(1)) { lo = 1; if (tryZ(hi)) lo = hi; }
+      else hi = 1;
+      if (lo < hi) { for (let k = 0; k < 9; k++) { const m = (lo + hi) / 2; if (tryZ(m)) lo = m; else hi = m; } }
+      tryZ(lo);
+      /* A short slide still leaves room at full zoom: put a third of it above the body so it neither hugs the title nor leaves the bottom bare */
+      b.style.marginTop = Math.max(0, (ah - b.getBoundingClientRect().height) / 3 / lo).toFixed(0) + 'px'; /* margins scale with zoom */
+    }
+    el.style.zoom = Math.min(innerWidth / FW, innerHeight / FH).toFixed(4);
+  }
+  function renderDivider(i) {
+    if (i < 0) {
+      divider.innerHTML = '<div class="dv-b"><span class="logo">TH</span>TalentHub<span class="dv-team">BÁ KHÍ<small>Không sợ khá bí</small></span></div>' + dots(560, 810, 18, 96) +
+        '<div class="dv-n">Cảm ơn</div><div class="dv-t">Hỏi đáp và góp ý</div>' +
+        '<ol class="dv-l"><li>Bản mẫu TalentHub</li><li>Luồng nghiệp vụ</li></ol>';
+      return;
+    }
+    const s = SECS[i];
+    divider.innerHTML = '<div class="dv-b"><span class="logo">TH</span>TalentHub<span class="dv-team">BÁ KHÍ<small>Không sợ khá bí</small></span></div>' + dots(560, 810, 18, 96) +
+      '<div class="dv-n">' + pad(i) + '</div><div class="dv-t">' + esc(s[1]) + '</div>' +
+      '<ol class="dv-l">' + secParts(s[0]).map((p) => '<li>' + esc(p.dataset.title) + '</li>').join('') + '</ol>';
+  }
+  function go(n) {
+    pos = Math.max(0, Math.min(seq.length - 1, n));
+    const it = seq[pos];
+    const target = 'd' in it ? (it.d < 0 ? parts[parts.length - 1] : secParts(SECS[it.d][0])[0]) : parts[it.p];
+    if ('d' in it) renderDivider(it.d);
+    document.body.classList.toggle('on-divider', 'd' in it);
+    if (cur !== parts.indexOf(target)) { hold = true; location.hash = key(target); } else fit();
+  }
+  function wake() {
+    document.body.classList.add('awake'); document.body.classList.remove('idle');
+    clearTimeout(idle); idle = setTimeout(() => document.body.classList.replace('awake', 'idle'), 2200);
+  }
+  function present(on) {
+    if (on === presenting) return;
+    presenting = on;
+    document.body.classList.toggle('present', on);
+    if (on) {
+      const el = document.documentElement;
+      if (el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
+      wake();
+      const first = secParts(parts[cur].dataset.sec)[0] === parts[cur];
+      go(seqOf(cur) - (first ? 1 : 0));
+    } else {
+      document.body.classList.remove('awake', 'idle', 'on-divider');
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      fit();
+      parts[cur].scrollIntoView({ block: 'start' });
+    }
+  }
+  function step(d) {
+    if (presenting) go(pos + d);
+  }
+  document.addEventListener('click', (e) => {
+    /* Menu link to the part already in the URL fires no hashchange, so scroll to it here */
+    const m = e.target.closest('.menu a[href^="#"]');
+    if (m && m.hash === location.hash) { e.preventDefault(); fromHash(); return; }
+    if (e.target.closest('[data-present]')) present(true);
+    else if (e.target.closest('[data-exit]')) present(false);
+    else { const g = e.target.closest('[data-go]'); if (g) step(+g.dataset.go); }
+  });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && presenting) present(false); });
+  window.addEventListener('resize', fit);
+  document.addEventListener('mousemove', () => { if (presenting) wake(); });
+
+  /* Page view: as the reader scrolls, the part under the header becomes current (menu highlight, URL) */
+  let spy = 0;
+  window.addEventListener('scroll', () => {
+    if (presenting) return;
+    cancelAnimationFrame(spy);
+    spy = requestAnimationFrame(() => {
+      let i = 0;
+      parts.forEach((p, k) => { if (p.getBoundingClientRect().top <= 160) i = k; });
+      if (i !== cur) { show(i, false); history.replaceState(null, '', '#' + key(parts[i])); }
+    });
+  }, { passive: true });
+
+  window.addEventListener('hashchange', () => {
+    fromHash();
+    if (!presenting) return;
+    if (hold) hold = false;
+    else { pos = seqOf(cur); document.body.classList.remove('on-divider'); }
+    fit();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (presenting && e.key === 'Escape') { present(false); return; }
+    if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'f' || e.key === 'F') { present(!presenting); return; }
+    if (presenting && (e.key === ' ' || e.key === 'Enter') && !e.target.closest('a,button')) { e.preventDefault(); step(e.shiftKey ? -1 : 1); return; }
+    const d = e.key === 'ArrowRight' || e.key === 'PageDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'PageUp' ? -1 : 0;
+    if (d && presenting) { e.preventDefault(); step(d); }
+  });
+  let tx = null, ty = 0;
+  document.addEventListener('touchstart', (e) => { if (presenting && e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (presenting && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('.pbar')) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  fromHash();
+
+  /* Notes anywhere: on claude.ai through the shell's own comment composer; on the Worker domain through the
+     shared notes API (assets/js/presentation-notes-client.js), loaded only there */
+  (async () => {
+    const c = window.claude && window.claude.use ? await window.claude.use('comments').catch(() => null) : null;
+    if (!c) {
+      if (/\.workers\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.body.appendChild(Object.assign(document.createElement('script'), { src: 'assets/js/presentation-notes-client.js' }));
+      return;
+    }
+    const main = document.getElementById('main');
+    document.body.insertAdjacentHTML('beforeend', '<button class="btn btn-primary note-fab" type="button" title="Bôi đen chữ rồi bấm, hoặc bấm rồi chọn chỗ cần ghi chú"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Ghi chú</button><div class="note-tip" role="status">Bấm vào chỗ cần ghi chú · Esc để huỷ</div>');
+    const fab = document.querySelector('.note-fab');
+    document.body.classList.add('can-comment');
+    const stop = (err) => { if (['unavailable', 'not_granted', 'capability_disabled', 'capability_removed', 'forbidden'].includes(err && err.code)) document.body.classList.remove('can-comment', 'note-pick'); };
+    const open = (target) => c.openComposer(target).catch(stop);
+    const pick = (on) => document.body.classList.toggle('note-pick', on);
+    fab.addEventListener('mousedown', (e) => e.preventDefault()); /* keep the reader's text selection */
+    fab.addEventListener('click', () => {
+      const sel = getSelection();
+      if (sel && !sel.isCollapsed && main.contains(sel.anchorNode)) { open({ range: sel.getRangeAt(0) }); return; }
+      pick(!document.body.classList.contains('note-pick'));
+    });
+    /* Pick mode: the next click inside the deck anchors the note to that element instead of following a link */
+    document.addEventListener('click', (e) => {
+      if (!document.body.classList.contains('note-pick') || e.target.closest('.note-fab') || !main.contains(e.target)) return;
+      e.preventDefault(); e.stopPropagation(); pick(false);
+      open({ element: e.target });
+    }, true);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pick(false); });
+  })();
+})();
+</script>
+</html>

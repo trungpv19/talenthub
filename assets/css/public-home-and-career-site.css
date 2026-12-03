@@ -1,0 +1,86 @@
+/* Public home (p-home) + company career site (p-company). Prefix: .ph-*
+   The public pages are more expressive than the work apps: illustrated avatars, hue-tinted company logos,
+   gold/silver/bronze ranks and a soft green band behind "Top ứng viên". --h is a per-company hue. */
+.content:has(.ph-hero), .content:has(.ph-site) { display: flex; flex-direction: column; gap: 44px; }
+.ph-section-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.ph-section-h h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.ph-kicker { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 4px; }
+a.text-btn { text-decoration: none; }
+.ph-credit { text-align: center; margin-top: -24px; }
+
+/* Hero + two entry boxes */
+.ph-hero { text-align: center; padding-top: 8px; }
+.ph-hero h1 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.025em; line-height: 1.15; }
+.ph-answer { color: var(--accent-text); }
+.ph-hero p { margin-top: 10px; font-size: 15.5px; }
+.ph-entries { margin-top: -20px; }
+.ph-entry { padding: 24px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+.ph-entry::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--accent); }
+.ph-entry h2 { font-size: 22px; letter-spacing: -.02em; }
+.ph-entry .eyebrow { margin: 0; }
+.ph-entry-list { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+.ph-entry-list li { display: flex; gap: 8px; align-items: flex-start; }
+.ph-entry-list .ic { color: var(--accent-text); margin-top: 2px; }
+.ph-entry-cta { margin-top: auto; padding-top: 10px; }
+
+/* Company logo (neutral tile, same for every company so cards stay calm) + illustrated avatar */
+.ph-brand { color: var(--fg-2); }
+.ph-photo { background: var(--surface); }
+.ph-photo > img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.avatar.ph-photo:not(.has-v) { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line); }
+
+
+/* "Top ứng viên" band */
+/* Plain section like the others: no tinted panel behind it */
+.ph-band { background: none; border: 0; padding: 0; }
+.ph-tabs { margin: -6px 0 16px; }
+
+.ph-rating { display: inline-flex; align-items: center; gap: 6px; }
+.ph-rating b { font-size: 13.5px; }
+.ph-starbar { font-size: 13px; letter-spacing: 1px; line-height: 1; background: linear-gradient(90deg, #F59E0B var(--p), #E2E8F0 var(--p)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Rank marker: medals for the top 3 */
+.ph-rank { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; border: 1.5px solid var(--line-strong); color: var(--fg-2); font-size: 12px; font-weight: 600; background: var(--surface); }
+
+/* Company ranking cards */
+.ph-co { padding: 18px 16px 16px; gap: 14px; }
+.ph-co::before { content: none; }
+.ph-co-id { display: flex; gap: 12px; align-items: center; flex: 1; min-width: 0; border: 0; background: none; padding: 0; text-align: left; color: inherit; }
+.ph-co-id .grow { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ph-co-id .t { font-weight: 600; font-size: 14.5px; }
+.ph-co-id:hover .t { color: var(--accent-text); }
+.ph-co-id .d { font-size: 12.5px; color: var(--fg-3); }
+.ph-co-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--fg-2); }
+.ph-co-stats b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ph-co-f { --gap: 8px; margin-top: auto; }
+.ph-follow .on, .ph-follow.is-on .off { display: none; }
+.ph-follow.is-on .on { display: inline; }
+.ph-follow:not(.is-on) { border-color: var(--accent); color: var(--accent-text); }
+.ph-follow.is-on { background: var(--sunken); border-color: var(--line); color: var(--fg-2); }
+
+/* Career site */
+.ph-site-h { overflow: hidden; }
+.ph-cover { height: 104px; background: linear-gradient(120deg, var(--accent-soft), var(--sunken)); border-bottom: 1px solid var(--line); }
+.ph-site-id { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; padding: 16px 24px 20px; }
+.ph-site-id > .org { margin-top: -52px; --org-size: 72px; font-size: 24px; border-radius: var(--r-lg); box-shadow: 0 0 0 4px var(--surface); }
+.ph-site-id > .grow { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ph-site-id h1 { font-size: 24px; letter-spacing: -.02em; }
+.ph-site-a { --gap: 8px; }
+.ph-kv { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
+.ph-kv > span:last-child { text-align: right; font-weight: 500; }
+.ph-site { margin-top: -20px; }
+.content:has(.ph-site) > .back-link { margin-bottom: -28px; }
+
+@media (max-width: 640px) {
+  .content:has(.ph-hero), .content:has(.ph-site) { gap: 32px; }
+  .ph-band { padding: 18px 12px; border-radius: 16px; }
+  .ph-section-h h2 { font-size: 20px; }
+  .ph-entry { padding: 20px; }
+  .ph-entry-cta > .btn { flex: 1 1 auto; }
+  .ph-starbar { font-size: 11px; letter-spacing: 0; }
+  .ph-site-id { padding: 16px; }
+  .ph-site-id > .org { --org-size: 60px; margin-top: -46px; font-size: 20px; }
+  .ph-site-id > .grow { flex-basis: 100%; }
+  .ph-site-a { width: 100%; }
+  .ph-site-a > .btn { flex: 1; }
+}

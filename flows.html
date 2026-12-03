@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luồng nghiệp vụ TalentHub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: product flow reference for the TalentHub team, styled as one more screen of the prototype
+   IDEA a sequence diagram that plays itself: each step is a hand-off arrow between roles
+   PICTURE role lifelines (only the roles in this scenario), arrows on the left, step text in its own column
+   COLOUR the prototype's tokens: white-first, slate canvas #F8FAFC, TopCV green #00B14F; role colours green NTD,
+     slate TalentHub, blue Ứng viên, amber VHDV (same blue/amber as the prototype's verification tiers),
+     violet for the external payment partner
+   TYPE Inter 400/500/600, the prototype's face and weights
+   LAYOUT prototype top navbar, page header with controls, scenario chips, diagram card + sticky side cards */
+:root{color-scheme:light;--bg:#F8FAFC;--surface:#FFFFFF;--sunken:#F1F5F9;--line:#E2E8F0;--line-strong:#CBD5E1;--fg:#0F172A;--fg-2:#475569;--fg-3:#64748B;--accent:#00B14F;--accent-hover:#009643;--accent-soft:#EAF8F0;--accent-text:#00873D;--ntd:#00B14F;--th:#64748B;--uv:#0284C7;--ad:#D97706;--pay:#7C3AED;--r:8px;--r-lg:12px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent-text);text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--surface)}
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.topnav-in{min-height:60px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;color:var(--fg);font-weight:600;font-size:15px;letter-spacing:-.02em}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.brand .app{font-weight:500;color:var(--fg-3);padding-left:10px;border-left:1px solid var(--line)}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:safe center;overflow-x:auto;scrollbar-width:none}
+.nav-link{flex:none;display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:var(--r);color:var(--fg-2);font-size:14px;font-weight:500;white-space:nowrap}
+.nav-link:hover{background:var(--sunken);color:var(--fg)}
+.nav-link.is-active{color:var(--accent-text);background:var(--accent-soft)}
+.content{padding-block:32px 48px}
+.page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.page-h>.grow{flex:1 1 min(100%,520px)}
+.eyebrow{font-size:13px;font-weight:500;color:var(--fg-3);margin-bottom:6px}
+h1{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.25;margin:0}
+.sub{color:var(--fg-2);margin:5px 0 0;max-width:72ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:var(--r);border:1px solid #A7DFBE;background:var(--surface);color:var(--accent-text);font:500 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;min-width:92px}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn:focus-visible,.chip:focus-visible,.lbl:focus-visible,.nav-link:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.chain{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--fg-2);cursor:pointer;margin-left:4px}
+.chain input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.picker{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.grp{display:grid;grid-template-columns:152px minmax(0,1fr);align-items:center;gap:6px 12px}
+.grp-h{font-size:13px;font-weight:600;color:var(--fg-2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.grp-c{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--fg-2);font:400 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--line-strong);color:var(--fg)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text);font-weight:500}
+.layout{display:grid;gap:16px}
+@media(min-width:980px){.layout{grid-template-columns:minmax(0,2.3fr) minmax(290px,1fr);align-items:start}.side{position:sticky;top:76px}.cap .card-b{min-height:200px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card-h h2{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0}
+.card-b{padding:18px}
+.muted{color:var(--fg-3);font-size:12.5px}
+.fig{position:relative;overflow:hidden;min-height:420px;border-radius:0 0 var(--r-lg) var(--r-lg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.role-h{position:absolute;top:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:600;color:var(--fg);white-space:nowrap;max-width:calc(var(--w) - 8px);overflow:hidden;text-overflow:ellipsis}
+.role-h.sm{padding:0 7px;gap:0}
+.role-h.sm .dot{display:none}
+.steps-h{position:absolute;top:19px;font-size:13.5px;font-weight:500;color:var(--fg-3)}
+.split{stroke:var(--line);stroke-width:1}
+.lbl{position:absolute;font-size:15px;line-height:1.4;color:var(--fg-3);cursor:pointer;padding:2px 0;display:flex;align-items:flex-start;gap:10px}
+.lbl>span:last-child{padding-top:2px}
+.lbl .no{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:600;border:1.5px solid var(--line-strong);color:var(--fg-2);background:var(--surface)}
+.lbl.done{color:var(--fg)}
+.lbl.done .no{border-color:var(--c);color:var(--fg)}
+.lbl.on{color:var(--fg);font-weight:600}
+.lbl.on .no{background:var(--c);border-color:var(--c);color:#fff}
+.band-r{opacity:.05}
+.life{stroke-width:1.5;stroke-dasharray:4 5;opacity:.6}
+.arr{fill:none;stroke:var(--line-strong);stroke-width:2.5;stroke-dasharray:5 5}
+.arr.done{stroke:var(--fg-3);stroke-dasharray:none}
+.arr.on{stroke:var(--c);stroke-width:3;stroke-dasharray:none}
+.ah{fill:var(--line-strong)}
+.ah.done{fill:var(--fg-3)}
+.ah.on{fill:var(--c)}
+.act{opacity:.3}
+.act.done,.act.on{opacity:1}
+.tok{stroke:#fff;stroke-width:3}
+.side{display:grid;gap:16px}
+.goal p{margin:0;color:var(--fg-2)}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;color:var(--fg-2);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.cap-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--fg-3)}
+.bar{flex:1 1 80px;height:6px;border-radius:99px;background:var(--sunken);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .3s}
+.cap h3{font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.01em;margin:14px 0 6px}
+.cap p{margin:0 0 10px;color:var(--fg-2)}
+.alt{display:flex;gap:8px;padding:10px 12px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);font-size:13px;color:var(--fg-2)}
+.alt b{flex:none;color:var(--fg);font-weight:600;white-space:nowrap}
+.cap a{font-weight:500;font-size:13.5px}
+.cap a:hover{text-decoration:underline;text-underline-offset:2px}
+.note{font-size:12.5px;color:var(--fg-3);margin:20px 0 0}
+@media(max-width:900px){.topnav-in{flex-wrap:wrap;gap:8px 12px;padding-top:10px}.brand .app{display:none}.nav-links{order:3;flex:0 0 100%;justify-content:flex-start;padding-bottom:8px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}.content{padding-block:20px 40px}}
+@media(max-width:640px){.grp{grid-template-columns:minmax(0,1fr)}.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}h1{font-size:22px}.lbl{font-size:14px;gap:7px}.lbl .no{width:24px;height:24px;font-size:12px}.chain{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<nav class="topnav" aria-label="TalentHub">
+  <div class="wrap topnav-in">
+    <a class="brand" href="index.html"><span class="logo">TH</span>TalentHub<span class="app">Luồng nghiệp vụ</span></a>
+    <div class="nav-links">
+      <a class="nav-link" href="home.html">Trang chủ</a>
+      <a class="nav-link" href="employer.html">Nhà tuyển dụng</a>
+      <a class="nav-link" href="candidate.html">Ứng viên</a>
+      <a class="nav-link" href="admin.html" title="Vận hành dịch vụ">VHDV</a>
+      <a class="nav-link is-active" aria-current="page">Luồng nghiệp vụ</a>
+      <a class="nav-link" href="trinh-bay.html">Trình bày</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap content">
+  <div class="page-h">
+    <div class="grow">
+      <div class="eyebrow">Tài liệu sản phẩm</div>
+      <h1>Luồng nghiệp vụ TalentHub</h1>
+      <p class="sub">Mỗi tình huống chạy lần lượt từng bước giữa các vai trò: ai làm gì, hệ thống xử lý ra sao, và chuyện gì xảy ra nếu khác đi.</p>
+    </div>
+    <div class="ctl">
+      <button class="btn" id="prev" aria-label="Bước trước">← Trước</button>
+      <button class="btn btn-primary" id="play">Dừng</button>
+      <button class="btn" id="next" aria-label="Bước sau">Sau →</button>
+      <label class="chain"><input type="checkbox" id="chain" checked>Tự chuyển tình huống</label>
+    </div>
+  </div>
+
+  <nav class="picker" id="picker" aria-label="Tình huống"></nav>
+
+  <div class="layout">
+    <section class="card">
+      <div class="card-h"><h2>Sơ đồ luồng</h2><span class="muted">Bấm vào một bước để nhảy tới</span></div>
+      <div class="fig" id="stage"><svg id="svg" aria-hidden="true"></svg></div>
+    </section>
+    <aside class="side">
+      <section class="card goal" id="goal"></section>
+      <section class="card cap"><div class="card-h"><h2>Bước đang xem</h2></div><div class="card-b" id="cap" aria-live="polite"></div></section>
+    </aside>
+  </div>
+  <p class="note">Luồng dựng theo bản mẫu TalentHub ngày 30/11/2026, phần thanh toán theo mô hình thu phí, phần kiểm duyệt theo tài liệu giải pháp rủi ro. Phím ← → để chuyển bước, Space để dừng hoặc phát.</p>
+</main>
+
+<script>
+{
+const ROLES = {
+  ntd: { n: 'Nhà tuyển dụng', k: 'NTD', s: 'Đăng tin, tìm và mời ứng viên' },
+  th: { n: 'TalentHub', k: 'TalentHub', s: 'Lưu, xếp hạng, ghi nhận đơn' },
+  uv: { n: 'Ứng viên', k: 'Ứng viên', s: 'Hồ sơ, tìm việc, xác thực' },
+  ad: { n: 'Vận hành dịch vụ', k: 'VHDV', s: 'Xác minh hồ sơ, kiểm duyệt tin' },
+  pay: { n: 'Đối tác thanh toán', k: 'Thanh toán', s: 'Cổng thanh toán có giấy phép' }
+};
+const LANES = ['ntd', 'th', 'uv', 'ad', 'pay'];
+const APP = ''; /* site pages are siblings: same folder on the Worker and inside the artifact */
+/* scenario: by = role that starts it, grp = picker group when not by (payment flows sit in their own group)
+   step: [role, title, detail, alt (if it goes differently), prototype screen] */
+const SC = [
+  { id: 'dang-tin', by: 'ntd', name: 'Đăng tin tuyển dụng', goal: 'NTD cần người gấp cho một việc ngắn hạn và muốn ứng viên thấy tin sớm nhất.', steps: [
+    ['ntd', 'Điền tin: vị trí, thời hạn, ca làm, lương', 'Việc ngắn hạn hoặc theo giờ, có ngày kết thúc. Không giới hạn 6 tháng.', '', 'employer.html#e-post'],
+    ['ntd', 'Thêm yêu cầu ứng viên', 'Chọn sẵn hoặc tự gõ, ví dụ "Làm được ca tối", "Có xe máy". Mỗi yêu cầu là một thẻ, bấm × để bỏ.', '', 'employer.html#e-post'],
+    ['ntd', 'Chọn đẩy tin nổi bật', 'Trả phí để tin lên mục "Tin đăng nổi bật". Chỉ NTD thấy trạng thái này, ứng viên không thấy nhãn trả phí.', 'Không đẩy tin: tin vẫn hiện trong Tìm việc, xếp theo mới nhất.', 'employer.html#e-post'],
+    ['th', 'Kiểm duyệt rồi đăng lên Tìm việc', 'Tin qua quét tự động và kiểm duyệt trước khi hiện. Tin đã đẩy xuất hiện thêm ở Trang chủ và khối "Tin đăng nổi bật".', 'Tin có dấu hiệu lừa đảo: chuyển VHDV duyệt kỹ, xem tình huống "Kiểm duyệt tin đăng".', 'home.html'],
+    ['uv', 'Ứng viên mở tin và ứng tuyển', 'Ứng tuyển bằng hồ sơ TalentHub, không cần gửi file CV.', '', 'candidate.html#c-jobs'],
+    ['ntd', 'NTD nhận hồ sơ kèm điểm uy tín', 'Điểm uy tín là trung bình của đánh giá NTD, mức xác thực và tỉ lệ hoàn thành đơn.', '', '']
+  ] },
+  { id: 'tim-ung-vien', by: 'ntd', name: 'Tìm ứng viên', goal: 'NTD tìm người làm marketing và chỉ thấy thông tin cá nhân khi ứng viên đồng ý.', steps: [
+    ['ntd', 'Gõ từ khoá, ví dụ "marketing"', 'Ô tìm kiếm gợi ý các lần tìm gần đây và vị trí, kỹ năng kèm số ứng viên.', '', 'employer.html#e-search'],
+    ['th', 'Lưu lịch sử, tìm xu hướng', 'Ngành, địa điểm, cấp bậc NTD tìm nhiều nhất trở thành xu hướng ưu tiên.', '', ''],
+    ['th', 'Xếp hạng danh sách', 'Ứng viên hợp lịch sử tìm kiếm lên trước, sau đó theo điểm uy tín.', 'NTD chọn "Điểm uy tín": bỏ qua lịch sử, xếp thuần theo điểm.', 'employer.html#e-search'],
+    ['ntd', 'Xem danh sách đã ẩn thông tin', 'Chỉ thấy tên viết tắt như "Kiều A. T.", vai trò, kỹ năng và điểm uy tín. Không có điện thoại, email hay file CV.', '', 'employer.html#e-search'],
+    ['ntd', 'Gửi lời mời ứng tuyển', 'Mời trực tiếp từ thẻ ứng viên.', '', ''],
+    ['uv', 'Ứng viên nhận lời mời và đồng ý', 'Ứng viên xem tin của NTD rồi quyết định.', 'Ứng viên từ chối: NTD không bao giờ thấy họ tên và liên hệ.', ''],
+    ['th', 'Mở họ tên và liên hệ cho NTD', 'Thông tin cá nhân chỉ hiện sau khi ứng viên đồng ý.', '', '']
+  ] },
+  { id: 'chot-don', by: 'ntd', name: 'Chốt đơn và đánh giá', goal: 'Hai bên làm việc xong và kết quả quay về điểm uy tín của ứng viên.', steps: [
+    ['ntd', 'Thoả thuận công việc với ứng viên', 'TalentHub chỉ là cầu nối: không chấm công, không giữ tiền.', '', ''],
+    ['uv', 'Ứng viên xác nhận chốt đơn', 'Đơn được theo dõi để tính tỉ lệ hoàn thành.', '', ''],
+    ['th', 'Ghi nhận đơn, báo "vừa chốt đơn"', 'Thanh cuối trang hiện tên đã che, ví dụ "Kiều A. T. vừa chốt đơn chạy quảng cáo Meta 1 tháng".', '', 'employer.html#e-search'],
+    ['ntd', 'Xong việc, NTD chấm sao', 'Đánh giá trên thang 5 sao.', '', ''],
+    ['th', 'Cập nhật đánh giá và tỉ lệ hoàn thành', 'Cung vàng (đánh giá) và cung xanh lá (hoàn thành đơn) trên vòng uy tín thay đổi.', 'Đơn bị huỷ giữa chừng: tỉ lệ hoàn thành đơn giảm.', ''],
+    ['uv', 'Điểm uy tín mới hiện trên hồ sơ', 'NTD tìm lần sau sẽ thấy điểm mới.', '', 'candidate.html#c-profile']
+  ] },
+  { id: 'tao-ho-so', by: 'uv', name: 'Tạo hồ sơ', goal: 'Ứng viên có hồ sơ để NTD tìm thấy, miễn phí ở mức cơ bản.', steps: [
+    ['uv', 'Điền giới thiệu cơ bản (Free)', 'Bắt buộc: họ tên, vị trí mong muốn, ngành, địa điểm, cấp bậc, hình thức làm việc.', '', 'candidate.html#c-profile'],
+    ['uv', 'Liên kết CV online TopCV (Free)', 'Tuỳ chọn, giúp NTD xem kinh nghiệm chi tiết.', '', 'candidate.html#c-profile'],
+    ['uv', 'Mở chuyên trang cá nhân (Premium)', 'Trang giới thiệu như landing page: dự án, đánh giá, quá trình làm việc.', 'Chưa mua Premium: phần chuyên trang bị làm mờ, hồ sơ vẫn dùng bình thường.', 'candidate.html#c-landing'],
+    ['th', 'Tính điểm uy tín ban đầu', 'Hồ sơ mới chưa có đơn và đánh giá. Xác thực danh tính giúp tăng điểm ngay.', '', ''],
+    ['ntd', 'Hồ sơ xuất hiện khi NTD tìm', 'Hiện theo ngành, địa điểm, cấp bậc, đã ẩn thông tin cá nhân.', '', 'employer.html#e-search']
+  ] },
+  { id: 'tim-viec', by: 'uv', name: 'Tìm việc', goal: 'Ứng viên tìm việc ngắn hạn hợp với mình và ứng tuyển trong vài giây.', steps: [
+    ['uv', 'Tìm theo từ khoá và địa điểm', 'Gợi ý từ lịch sử tìm, nhóm ngành, công ty và tên việc.', '', 'candidate.html#c-jobs'],
+    ['uv', 'Lọc ngành, hình thức, lương, cấp bậc', 'Bộ lọc ở cột trái. Trên điện thoại mở dạng ngăn kéo từ bên trái.', '', 'candidate.html#c-jobs'],
+    ['th', 'Trả về việc phù hợp', 'Sắp theo mới nhất hoặc lương cao nhất. "Tin đăng nổi bật" bên dưới là chỗ NTD trả phí, không gắn nhãn quảng cáo.', 'Không có việc khớp: gợi ý bỏ bớt điều kiện lọc.', 'candidate.html#c-jobs'],
+    ['uv', 'Xem chi tiết và ứng tuyển', 'Xem lương, thời hạn, ca làm, yêu cầu, quyền lợi rồi ứng tuyển bằng hồ sơ.', '', 'candidate.html#c-jobs'],
+    ['ntd', 'NTD nhận hồ sơ kèm điểm uy tín', 'NTD thấy tên viết tắt cho đến khi mời và ứng viên đồng ý.', '', '']
+  ] },
+  { id: 'xac-thuc', by: 'uv', name: 'Xác thực hồ sơ', goal: 'Ứng viên gửi bằng chứng để tăng mức xác thực, một trong ba phần của điểm uy tín.', steps: [
+    ['uv', 'Gửi bằng chứng xác thực', 'Danh tính (eKYC), kinh nghiệm (quyết định, hợp đồng, BHXH) và người tham chiếu.', '', 'candidate.html#c-profile'],
+    ['th', 'Đưa vào hàng chờ xác minh', 'Hạn xử lý: Cơ bản 24 giờ, Kinh nghiệm 3 ngày, Chuyên gia 5 ngày làm việc từ khi đủ bằng chứng.', '', 'admin.html#a-queue'],
+    ['th', 'Gửi xác nhận tới người tham chiếu', 'Tự nhắc lại sau 48 giờ nếu chưa phản hồi.', '', 'admin.html#a-queue'],
+    ['ad', 'Thẩm định viên kiểm tra bằng chứng', 'Đối chiếu tài liệu, kết quả tham chiếu và nhật ký đồng ý.', '', 'admin.html#a-review'],
+    ['ad', 'Duyệt, hạ cấp hoặc từ chối', 'Mỗi quyết định ghi lý do vào lịch sử xử lý.', 'Có cờ rủi ro: cần thêm người duyệt thứ hai.', 'admin.html#a-review'],
+    ['th', 'Cập nhật mức xác thực và điểm', 'Cung xanh dương trên vòng uy tín dài thêm. NTD thấy ngay khi tìm.', '', ''],
+    ['uv', 'Ứng viên nhận kết quả', 'Hồ sơ hiển thị mức xác thực mới.', '', 'candidate.html#c-profile']
+  ] },
+  { id: 'day-top', by: 'uv', name: 'Đẩy top hồ sơ', goal: 'Ứng viên trả phí để hồ sơ được NTD nhìn thấy sớm hơn trong 7 ngày.', steps: [
+    ['uv', 'Bật "Đẩy top hồ sơ 7 ngày"', 'Nút nằm trên trang hồ sơ của ứng viên. Giá là minh hoạ.', '', 'candidate.html#c-profile'],
+    ['th', 'Đưa vào "Top ứng viên nổi bật"', 'Hiện ở trang Đăng tin và Tìm ứng viên của NTD.', '', 'employer.html#e-post'],
+    ['ntd', 'NTD thấy hồ sơ ở mục nổi bật', 'Không có nhãn Tài trợ, Quảng cáo hay Trả phí.', '', 'employer.html#e-search'],
+    ['uv', 'Chỉ ứng viên thấy trạng thái đẩy top', 'Ứng viên xem được trạng thái đang bật và số ngày còn lại trên hồ sơ của mình.', 'Hết 7 ngày: hồ sơ về thứ tự bình thường theo lịch sử tìm và điểm uy tín.', 'candidate.html#c-profile']
+  ] },
+  { id: 'bao-cao-tin', by: 'uv', name: 'Báo cáo tin đáng ngờ', goal: 'Ứng viên báo cáo tin có dấu hiệu lừa đảo ngay dưới tin; VHDV xác minh trước khi xử lý.', steps: [
+    ['uv', 'Báo cáo tin ngay dưới tin đăng', 'Chọn lý do: đòi đóng phí hoặc chuyển tiền trước, thông tin không đúng sự thật, giả mạo doanh nghiệp, hỏi thông tin nhạy cảm, mô tả và lương bất thường, lý do khác.', '', 'candidate.html#c-jobs'],
+    ['th', 'Đưa vào hàng xử lý báo cáo', 'Tin rủi ro cao được xử lý trước, xếp theo nhóm ngành, mức chi trả và đánh giá của AI.', '', ''],
+    ['ad', 'VHDV xem xét báo cáo', 'Báo cáo của ứng viên chưa đủ để kết luận lừa đảo: kiểm tra xem đúng sự thật hay chỉ là ý kiến cá nhân.', 'Báo cáo không có cơ sở: tin giữ nguyên.', ''],
+    ['ad', 'Gỡ tin, khoá tài khoản NTD', 'Áp dụng khi xác nhận lừa đảo. Sự vụ nghiêm trọng được cảnh báo công khai trên nền tảng.', '', ''],
+    ['th', 'Cập nhật bộ lọc quét tin', 'Thêm từ khoá và dấu hiệu mới vào hệ thống quét. Bộ lọc cập nhật hằng tuần.', '', ''],
+    ['uv', 'Hỗ trợ ứng viên bị ảnh hưởng', 'TalentHub hỗ trợ ứng viên khi cần làm việc với cơ quan chức năng.', '', '']
+  ] },
+  { id: 'kiem-duyet-tin', by: 'ad', name: 'Kiểm duyệt tin đăng', goal: 'Máy lọc trước, người duyệt sau: chặn tin lừa đảo trước khi ứng viên nhìn thấy.', steps: [
+    ['ntd', 'Xác minh tài khoản nhà tuyển dụng', 'NTD mới nộp giấy tờ theo nhóm: doanh nghiệp (MST, GPKD, website, người đại diện), hộ kinh doanh, cá nhân, doanh nghiệp nước ngoài. NTD thân thiết đã xác thực bỏ qua bước này.', 'Không đủ giấy tờ: không được đăng tin.', ''],
+    ['ntd', 'Gửi tin tuyển dụng', 'Tin cần đủ đơn vị tuyển, người phụ trách, mô tả việc, thời gian, cách trả lương, yêu cầu và hình thức hợp đồng. Không được đòi ứng viên nộp tiền.', '', 'employer.html#e-post'],
+    ['th', 'Quét tự động, gắn sao đỏ', 'So với từ khoá hạn chế ("việc nhẹ lương cao", "nạp tiền nhận thưởng", "đóng phí"...) và nhóm việc dễ lừa đảo. Tin bất thường gắn sao đỏ.', 'Tin "tải app, đặt cọc": từ chối ngay và khoá NTD.', ''],
+    ['ad', 'Content mod duyệt và bật hiển thị', 'Tin sao đỏ được rà kỹ vì AI có thể đánh giá nhầm. Tin bình thường vẫn được kiểm tra.', 'Không duyệt: NTD nhận thông báo, giải trình rõ thì VHDV cho đăng bình thường.', ''],
+    ['uv', 'Ứng viên thấy tin trên Tìm việc', 'Đề xuất: NTD đã xác minh và được đánh giá cao có huy hiệu uy tín cạnh tên.', '', 'candidate.html#c-jobs']
+  ] },
+  { id: 'tham-dinh-co', by: 'ad', name: 'Thẩm định hồ sơ có cờ rủi ro', goal: 'Hồ sơ có dấu hiệu không khớp cần xử lý chặt hơn trước khi lên điểm uy tín.', steps: [
+    ['ad', 'Nhận hồ sơ tiếp theo trong hàng chờ', 'Hàng chờ xếp theo hạn xử lý, lọc được theo cờ, quá hạn, hồ sơ của tôi.', '', 'admin.html#a-queue'],
+    ['ad', 'Đối chiếu bằng chứng và tham chiếu', 'Xem tài liệu đã che thông tin nhạy cảm, kết quả từng người tham chiếu.', '', 'admin.html#a-review'],
+    ['th', 'Gắn cờ: chức danh không khớp', 'Cờ khác thường gặp: email tham chiếu cá nhân, thiếu BHXH một giai đoạn.', '', 'admin.html#a-queue'],
+    ['ad', 'Người duyệt thứ hai xem lại', 'Hồ sơ có cờ đỏ cần 2 người duyệt.', '', 'admin.html#a-review'],
+    ['ad', 'Hạ cấp xác minh, ghi lý do', 'Ví dụ: xin cấp Chuyên gia, được duyệt ở mức Kinh nghiệm.', 'Bằng chứng giả: từ chối và khoá yêu cầu xác thực.', 'admin.html#a-review'],
+    ['th', 'Báo ứng viên, cập nhật điểm', 'Điểm uy tín tính lại theo mức xác thực mới.', '', ''],
+    ['uv', 'Ứng viên bổ sung hoặc giữ mức hiện tại', 'Bổ sung bằng chứng sẽ vào lại hàng chờ.', '', 'candidate.html#c-profile']
+  ] },
+  { id: 'thanh-toan-ket-noi', by: 'ntd', grp: 'pay', name: 'Thanh toán mở kết nối', goal: 'Giai đoạn 1: NTD đăng tin miễn phí và chỉ trả khi muốn liên hệ một ứng viên. Giá và số điểm là minh hoạ.', steps: [
+    ['ntd', 'Chọn ứng viên muốn liên hệ', 'Từ hồ sơ ứng tuyển vào tin hoặc từ kết quả Tìm ứng viên. Đăng tin không mất phí.', '', 'employer.html#e-search'],
+    ['th', 'Báo số điểm cần cho lượt kết nối', 'Mở chat hoặc gọi trong app lần đầu với một ứng viên cần dùng điểm.', 'Ví điểm còn đủ: trừ điểm và mở kết nối ngay, bỏ qua bước thanh toán.', ''],
+    ['ntd', 'Chọn cách trả', 'Mua gói điểm trả trước để dùng nhiều lần, hoặc quét mã trả riêng cho lượt này. Đẩy tin nổi bật trả theo cùng cách.', '', ''],
+    ['pay', 'Đối tác thanh toán xử lý giao dịch', 'NTD quét mã QR hoặc chuyển khoản qua đối tác có giấy phép. TalentHub không lưu thông tin thẻ.', 'Thanh toán lỗi hoặc mã hết hạn: không cộng điểm, NTD thử lại hoặc đổi cách trả.', ''],
+    ['th', 'Nhận xác nhận, cộng rồi trừ điểm', 'Giao dịch và lượt dùng điểm ghi vào lịch sử của NTD.', '', ''],
+    ['uv', 'Ứng viên nhận tin nhắn trong app', 'Hai bên trao đổi bằng chat hoặc gọi ngay trong TalentHub.', '', '']
+  ] },
+  { id: 'thanh-toan-uv', by: 'uv', grp: 'pay', name: 'Thanh toán Premium và đẩy top', goal: 'Ứng viên trả phí để mở chuyên trang cá nhân hoặc đẩy top hồ sơ 7 ngày. Giá là minh hoạ, chưa chốt.', steps: [
+    ['uv', 'Bấm Nâng cấp Premium hoặc Đẩy top', 'Trên màn Tạo hồ sơ, bảng So sánh gói cho thấy Free và Premium khác nhau thế nào.', '', 'candidate.html#c-profile'],
+    ['th', 'Tạo đơn kèm mã thanh toán', 'Đơn ghi gói, giá và thời hạn sử dụng. Mã QR chỉ dùng được trong thời gian ngắn.', '', ''],
+    ['pay', 'Ứng viên quét mã, đối tác xác nhận', 'Trả qua ví điện tử hoặc ứng dụng ngân hàng.', 'Huỷ hoặc quá hạn: đơn đóng lại, hồ sơ giữ gói Free.', ''],
+    ['th', 'Kích hoạt gói', 'Premium mở chuyên trang cá nhân. Đẩy top đưa hồ sơ vào "Top ứng viên nổi bật" trong 7 ngày.', '', 'candidate.html#c-landing'],
+    ['uv', 'Ứng viên thấy trạng thái gói', 'Chỉ ứng viên biết mình đã trả phí. NTD không thấy nhãn trả phí trên hồ sơ.', '', 'candidate.html#c-profile']
+  ] }
+];
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = (r) => 'var(--' + r + ')';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const full = (r) => ROLES[r].n + (ROLES[r].k !== ROLES[r].n ? ' (' + ROLES[r].k + ')' : '');
+const DWELL = 2800, TRAVEL = 750, HEAD = 64;
+const stage = $('#stage'), svg = $('#svg');
+let sc = 0, st = 0, playing = !reduce, timer = 0, anim = 0, G = null;
+
+$('#picker').innerHTML = ['ntd', 'uv', 'ad', 'pay'].map((g) =>
+  '<div class="grp"><span class="grp-h"><i class="dot" style="--c:' + col(g) + '"></i>' + (g === 'pay' ? 'Thanh toán' : ROLES[g].n) + '</span><div class="grp-c">' +
+  SC.map((s, i) => (s.grp || s.by) !== g ? '' : '<button class="chip" data-sc="' + i + '">' + esc(s.name) + '</button>').join('') + '</div></div>').join('');
+
+/* Sequence diagram with a separate step column: lifelines + arrows on the left, each step's text on the right in the
+   same row, so text never crosses a lifeline or an arrow at any width. Rows stack by the measured text height. */
+function draw() {
+  const s = SC[sc], W = stage.clientWidth;
+  const roles = LANES.filter((r) => s.steps.some((p) => p[0] === r)), m = roles.length;
+  const pad = W < 560 ? 8 : 16, gw = Math.round(Math.min(W * (W < 600 ? .42 : .52), m * 200 + pad)), big = W >= 640;
+  const colW = (gw - pad) / m, X = (r) => pad + colW * (roles.indexOf(r) + .5), loop = Math.min(big ? 34 : 26, colW / 2 - 6);
+  const lx = gw + (W < 560 ? 10 : 24), lw = W - lx - pad - 6;
+  const fits = (t) => colW >= t.length * 8.4 + 44; /* chip text at 13.5px ≈ 8.4px/char + dot and padding */
+  const name = (r) => fits(ROLES[r].n) ? ROLES[r].n : fits(ROLES[r].k) ? ROLES[r].k : { ntd: 'NTD', th: 'TH', uv: 'UV', ad: 'VHDV', pay: 'TT' }[r];
+  stage.querySelectorAll('.lbl,.role-h,.steps-h').forEach((e) => e.remove());
+  stage.insertAdjacentHTML('beforeend', roles.map((r) => '<span class="role-h' + (colW < 100 ? ' sm' : '') + '" title="' + ROLES[r].n + '" style="--c:' + col(r) + ';--w:' + colW + 'px;left:' + X(r) + 'px"><i class="dot" style="--c:' + col(r) + '"></i>' + name(r) + '</span>').join('') +
+    '<span class="steps-h" style="left:' + lx + 'px">Các bước</span>' +
+    s.steps.map((p, i) => '<div class="lbl" data-i="' + i + '" tabindex="0" role="button" style="--c:' + col(p[0]) + ';left:' + lx + 'px;width:' + lw + 'px"><span class="no">' + (i + 1) + '</span><span>' + esc(p[1]) + '</span></div>').join(''));
+  const labels = [...stage.querySelectorAll('.lbl')];
+  let y = HEAD + (big ? 18 : 12);
+  const rows = s.steps.map((p, i) => {
+    const b = X(p[0]), a = i ? X(s.steps[i - 1][0]) : b, h = Math.max(labels[i].offsetHeight, 26), rh = Math.max(h, 34) + (big ? 34 : 20);
+    const r = { a, b, self: a === b, side: Math.sign(b - a) || 1, top: y, bot: y + rh, y: y + rh / 2 };
+    labels[i].style.top = (r.y - labels[i].offsetHeight / 2) + 'px';
+    y += rh + 4;
+    return r;
+  });
+  const H = Math.round(y + 8);
+  stage.style.height = H + 'px';
+  let out = roles.map((r, k) => '<rect class="band-r" x="' + (pad + k * colW + 3) + '" y="6" width="' + (colW - 6) + '" height="' + (H - 12) + '" rx="10" style="fill:' + col(r) + '"/>' +
+    '<line class="life" x1="' + X(r) + '" x2="' + X(r) + '" y1="' + (HEAD - 2) + '" y2="' + (H - 10) + '" style="stroke:' + col(r) + '"/>').join('');
+  out += '<line class="split" x1="' + (gw + 4) + '" x2="' + (gw + 4) + '" y1="10" y2="' + (H - 10) + '"/>';
+  out += '<rect class="hl" id="hl" x="6" rx="10" width="' + (W - 12) + '"/>';
+  rows.forEach((r, i) => {
+    const c = col(s.steps[i][0]), d = r.self
+      ? 'M' + (r.b + 7) + ' ' + (r.y - 10) + 'H' + (r.b + loop) + 'V' + (r.y + 10) + 'H' + (r.b + 15)
+      : 'M' + (r.a + r.side * 7) + ' ' + r.y + 'H' + (r.b - r.side * 15);
+    out += '<marker id="m' + i + '" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="ah" style="--c:' + c + '" d="M0 0L10 5L0 10z"/></marker>' +
+      '<path class="arr" id="p' + i + '" style="--c:' + c + '" d="' + d + '" marker-end="url(#m' + i + ')"/>' +
+      '<rect class="act" id="a' + i + '" x="' + (r.b - 6) + '" y="' + (r.y - 15) + '" width="12" height="30" rx="4" style="fill:' + c + '"/>';
+  });
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = out + '<circle class="tok" id="tok" r="9"/>';
+  G = rows;
+  labels.forEach((e) => {
+    e.addEventListener('click', () => go(+e.dataset.i, true));
+    e.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(+e.dataset.i, true); });
+  });
+}
+
+function place(pt, i) { const t = $('#tok'); t.setAttribute('cx', pt.x); t.setAttribute('cy', pt.y); t.style.fill = col(SC[sc].steps[i][0]); }
+function endOf(i) { const p = $('#p' + i); return p.getPointAtLength(p.getTotalLength()); }
+
+function travel(i) {
+  cancelAnimationFrame(anim);
+  const path = $('#p' + i);
+  if (reduce) return place(endOf(i), i);
+  const len = path.getTotalLength(), t0 = performance.now();
+  const f = (now) => {
+    const k = Math.min(1, (now - t0) / TRAVEL), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    place(path.getPointAtLength(e * len), i);
+    if (k < 1) anim = requestAnimationFrame(f);
+  };
+  anim = requestAnimationFrame(f);
+}
+
+function paint() {
+  const s = SC[sc], p = s.steps[st], n = s.steps.length, r = G[st], c = col(p[0]);
+  const hl = $('#hl');
+  hl.setAttribute('y', r.top); hl.setAttribute('height', r.bot - r.top);
+  hl.style.fill = 'color-mix(in srgb,' + c + ' 10%,transparent)';
+  stage.querySelectorAll('.lbl').forEach((e, i) => { e.classList.toggle('done', i < st); e.classList.toggle('on', i === st); });
+  s.steps.forEach((x, i) => {
+    const k = i < st ? 'done' : i === st ? 'on' : '';
+    ['#p' + i, '#m' + i + ' path', '#a' + i].forEach((q) => { const e = $(q); e.classList.remove('done', 'on'); if (k) e.classList.add(k); });
+  });
+  $('#cap').innerHTML = '<div class="cap-top"><span class="pill"><i class="dot" style="--c:' + c + '"></i>' + full(p[0]) + '</span>Bước ' + (st + 1) + '/' + n +
+    '<span class="bar"><i style="width:' + ((st + 1) / n * 100) + '%"></i></span></div>' +
+    '<h3>' + esc(p[1]) + '</h3><p>' + esc(p[2]) + '</p>' + (p[3] ? '<p class="alt"><b>Nếu khác</b><span>' + esc(p[3]) + '</span></p>' : '') +
+    (p[4] ? '<a href="' + APP + p[4] + '" target="_blank" rel="noopener">Xem màn hình trong bản mẫu ↗</a>' : '');
+  $('#play').textContent = playing ? 'Dừng' : st === n - 1 ? 'Phát lại' : 'Phát';
+}
+
+function schedule() {
+  clearTimeout(timer);
+  if (!playing) return;
+  timer = setTimeout(() => {
+    if (st < SC[sc].steps.length - 1) go(st + 1, true);
+    else if ($('#chain').checked) pick((sc + 1) % SC.length);
+    else { playing = false; paint(); }
+  }, DWELL);
+}
+
+function go(i, animate) {
+  st = Math.max(0, Math.min(SC[sc].steps.length - 1, i));
+  if (animate) travel(st); else { cancelAnimationFrame(anim); place(endOf(st), st); }
+  paint(); schedule();
+}
+
+function pick(i) {
+  sc = i;
+  const s = SC[sc], roles = LANES.filter((r) => s.steps.some((p) => p[0] === r));
+  document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', +c.dataset.sc === sc));
+  $('#goal').innerHTML = '<div class="card-h"><h2>' + esc(s.name) + '</h2><span class="muted">' + s.steps.length + ' bước</span></div><div class="card-b"><p>' + esc(s.goal) + '</p><div class="who">' +
+    roles.map((r) => '<span class="pill"><i class="dot" style="--c:' + col(r) + '"></i>' + full(r) + '</span>').join('') + '</div></div>';
+  if (location.hash.slice(1) !== s.id) history.replaceState(null, '', '#' + s.id);
+  draw(); go(0, true);
+}
+
+$('#picker').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) { playing = true; pick(+c.dataset.sc); } });
+$('#prev').addEventListener('click', () => go(st - 1, false));
+$('#next').addEventListener('click', () => go(st + 1, true));
+$('#play').addEventListener('click', () => {
+  if (!playing && st === SC[sc].steps.length - 1) { playing = true; go(0, true); return; }
+  playing = !playing; paint(); schedule();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('input,button,.lbl')) return;
+  if (e.key === 'ArrowRight') go(st + 1, true);
+  else if (e.key === 'ArrowLeft') go(st - 1, false);
+  else if (e.key === ' ') { e.preventDefault(); $('#play').click(); }
+});
+addEventListener('hashchange', () => { const i = SC.findIndex((s) => s.id === location.hash.slice(1)); if (i >= 0 && i !== sc) pick(i); });
+let lastW = 0;
+const ro = new ResizeObserver(() => { if (stage.clientWidth === lastW) return; lastW = stage.clientWidth; draw(); place(endOf(st), st); paint(); });
+ro.observe(stage);
+const start = SC.findIndex((s) => s.id === location.hash.slice(1));
+pick(start >= 0 ? start : 0);
+}
+</script>
+</html>

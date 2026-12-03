@@ -1,0 +1,49 @@
+/* Motion layer (assets/js/motion-effects.js adds .mo / .mo-in). Cards never lift on hover (rows stay level);
+   motion is reveal-on-scroll, drawing rings/bars, count-up numbers and small hover/press feedback.
+   The global prefers-reduced-motion rule in design-tokens-and-app-shell.css switches all of this off. */
+:root { --mo-ease: cubic-bezier(.16, 1, .3, 1); }
+
+/* Page enter (opacity only: a transform here would break the fixed ticker and modals inside .content) */
+.content, .hub { animation: mo-page .45s var(--mo-ease); } /* no fill-mode: leaves no stacking context behind */
+
+/* Scroll reveal with stagger (--mo-d set per sibling) */
+.mo { opacity: 0; transform: translateY(16px); }
+.mo.mo-in { opacity: 1; transform: none; transition: opacity .6s var(--mo-ease) var(--mo-d, 0ms), transform .7s var(--mo-ease) var(--mo-d, 0ms); }
+.ph-hero > .mo { transform: translateY(10px) scale(.98); }
+
+/* Trust ring + bars draw when their card comes into view */
+.tc-ring-fill { animation: tc-draw 1.1s var(--mo-ease) both; }
+.mo .tc-ring-fill { animation-play-state: paused; }
+.mo.mo-in .tc-ring-fill { animation-play-state: running; animation-delay: calc(var(--mo-d, 0ms) + .15s); }
+.tc-ring-s { transition: transform .3s var(--mo-ease); }
+.mo .tc-ring-s { transform: translateX(-50%) scale(.6); opacity: 0; }
+.mo.mo-in .tc-ring-s { transform: translateX(-50%); opacity: 1; transition: transform .5s var(--mo-ease) calc(var(--mo-d, 0ms) + .5s), opacity .3s calc(var(--mo-d, 0ms) + .5s); }
+.mo .tc-bar > span, .mo .progress > span { transform: scaleX(0); transform-origin: left; }
+.mo.mo-in .tc-bar > span, .mo.mo-in .progress > span { transform: none; transition: transform 1s var(--mo-ease) calc(var(--mo-d, 0ms) + .2s); }
+.mo.ph-entry::before { transform: scaleX(0); transform-origin: left; }
+.mo.mo-in.ph-entry::before { transform: none; transition: transform .9s var(--mo-ease) calc(var(--mo-d, 0ms) + .2s); }
+
+/* Hover / press feedback (no lift) */
+.tc-ring > .avatar, .tc-ring > svg, .tc-job .org, .ph-co .org { transition: transform .45s var(--mo-ease); }
+.tc-player:hover .tc-ring > .avatar { transform: scale(1.06); }
+.tc-player:hover .tc-ring > svg { transform: rotate(14deg); }
+.tc-job:hover .org, .ph-co:hover .org { transform: rotate(-6deg) scale(1.06); }
+.tc-card { transition: box-shadow .3s var(--mo-ease), border-color .3s var(--mo-ease), background-color .3s; }
+.btn { transition: background .15s, border-color .15s, transform .12s var(--mo-ease), box-shadow .2s; }
+.btn:active { transform: scale(.96); }
+.btn-primary:hover { box-shadow: 0 6px 16px rgba(0, 177, 79, .25); }
+.ph-follow.is-on { animation: mo-pop .35s var(--mo-ease); }
+.nav-link, .tab { transition: color .2s, background .2s, border-color .25s var(--mo-ease); }
+
+/* Panels, modal, toast */
+[data-panel]:not([hidden]) { animation: mo-fade .4s var(--mo-ease) both; }
+.modal-backdrop:not([hidden]) { animation: mo-fade .2s ease both; }
+.modal-backdrop:not([hidden]) > .modal { animation: mo-pop-in .35s var(--mo-ease) both; }
+.toast:not([hidden]) { animation: mo-toast .35s var(--mo-ease) both; }
+.mk-req { animation: mo-pop .3s var(--mo-ease) both; }
+
+@keyframes mo-page { from { opacity: 0; } }
+@keyframes mo-fade { from { opacity: 0; } }
+@keyframes mo-pop { 50% { transform: scale(1.06); } }
+@keyframes mo-pop-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@keyframes mo-toast { from { opacity: 0; transform: translate(-50%, 14px); } }
