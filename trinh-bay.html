@@ -120,7 +120,7 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 .opt>div{padding:10px 12px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--fg-2)}
 .opt b{color:var(--fg)}
 .shot-l{display:grid;gap:20px;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);align-items:start}
-.shot{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0B0910;box-shadow:0 26px 50px -28px rgba(0,0,0,.95)}
+.shot{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid #245039;background:#080C0A;box-shadow:0 26px 50px -28px rgba(0,0,0,.95)}
 .shot::after{content:none}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -172,46 +172,56 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 @media(max-width:640px){.bar-r{grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px}.bar-r>span:first-child{grid-column:1/-1}}
 .b-block{background:var(--danger);color:#fff}
 
-/* ---- Neurovia-style theme (owner 2026-12-03) in TopCV green: near-black canvas with green glows, dark glass
-   cards with a thin mint→green gradient edge, white titles with the part before
-   the colon in gradient text, pill buttons (gradient primary, hairline outline), Be Vietnam Pro (a geometric sans
-   like the reference's Sora, but with full Vietnamese glyphs). One hue: green gradient lime #B4F25C → #2EE07A → emerald #00A878 (fills use the darker --grad-fill under white text). ---- */
+/* ---- Theme from the team's TopCV proposal page (~/Downloads/day1/v2/TopCV_Proposal_V4.html, owner 2026-12-03):
+   near-black green canvas #050706 with one deep-green glow top right and a faint 32px grid, dark green cards
+   (#151B18 → #080C0A) with a 1px green gradient edge and a green glow in the bottom-right corner, mint text
+   accents (#62EE9A eyebrow, #91F1B8 card headings, #77FF9D figures), title prefix in a #00B14F → #A3FFBD gradient,
+   bright green #40ED86 primary pill with dark text. Layout (posters, pills, Be Vietnam Pro) stays as before. ---- */
 :root{color-scheme:dark;--font:"Be Vietnam Pro",Arial,Helvetica,sans-serif;
-  --fg:#FFFFFF;--fg-2:rgba(255,255,255,.74);--fg-3:rgba(255,255,255,.52);
-  --line:rgba(255,255,255,.1);--line-strong:rgba(255,255,255,.24);
-  --surface:rgba(255,255,255,.04);--sunken:rgba(255,255,255,.07);--bg:rgba(255,255,255,.03);
-  --accent:#00B14F;--accent-hover:#00C85A;--accent-soft:rgba(0,177,79,.14);--accent-text:#3DDC84;
+  --fg:#F5FFF7;--fg-2:#C1D8C8;--fg-3:#8CA698;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.2);
+  --surface:#101813;--sunken:rgba(255,255,255,.05);--bg:rgba(255,255,255,.03);
+  --accent:#40ED86;--accent-hover:#5CF39A;--accent-soft:rgba(0,177,79,.15);--accent-text:#77FF9D;
   --uv:#60A5FA;--uv-soft:rgba(96,165,250,.16);--warn:#FBBF24;--warn-soft:rgba(251,191,36,.12);--danger:#F87171;
-  --grad:linear-gradient(90deg,#B4F25C 0%,#2EE07A 50%,#00A878 100%);--grad-fill:linear-gradient(90deg,#00B14F 0%,#00754A 100%);
-  --card:#0B0910;--r:10px;--r-lg:20px;
-  --canvas:radial-gradient(900px 620px at 100% 0%,rgba(0,177,79,.3),transparent 62%),radial-gradient(900px 640px at 0% 100%,rgba(0,135,90,.24),transparent 62%),radial-gradient(700px 500px at 55% 55%,rgba(0,177,79,.06),transparent 70%),#050409}
-body{font-family:var(--font);background:#050409;color:var(--fg);min-height:100vh;min-height:100dvh}
-body::before{background:#050409}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--canvas)}
-.topnav{background:rgba(8,6,12,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.08)}
-.logo{background:var(--grad-fill);border-radius:50%}
+  --grad:linear-gradient(90deg,#00B14F,#A3FFBD);--fill:#40ED86;--on-fill:#06180D;
+  --edge:linear-gradient(135deg,#347A4B,#1C2E23 40%,#18A65A);
+  --card-bg:radial-gradient(circle at 100% 100%,#103B23 0,transparent 42%),linear-gradient(135deg,#151B18,#080C0A 65%);
+  --r:12px;--r-lg:24px;
+  --canvas:radial-gradient(ellipse at 74% 5%,#103B22 0,transparent 44%),#050706}
+body{font-family:var(--font);background:#050706;color:var(--fg);min-height:100vh;min-height:100dvh}
+body::before{background:#050706}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px) 0 0/32px 32px,var(--canvas)}
+.topnav{background:rgba(8,13,11,.93);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom-color:#1C2E23}
+.logo{background:var(--fill);color:var(--on-fill);border-radius:50%}
 .brand .app{border-left-color:var(--line)}
-/* Gradient text: eyebrow number, section numbers, menu number, title prefix, highlighted values */
+/* Gradient text: section numbers, title prefix, ranks; the eyebrow and menu use solid mint */
 .hero-n,.dv-n{align-self:flex-start;width:fit-content}
-.gt,.eyebrow b,.mi.on .mi-n,.hero-n,.dv-n,.rank .rn{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.part h1{color:#fff;font-weight:600;letter-spacing:-.02em}
-h2,h3,.stat-v{font-weight:600}
-/* Cards: dark glass with a 1px mint→green edge and a faint green glow in the top-left corner */
-.card{border:1px solid transparent;border-radius:var(--r-lg);background:radial-gradient(560px 240px at 0% 0%,rgba(0,177,79,.13),transparent 70%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,rgba(180,242,92,.7),rgba(255,255,255,.07) 45%,rgba(0,135,90,.75)) border-box;box-shadow:0 26px 50px -30px rgba(0,0,0,.95)}
-.card h3,.tile b{color:var(--accent-text)}
-.tile,.pain>div,.opt>div{background:rgba(255,255,255,.035);border-color:var(--line);border-radius:14px}
-.tile.focus{border-color:rgba(61,220,132,.45);background:var(--accent-soft)}
-.num{background:var(--grad-fill);color:#fff;font-weight:700}
-.btn{height:40px;padding:0 20px;border-radius:40px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:500 14px var(--font)}
-.btn:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4)}
-.btn-primary{background:var(--grad-fill);border-color:transparent;color:#fff;font-weight:600}
-.btn-primary:hover{background:var(--grad-fill);border-color:transparent;filter:brightness(1.12)}
-.mi:hover,.si:hover{background:rgba(255,255,255,.05)}
-.mi.on{background:rgba(255,255,255,.06);color:#fff}
-.si.on{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
-.sub{border-left-color:var(--line)}
-.note{background:var(--accent-soft);color:var(--fg-2)}.note b{color:#fff}
+.gt,.hero-n,.dv-n,.rank .rn{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#62EE9A}
+.eyebrow b{color:#62EE9A}
+.part h1{color:var(--fg);font-weight:700;letter-spacing:-.025em}
+h2,h3,.stat-v{font-weight:650}
+/* Cards: dark green with a 1px green gradient edge and a green glow in the bottom-right corner */
+.card{border:1px solid transparent;border-radius:var(--r-lg);background:var(--card-bg) padding-box,var(--edge) border-box;box-shadow:none}
+.card h3,.tile b{color:#91F1B8}
+.stat-v{color:var(--fg)}
+.tile,.pain>div,.opt>div{background:#101813;border-color:#294434;border-radius:16px}
+.tile.focus{border-color:#287B4D;background:#103B25}
+.num{background:var(--fill);color:var(--on-fill);font-weight:800}
+.btn{height:40px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#E9FFF2;font:500 14px var(--font)}
+.btn:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+.btn-primary{background:var(--fill);border-color:transparent;border-radius:999px;color:var(--on-fill);font-weight:800;box-shadow:0 12px 30px rgba(0,177,79,.18)}
+.btn-primary:hover{background:var(--accent-hover);border-color:transparent}
+.mi{border:1px solid transparent}
+.mi:hover,.si:hover{background:rgba(255,255,255,.04)}
+.mi.on{background:#103B25;border-color:#287B4D;color:#ADFFCA}
+.mi{grid-template-columns:24px minmax(0,1fr);gap:2px 12px;align-items:center}
+.mi-i{display:grid;place-items:center;color:#80C59E}.mi-i svg{display:block}
+.mi.on .mi-i{color:#ADFFCA}
+.si.on{background:#103B25;color:#ADFFCA;box-shadow:none}
+.sub{border-left-color:#1C2E23}
+.nav-link.is-active{background:#103B25;color:#ADFFCA}
+.note{background:linear-gradient(135deg,rgba(0,177,79,.17),rgba(255,255,255,.03));border:1px solid rgba(0,177,79,.24);color:#EAFFF2}.note b{color:#fff}
 .b-uv{background:var(--uv-soft);color:#93C5FD}.b-ph{color:var(--warn)}.b-hi{background:rgba(248,113,113,.15);color:#FCA5A5}
 .tbl th{background:rgba(255,255,255,.03)}
 /* Team notes anywhere: one floating "Ghi chú" button opens claude.ai's own comment composer on selected text,
@@ -220,14 +230,14 @@ h2,h3,.stat-v{font-weight:600}
 .ph-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .note-fab{position:fixed;right:20px;bottom:20px;z-index:45;display:none;height:44px;padding:0 18px;border-radius:999px;box-shadow:0 10px 28px -8px rgba(0,0,0,.6)}
 body.can-comment:not(.present) .note-fab{display:inline-flex}
-.note-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:45;display:none;padding:8px 14px;border-radius:10px;background:#0B0910;border:1px solid rgba(255,255,255,.15);color:#E2E8F0;font-size:13.5px}
+.note-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:45;display:none;padding:8px 14px;border-radius:10px;background:#080D0B;border:1px solid rgba(255,255,255,.15);color:#E2E8F0;font-size:13.5px}
 body.note-pick .note-tip{display:block}
 body.note-pick main{cursor:crosshair}
 body.note-pick main *:hover{outline:2px dashed var(--accent-text);outline-offset:2px}
 @media(max-width:640px){.note-fab{right:12px;bottom:12px}}
 /* Numbered main points (competitor traits): one green number per point so the three read as siblings */
 .pt-h{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.pt-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--grad-fill);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:700}
+.pt-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:18px;font-weight:700}
 .pt .pt-h h2{font-size:18px;line-height:1.35}
 .pt-b{margin:0;padding:16px 20px;color:var(--fg-2)}
 .g2>.pt .pt-h{min-height:84px}
@@ -263,12 +273,12 @@ body.note-pick main *:hover{outline:2px dashed var(--accent-text);outline-offset
 .vc>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
 .vc b{font-size:19px;color:var(--fg);font-variant-numeric:tabular-nums}.vc b.hl{color:var(--accent-text)}
 .vc i{display:block;width:100%;max-width:120px;height:calc((100% - 34px) * var(--h));border-radius:4px 4px 0 0}
-.vc .s1{background:#14532D}.vc .s2{background:#0A8A45}.vc .s3{background:#2EE07A}
-.vc .est{background:rgba(46,224,122,.2);border:2px dashed #2EE07A;border-bottom:0}
+.vc .s1{background:#1C4A30}.vc .s2{background:#18A65A}.vc .s3{background:#40ED86}
+.vc .est{background:rgba(64,237,134,.18);border:2px dashed #40ED86;border-bottom:0}
 .vc-x{display:flex;gap:24px;padding:8px 12px 0}.vc-x span{flex:1;text-align:center;font-size:13.5px;color:var(--fg-2)}.vc-x b{color:var(--fg)}
 .call-h{margin:0 0 4px;color:var(--fg)!important;font-size:16px}
 /* Section poster: the present-mode divider slide in miniature, opening each section on the page */
-.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;margin:0 0 28px;padding:52px 32px 22px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.12);box-shadow:0 26px 50px -28px rgba(0,0,0,.95);background:var(--canvas)}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;margin:0 0 28px;padding:52px 32px 22px;border-radius:var(--r-lg);border:1px solid transparent;background:radial-gradient(ellipse at 85% 0%,#185C35,transparent 60%) padding-box,linear-gradient(145deg,#0E2418,#080C0A 70%) padding-box,var(--edge) border-box}
 .hero-b{position:absolute;top:18px;left:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff}
 .hero-b .logo{width:22px;height:22px;border-radius:6px;font-size:10px}
 .hero-n{font-size:72px;font-weight:700;line-height:1;letter-spacing:-.03em;position:relative}
@@ -330,7 +340,7 @@ body.present .part.on .fb{margin:0 0 auto;flex:none}
 .dv-l{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:780px;position:relative}
 .dv-l li{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--fg-2);font-size:15px}
 .divider svg{position:absolute;right:60px;top:0;height:100%;width:auto}
-body.present .pbar{display:flex;align-items:center;gap:4px;position:fixed;right:16px;bottom:16px;z-index:60;padding:4px;border-radius:10px;background:rgba(11,9,16,.84);border:1px solid rgba(255,255,255,.12);border-radius:40px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.35;transition:opacity .2s}
+body.present .pbar{display:flex;align-items:center;gap:4px;position:fixed;right:16px;bottom:16px;z-index:60;padding:4px;border-radius:10px;background:rgba(8,13,11,.9);border:1px solid rgba(255,255,255,.12);border-radius:40px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.35;transition:opacity .2s}
 body.present .pbar:hover,body.present .pbar:focus-within,body.present.awake .pbar{opacity:1}
 .pbar button{height:34px;min-width:34px;padding:0 10px;border:0;border-radius:20px;background:transparent;color:#fff;font:600 13px var(--font);cursor:pointer}
 .pbar button:hover{background:rgba(255,255,255,.12)}
@@ -400,7 +410,7 @@ body.present.idle{cursor:none}
         <section class="card"><div class="card-h"><h2>Tỷ trọng lao động phi chính thức*</h2></div>
           <div class="card-b dn-b">
             <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="61,5% lao động có việc làm là phi chính thức, tức 32,4 triệu người, 9 tháng 2026">
-              <defs><linearGradient id="dn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4F25C"/><stop offset="1" stop-color="#00A878"/></linearGradient></defs>
+              <defs><linearGradient id="dn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3FFBD"/><stop offset="1" stop-color="#00B14F"/></linearGradient></defs>
               <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="28"/>
               <circle cx="100" cy="100" r="80" fill="none" stroke="url(#dn-g)" stroke-width="28" stroke-dasharray="309.1 502.7" transform="rotate(-90 100 100)"><title>Phi chính thức: 61,5%</title></circle>
               <text x="100" y="102" text-anchor="middle" class="dn-v">61,5%</text>
@@ -798,6 +808,18 @@ body.present.idle{cursor:none}
     ['rui-ro', 'Pháp lý & Rủi ro', 'Rủi ro', ''],
     ['pilot', 'Phương án chạy thử', 'Chạy thử', '']
   ];
+  /* Line icons per section, taken from the team's TopCV proposal page (menu only, no tinted icon boxes) */
+  const ICON = {
+    'nhom': '<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m3 9v-3a5 5 0 0 0-3-5"/>',
+    'van-de': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    'doi-thu': '<path d="M4 20V4m0 16h16M8 15v-4m5 4V7m5 8V3"/>',
+    'phan-khuc': '<rect height="7" rx="2" width="7" x="3" y="3"/><rect height="7" rx="2" width="7" x="14" y="3"/><rect height="7" rx="2" width="7" x="3" y="14"/><rect height="7" rx="2" width="7" x="14" y="14"/>',
+    'giai-phap': '<path d="M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0l-1 3H9z"/>',
+    'doanh-thu': '<circle cx="12" cy="12" r="9"/><path d="M15 8h-5a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H9m3-10v12"/>',
+    'rui-ro': '<path d="M12 3 3 7v5c0 5 4 8 9 10 5-2 9-5 9-10V7zM8 12l3 3 5-6"/>',
+    'pilot': '<path d="M12 3c5 2 7 6 6 12l-6 3-6-3c-1-6 1-10 6-12zM9 18l-2 3m8-3 2 3"/><circle cx="12" cy="9" r="2"/>'
+  };
+  const ico = (k) => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const pad = (i) => String(i + 1).padStart(2, '0');
   const parts = Array.from(document.querySelectorAll('.part'));
@@ -831,7 +853,7 @@ body.present.idle{cursor:none}
       if (d < band) { const k = 1 - d / band; c += '<circle cx="' + x + '" cy="' + y + '" r="' + (step * .08 + step * .26 * k * (.45 + .55 * t)).toFixed(1) + '" opacity="' + (.2 + .8 * k).toFixed(2) + '"/>'; }
     }
     const id = 'dg' + (++dotsN);
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" fill="url(#' + id + ')" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00A878"/><stop offset="1" stop-color="#B4F25C"/></linearGradient></defs>' + c + '</svg>';
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" fill="url(#' + id + ')" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00B14F"/><stop offset="1" stop-color="#A3FFBD"/></linearGradient></defs>' + c + '</svg>';
   }
   const DOTS = dots(380, 220, 13, 58);
 
@@ -881,7 +903,7 @@ body.present.idle{cursor:none}
     menu.innerHTML = '<p class="menu-h">Nội dung trình bày</p><ol>' + SECS.map((s, i) => {
       const ps = secParts(s[0]);
       const on = p.dataset.sec === s[0];
-      return '<li><a class="mi' + (on ? ' on' : '') + '" href="#' + key(ps[0]) + '"' + (on ? ' aria-current="true"' : '') + '><span class="mi-n">' + pad(i) + '</span>' +
+      return '<li><a class="mi' + (on ? ' on' : '') + '" href="#' + key(ps[0]) + '"' + (on ? ' aria-current="true"' : '') + '><span class="mi-i">' + ico(s[0]) + '</span>' +
         '<span><span class="full">' + esc(s[1]) + '</span><span class="short">' + esc(s[2]) + '</span></span>' + (s[3] ? '<span class="mi-s">' + esc(s[3]) + '</span>' : '') + '</a>' +
         (on && ps.length > 1 ? '<div class="sub">' + ps.map((x) => '<a class="si' + (x === p ? ' on' : '') + '" href="#' + key(x) + '">' + esc(x.dataset.title) + '</a>').join('') + '</div>' : '') + '</li>';
     }).join('') + '</ol>';
