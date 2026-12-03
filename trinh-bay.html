@@ -120,7 +120,7 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 .opt>div{padding:10px 12px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--fg-2)}
 .opt b{color:var(--fg)}
 .shot-l{display:grid;gap:20px;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);align-items:start}
-.shot{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04),0 16px 36px -18px rgba(15,23,42,.22)}
+.shot{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0B0910;box-shadow:0 26px 50px -28px rgba(0,0,0,.95)}
 .shot::after{content:none}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -151,12 +151,12 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 .bar-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) 64px;align-items:center;gap:12px;font-size:14px;color:var(--fg-2)}
 .bar-r small{color:var(--fg-3);font-size:12px}
 .bar-t{height:14px;border-radius:4px;background:var(--sunken);overflow:hidden}
-.bar-t i{display:block;height:100%;width:var(--w);border-radius:0 4px 4px 0;background:#94A3B8}
+.bar-t i{display:block;height:100%;width:var(--w);border-radius:0 4px 4px 0;background:rgba(255,255,255,.34)}
 .bar-r.hl .bar-t i{background:var(--grad)}
 .bar-r b{color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
 .lc{display:block;width:100%;height:auto}
-.lc text{font:12px var(--font);fill:#64748B}
-.lc .v text{font-size:13px;font-weight:700;fill:#0F172A}
+.lc text{font:12px var(--font);fill:rgba(255,255,255,.55)}
+.lc .v text{font-size:13px;font-weight:700;fill:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:13px;color:var(--fg-2)}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .rank>div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:14px 20px;border-bottom:1px solid var(--line)}
@@ -172,51 +172,55 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 @media(max-width:640px){.bar-r{grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px}.bar-r>span:first-child{grid-column:1/-1}}
 .b-block{background:var(--danger);color:#fff}
 
-/* ---- Neurovia-style layout on a light canvas (owner 2026-12-03: black with green looked bad). Near-white page
-   with a faint green glow, white cards with a thin green gradient edge and a soft shadow, slate text, gradient
-   accents only on the title prefix before ":", section numbers and the active menu number. Pill buttons,
-   Be Vietnam Pro (a geometric sans like the reference's Sora, with full Vietnamese glyphs). One hue: green. ---- */
-:root{color-scheme:light;--font:"Be Vietnam Pro",Arial,Helvetica,sans-serif;
-  --fg:#0F172A;--fg-2:#475569;--fg-3:#64748B;--line:#E2E8F0;--line-strong:#CBD5E1;
-  --surface:#FFFFFF;--sunken:#F1F5F9;--bg:#F8FAFC;
-  --accent:#00B14F;--accent-hover:#009643;--accent-soft:#EAF8F0;--accent-text:#00873D;
-  --uv:#2563EB;--uv-soft:#DBEAFE;--warn:#B45309;--warn-soft:#FEF3C7;--danger:#B91C1C;
-  --grad:linear-gradient(90deg,#00B14F 0%,#00875A 100%);--grad-fill:linear-gradient(90deg,#00B14F 0%,#00804A 100%);
-  --edge:linear-gradient(135deg,rgba(0,177,79,.6),#E2E8F0 40%,#E2E8F0 60%,rgba(0,135,90,.5));
-  --r:10px;--r-lg:20px;
-  --canvas:radial-gradient(900px 560px at 100% 0%,rgba(0,177,79,.07),transparent 62%),radial-gradient(800px 560px at 0% 100%,rgba(0,135,90,.05),transparent 62%),#F8FAFC}
-body{font-family:var(--font);background:#F8FAFC;color:var(--fg);min-height:100vh;min-height:100dvh}
-body::before{background:#fff}
+/* ---- Neurovia-style theme (owner 2026-12-03) in TopCV green: near-black canvas with green glows, dark glass
+   cards with a thin mint→green gradient edge, white titles with the part before
+   the colon in gradient text, pill buttons (gradient primary, hairline outline), Be Vietnam Pro (a geometric sans
+   like the reference's Sora, but with full Vietnamese glyphs). One hue: green gradient lime #B4F25C → #2EE07A → emerald #00A878 (fills use the darker --grad-fill under white text). ---- */
+:root{color-scheme:dark;--font:"Be Vietnam Pro",Arial,Helvetica,sans-serif;
+  --fg:#FFFFFF;--fg-2:rgba(255,255,255,.74);--fg-3:rgba(255,255,255,.52);
+  --line:rgba(255,255,255,.1);--line-strong:rgba(255,255,255,.24);
+  --surface:rgba(255,255,255,.04);--sunken:rgba(255,255,255,.07);--bg:rgba(255,255,255,.03);
+  --accent:#00B14F;--accent-hover:#00C85A;--accent-soft:rgba(0,177,79,.14);--accent-text:#3DDC84;
+  --uv:#60A5FA;--uv-soft:rgba(96,165,250,.16);--warn:#FBBF24;--warn-soft:rgba(251,191,36,.12);--danger:#F87171;
+  --grad:linear-gradient(90deg,#B4F25C 0%,#2EE07A 50%,#00A878 100%);--grad-fill:linear-gradient(90deg,#00B14F 0%,#00754A 100%);
+  --card:#0B0910;--r:10px;--r-lg:20px;
+  --canvas:radial-gradient(900px 620px at 100% 0%,rgba(0,177,79,.3),transparent 62%),radial-gradient(900px 640px at 0% 100%,rgba(0,135,90,.24),transparent 62%),radial-gradient(700px 500px at 55% 55%,rgba(0,177,79,.06),transparent 70%),#050409}
+body{font-family:var(--font);background:#050409;color:var(--fg);min-height:100vh;min-height:100dvh}
+body::before{background:#050409}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--canvas)}
-.topnav{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.topnav{background:rgba(8,6,12,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.08)}
 .logo{background:var(--grad-fill);border-radius:50%}
+.brand .app{border-left-color:var(--line)}
+/* Gradient text: eyebrow number, section numbers, menu number, title prefix, highlighted values */
 .hero-n,.dv-n{align-self:flex-start;width:fit-content}
 .gt,.eyebrow b,.mi.on .mi-n,.hero-n,.dv-n,.rank .rn{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
-.part h1{color:var(--fg);font-weight:600;letter-spacing:-.02em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.part h1{color:#fff;font-weight:600;letter-spacing:-.02em}
 h2,h3,.stat-v{font-weight:600}
-/* Cards: white with a 1px green→grey→green edge, a faint green glow in the top-left corner and a soft shadow */
-.card{border:1px solid transparent;border-radius:var(--r-lg);background:radial-gradient(520px 220px at 0% 0%,rgba(0,177,79,.05),transparent 70%) padding-box,linear-gradient(#fff,#fff) padding-box,var(--edge) border-box;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px -18px rgba(15,23,42,.16)}
+/* Cards: dark glass with a 1px mint→green edge and a faint green glow in the top-left corner */
+.card{border:1px solid transparent;border-radius:var(--r-lg);background:radial-gradient(560px 240px at 0% 0%,rgba(0,177,79,.13),transparent 70%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,rgba(180,242,92,.7),rgba(255,255,255,.07) 45%,rgba(0,135,90,.75)) border-box;box-shadow:0 26px 50px -30px rgba(0,0,0,.95)}
 .card h3,.tile b{color:var(--accent-text)}
-.tile,.pain>div,.opt>div{background:var(--bg);border-color:var(--line);border-radius:14px}
-.tile.focus{border-color:#A7DFBE;background:var(--accent-soft)}
+.tile,.pain>div,.opt>div{background:rgba(255,255,255,.035);border-color:var(--line);border-radius:14px}
+.tile.focus{border-color:rgba(61,220,132,.45);background:var(--accent-soft)}
 .num{background:var(--grad-fill);color:#fff;font-weight:700}
-.btn{height:40px;padding:0 20px;border-radius:40px;border:1px solid var(--line-strong);background:#fff;color:var(--fg);font:500 14px var(--font)}
-.btn:hover{background:var(--sunken);border-color:#94A3B8}
+.btn{height:40px;padding:0 20px;border-radius:40px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:500 14px var(--font)}
+.btn:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4)}
 .btn-primary{background:var(--grad-fill);border-color:transparent;color:#fff;font-weight:600}
-.btn-primary:hover{background:var(--grad-fill);border-color:transparent;filter:brightness(1.08)}
-.mi.on{background:#fff;color:var(--fg);box-shadow:0 1px 2px rgba(15,23,42,.06),inset 0 0 0 1px var(--line)}
-.si.on{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.note{background:var(--accent-soft);color:var(--fg-2)}.note b{color:var(--fg)}
-.b-uv{background:var(--uv-soft);color:#1D4ED8}.b-hi{background:#FEE2E2;color:var(--danger)}
-.tbl th{background:var(--bg)}
+.btn-primary:hover{background:var(--grad-fill);border-color:transparent;filter:brightness(1.12)}
+.mi:hover,.si:hover{background:rgba(255,255,255,.05)}
+.mi.on{background:rgba(255,255,255,.06);color:#fff}
+.si.on{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
+.sub{border-left-color:var(--line)}
+.note{background:var(--accent-soft);color:var(--fg-2)}.note b{color:#fff}
+.b-uv{background:var(--uv-soft);color:#93C5FD}.b-ph{color:var(--warn)}.b-hi{background:rgba(248,113,113,.15);color:#FCA5A5}
+.tbl th{background:rgba(255,255,255,.03)}
 /* Team notes anywhere: one floating "Ghi chú" button opens claude.ai's own comment composer on selected text,
    or arms a pick mode where the next click anchors the note to whatever was clicked. Shown only where the
    comments capability resolves (the claude.ai artifact view), never in present mode. */
 .ph-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .note-fab{position:fixed;right:20px;bottom:20px;z-index:45;display:none;height:44px;padding:0 18px;border-radius:999px;box-shadow:0 10px 28px -8px rgba(0,0,0,.6)}
 body.can-comment:not(.present) .note-fab{display:inline-flex}
-.note-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:45;display:none;padding:8px 14px;border-radius:10px;background:#0F172A;border:1px solid rgba(255,255,255,.15);color:#E2E8F0;font-size:13.5px}
+.note-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:45;display:none;padding:8px 14px;border-radius:10px;background:#0B0910;border:1px solid rgba(255,255,255,.15);color:#E2E8F0;font-size:13.5px}
 body.note-pick .note-tip{display:block}
 body.note-pick main{cursor:crosshair}
 body.note-pick main *:hover{outline:2px dashed var(--accent-text);outline-offset:2px}
@@ -231,51 +235,51 @@ body.note-pick main *:hover{outline:2px dashed var(--accent-text);outline-offset
 .mx-l{display:grid;gap:16px;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);align-items:start}
 .mx-card{padding:16px 16px 14px}
 .mx{width:100%;min-width:620px;table-layout:fixed;border-collapse:separate;border-spacing:4px;font-size:13.5px;line-height:1.35}
-.mx thead th{background:#1E293B;color:#fff;font-weight:700;padding:8px 10px;border-radius:5px;text-align:center}
+.mx thead th{background:rgba(255,255,255,.09);color:#fff;font-weight:700;padding:8px 10px;border-radius:5px;text-align:center}
 .mx thead th:first-child{text-align:left;width:24%}
-.mx tbody th{text-align:left;padding:8px 10px;border-radius:5px;background:var(--sunken);color:var(--fg);font-weight:700}
+.mx tbody th{text-align:left;padding:8px 10px;border-radius:5px;background:rgba(255,255,255,.05);color:var(--fg);font-weight:700}
 .mx tbody th small{display:block;font-weight:400;color:var(--fg-3)}
-.mx td{padding:8px;border-radius:5px;background:#F4F6F8;text-align:center;color:var(--fg-2)}
+.mx td{padding:8px;border-radius:5px;background:rgba(255,255,255,.035);text-align:center;color:var(--fg-2)}
 .mx td b{display:block;color:var(--fg)}
 .mx td.p1{background:#00873D;color:#fff}.mx td.p2{background:#2563EB;color:#fff}.mx td.p1 b,.mx td.p2 b{color:#fff}
 .mx td.na{color:var(--fg-3)}.mx td i{color:var(--fg-3)}
 .mx-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 4px 0;font-size:13px;color:var(--fg-2)}
 .mx-key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
-.mx-key .k1{background:#00873D}.mx-key .k2{background:#2563EB}.mx-key .k0{background:#F4F6F8;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.mx-key .k1{background:#00873D}.mx-key .k2{background:#2563EB}.mx-key .k0{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line-strong)}
 .gd{padding:16px 20px}
 .gd-k{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:#00873D}.gd2 .gd-k{background:#2563EB}
 .gd h3{margin:10px 0 6px;color:var(--fg);font-size:16px}.gd ul.dl{margin-bottom:6px}
 /* Page view: the matrix needs the full column width (wider webfont), so the phase cards drop below it */
 @media(max-width:1600px){body:not(.present) .mx-l{grid-template-columns:minmax(0,1fr)}}
-/* Section 02 charts: donut, progress bar and vertical columns (one green hue, darker = newer; dashed = estimate) */
+/* Section 02 charts: donut, progress bar and vertical columns (one green hue, brighter = newer; dashed = estimate) */
 .dn-b{display:flex;flex-direction:column;align-items:center;text-align:center}
 .donut{width:min(240px,100%);height:auto}
-.donut .dn-v{font:700 34px var(--font);fill:#0F172A}.donut .dn-l{font:600 13px var(--font);fill:#475569}
+.donut .dn-v{font:700 34px var(--font);fill:#fff}.donut .dn-l{font:600 13px var(--font);fill:rgba(255,255,255,.74)}
 .dn-c{margin:6px 0 0;font-size:13px;color:var(--fg-3)}
 .fn{margin:12px 0 0;font-size:13.5px;font-style:italic;color:var(--fg-2);text-align:left}.fn.on-dark{margin:0;color:var(--fg-2)}
 .bar-t.pb{display:block;height:16px;margin:10px 0 8px;border-radius:8px}.bar-t.pb i{background:var(--grad);border-radius:8px}
 .pb-l{margin:0;font-weight:700;color:var(--fg)}
-.vc{display:flex;align-items:flex-end;gap:24px;height:200px;padding:0 12px;border-bottom:2px solid #CBD5E1}
+.vc{display:flex;align-items:flex-end;gap:24px;height:200px;padding:0 12px;border-bottom:2px solid rgba(255,255,255,.22)}
 .vc>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
 .vc b{font-size:19px;color:var(--fg);font-variant-numeric:tabular-nums}.vc b.hl{color:var(--accent-text)}
 .vc i{display:block;width:100%;max-width:120px;height:calc((100% - 34px) * var(--h));border-radius:4px 4px 0 0}
-.vc .s1{background:#A7D7B8}.vc .s2{background:#4CAF7A}.vc .s3{background:#00873D}
-.vc .est{background:rgba(0,135,61,.22);border:2px dashed #00873D;border-bottom:0}
+.vc .s1{background:#14532D}.vc .s2{background:#0A8A45}.vc .s3{background:#2EE07A}
+.vc .est{background:rgba(46,224,122,.2);border:2px dashed #2EE07A;border-bottom:0}
 .vc-x{display:flex;gap:24px;padding:8px 12px 0}.vc-x span{flex:1;text-align:center;font-size:13.5px;color:var(--fg-2)}.vc-x b{color:var(--fg)}
 .call-h{margin:0 0 4px;color:var(--fg)!important;font-size:16px}
 /* Section poster: the present-mode divider slide in miniature, opening each section on the page */
-.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;margin:0 0 28px;padding:52px 32px 22px;border-radius:var(--r-lg);border:1px solid transparent;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px -18px rgba(15,23,42,.16);background:radial-gradient(700px 320px at 100% 100%,rgba(0,177,79,.09),transparent 65%) padding-box,linear-gradient(#fff,#fff) padding-box,var(--edge) border-box}
-.hero-b{position:absolute;top:18px;left:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg)}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;margin:0 0 28px;padding:52px 32px 22px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.12);box-shadow:0 26px 50px -28px rgba(0,0,0,.95);background:var(--canvas)}
+.hero-b{position:absolute;top:18px;left:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff}
 .hero-b .logo{width:22px;height:22px;border-radius:6px;font-size:10px}
 .hero-n{font-size:72px;font-weight:700;line-height:1;letter-spacing:-.03em;position:relative}
-.hero-t{margin-top:6px;font-size:24px;font-weight:700;color:var(--fg);position:relative;line-height:1.25;text-wrap:balance;max-width:24ch}
+.hero-t{margin-top:6px;font-size:24px;font-weight:700;color:#fff;position:relative;line-height:1.25;text-wrap:balance;max-width:24ch}
 .hero-l{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;position:relative;max-width:640px}
-.hero-l li{padding:4px 11px;border-radius:999px;background:var(--sunken);border:1px solid var(--line);color:var(--fg-2);font-size:12.5px}
+.hero-l li{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--fg-2);font-size:12.5px}
 .hero svg{position:absolute;right:16px;top:0;height:100%;width:auto}
 .team small,.team-n small,.dv-team small{display:block;font-weight:600;letter-spacing:0}
-.part h1.team{font-size:40px;line-height:1.1;letter-spacing:.02em}.team small{font-size:.55em;color:var(--fg-2);margin-top:6px}
+.part h1.team{font-size:40px;line-height:1.1;letter-spacing:.02em}.team small{font-size:.55em;color:#fff;margin-top:6px}
 .team-n{font-size:20px;font-weight:700;letter-spacing:.03em;color:var(--fg);line-height:1.2}.team-n small{font-size:15px;color:var(--fg-2)}
-.dv-team{padding-left:10px;border-left:1px solid var(--line-strong);font-weight:700;letter-spacing:.03em;color:var(--fg);line-height:1.15}.dv-team small{font-size:.8em;color:var(--fg-2)}
+.dv-team{padding-left:10px;border-left:1px solid rgba(255,255,255,.25);font-weight:700;letter-spacing:.03em;color:#fff;line-height:1.15}.dv-team small{font-size:.8em;color:var(--fg-2)}
 body:not(.present) .hero+.ph-h .eyebrow{display:none}
 @media(max-width:640px){.hero{min-height:200px;padding:52px 20px 20px}.hero-b{left:20px}.hero-n{font-size:64px}.hero-t{font-size:21px}.hero svg{opacity:.35}}
 
@@ -286,12 +290,12 @@ body:not(.present) .hero+.ph-h .eyebrow{display:none}
    layout never changes with window size or orientation. Content too tall for the frame shrinks inside it (.fit). */
 body.present .topnav,body.present .menu,body.present .hero{display:none}
 body.present .shell{display:block;max-width:none;padding:0;margin:0}
-body.present main{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#E8EDF1}
+body.present main{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#000}
 .divider{display:none}
 body.present .part.on,body.present.on-divider .divider{display:block;position:relative;width:1440px;height:810px;padding:52px 72px 56px;overflow:hidden;background:var(--canvas)}
 body.present.on-divider .part.on{display:none}
 body.present.on-divider .divider{animation:in .25s ease-out}
-body.present .part.on::after,body.present .divider::after{content:attr(data-no);position:absolute;right:36px;bottom:20px;font-size:13px;color:#94A3B8}
+body.present .part.on::after,body.present .divider::after{content:attr(data-no);position:absolute;right:36px;bottom:20px;font-size:13px;color:rgba(255,255,255,.4)}
 body.present .ph-h{margin-bottom:20px}
 body.present .ph-h>.badge{height:30px;padding:0 12px;font-size:15px;font-weight:600}
 body.present .part h1{font-size:38px}
@@ -319,18 +323,18 @@ body.present .tbl ul.dl,body.present .card-b ul.dl{gap:5px}body.present .phase{p
 body.present .part.on .fit{display:flex;flex-direction:column;height:100%}
 body.present .part.on .fb{margin:0 0 auto;flex:none}
 @media(max-height:500px){body.present #pbar{right:8px;bottom:8px;padding:2px}body.present .pbar button{height:28px;min-width:28px;padding:0 8px;font-size:12px}body.present .pbar .pc{font-size:11px}}
-.dv-b{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--fg)}
+.dv-b{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#fff}
 
 .dv-n{margin-top:150px;font-size:200px;font-weight:700;line-height:1;letter-spacing:-.04em;position:relative}
-.dv-t{margin-top:20px;max-width:21ch;text-wrap:balance;font-size:46px;font-weight:700;line-height:1.15;color:var(--fg);position:relative}
+.dv-t{margin-top:20px;max-width:21ch;text-wrap:balance;font-size:46px;font-weight:700;line-height:1.15;color:#fff;position:relative}
 .dv-l{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:780px;position:relative}
-.dv-l li{padding:6px 14px;border-radius:999px;background:var(--sunken);border:1px solid var(--line);color:var(--fg-2);font-size:15px}
+.dv-l li{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--fg-2);font-size:15px}
 .divider svg{position:absolute;right:60px;top:0;height:100%;width:auto}
-body.present .pbar{display:flex;align-items:center;gap:4px;position:fixed;right:16px;bottom:16px;z-index:60;padding:4px;border-radius:10px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:40px;box-shadow:0 8px 24px -12px rgba(15,23,42,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.35;transition:opacity .2s}
+body.present .pbar{display:flex;align-items:center;gap:4px;position:fixed;right:16px;bottom:16px;z-index:60;padding:4px;border-radius:10px;background:rgba(11,9,16,.84);border:1px solid rgba(255,255,255,.12);border-radius:40px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.35;transition:opacity .2s}
 body.present .pbar:hover,body.present .pbar:focus-within,body.present.awake .pbar{opacity:1}
-.pbar button{height:34px;min-width:34px;padding:0 10px;border:0;border-radius:20px;background:transparent;color:var(--fg);font:600 13px var(--font);cursor:pointer}
-.pbar button:hover{background:var(--sunken)}
-.pbar .pc{padding:0 8px;color:var(--fg-3);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar button{height:34px;min-width:34px;padding:0 10px;border:0;border-radius:20px;background:transparent;color:#fff;font:600 13px var(--font);cursor:pointer}
+.pbar button:hover{background:rgba(255,255,255,.12)}
+.pbar .pc{padding:0 8px;color:#CBD5E1;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 body.present{cursor:default}
 body.present.idle{cursor:none}
 
@@ -396,8 +400,8 @@ body.present.idle{cursor:none}
         <section class="card"><div class="card-h"><h2>Tỷ trọng lao động phi chính thức*</h2></div>
           <div class="card-b dn-b">
             <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="61,5% lao động có việc làm là phi chính thức, tức 32,4 triệu người, 9 tháng 2026">
-              <defs><linearGradient id="dn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD27A"/><stop offset="1" stop-color="#00804A"/></linearGradient></defs>
-              <circle cx="100" cy="100" r="80" fill="none" stroke="#E2E8F0" stroke-width="28"/>
+              <defs><linearGradient id="dn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4F25C"/><stop offset="1" stop-color="#00A878"/></linearGradient></defs>
+              <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="28"/>
               <circle cx="100" cy="100" r="80" fill="none" stroke="url(#dn-g)" stroke-width="28" stroke-dasharray="309.1 502.7" transform="rotate(-90 100 100)"><title>Phi chính thức: 61,5%</title></circle>
               <text x="100" y="102" text-anchor="middle" class="dn-v">61,5%</text>
               <text x="100" y="126" text-anchor="middle" class="dn-l">32,4 triệu người</text>
@@ -827,7 +831,7 @@ body.present.idle{cursor:none}
       if (d < band) { const k = 1 - d / band; c += '<circle cx="' + x + '" cy="' + y + '" r="' + (step * .08 + step * .26 * k * (.45 + .55 * t)).toFixed(1) + '" opacity="' + (.2 + .8 * k).toFixed(2) + '"/>'; }
     }
     const id = 'dg' + (++dotsN);
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" fill="url(#' + id + ')" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00804A"/><stop offset="1" stop-color="#2FD27A"/></linearGradient></defs>' + c + '</svg>';
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" fill="url(#' + id + ')" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00A878"/><stop offset="1" stop-color="#B4F25C"/></linearGradient></defs>' + c + '</svg>';
   }
   const DOTS = dots(380, 220, 13, 58);
 
