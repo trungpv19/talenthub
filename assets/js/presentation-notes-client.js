@@ -18,7 +18,7 @@
   .nt-pin{position:absolute;z-index:44;width:24px;height:24px;margin:-10px 0 0 -14px;border-radius:50% 50% 50% 4px;border:2px solid #fff;background:#00B14F;color:#fff;font:700 11px/20px Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.45)}
   .nt-pop,.nt-panel{position:fixed;z-index:50;background:#121A26;color:#E2E8F0;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);font:14px/1.5 Arial,sans-serif}
   .nt-pop{width:min(340px,calc(100vw - 24px));padding:14px;border-radius:12px;display:grid;gap:8px}
-  .nt-pop q,.nt-item q{display:block;padding-left:8px;border-left:2px solid #00B14F;color:#94A3B8;font-size:12.5px;quotes:none;max-height:3.2em;overflow:hidden}
+  .nt-pop q,.nt-item q{display:block;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.06);color:#94A3B8;font-size:12.5px;quotes:none;max-height:3.2em;overflow:hidden}
   .nt-pop textarea,.nt-pop input{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#0B1018;color:#fff;padding:8px 10px;font:inherit}
   .nt-pop textarea{min-height:88px;resize:vertical}.nt-row{display:flex;gap:8px;justify-content:flex-end}.nt-row .btn{height:34px}
   .nt-panel{top:0;right:0;bottom:0;width:min(380px,100vw);display:flex;flex-direction:column}
