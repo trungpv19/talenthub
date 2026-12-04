@@ -18,7 +18,15 @@
 
   const HUES = [168, 204, 28, 330, 262, 96, 12, 186];
   /* level (1–3, optional): verified candidate → tier ring; lg/xl also show a corner tier mark */
+  /* Signed-in accounts and VHDV staff have photos too (generated in Stitch, assets/img/photos/), so headers and the
+     admin queue match the candidate cards. Anyone else keeps the initials tile. */
+  const STAFF_PHOTOS = ['Trần Minh Hà', 'Đặng Quốc Huy', 'Mai Lan Anh', 'Vũ Thảo Nhi', 'Bùi Thanh Tùng'];
+  const slugOf = function (n) { return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
   TH.avatar = function (name, size, level) {
+    if (STAFF_PHOTOS.indexOf(String(name)) !== -1) {
+      const sv = TH.VERIFY[level];
+      return '<span class="avatar avatar-' + (size || 'md') + ' has-photo' + (sv ? ' has-v ' + sv.cls : '') + '" aria-hidden="true"><img src="assets/img/photos/' + slugOf(name) + '.webp" alt="" loading="lazy"></span>';
+    }
     const parts = String(name).trim().split(/\s+/);
     const ini = parts.length > 1 ? parts[parts.length - 2][0] + parts[parts.length - 1][0] : parts[0].slice(0, 2);
     let h = 0;
