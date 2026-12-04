@@ -106,9 +106,9 @@ ul.con li::before{background:var(--danger);border-radius:1px;height:2px;top:.75e
 .ph{border:1.5px dashed var(--line-strong);border-radius:var(--r-lg);background:var(--bg);color:var(--fg-2);padding:18px 20px;font-size:14px}
 .ph b{color:var(--fg);font-weight:600}
 .mem{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 14px}
-.ava{width:84px;height:84px;border-radius:50%;background:var(--sunken);border:1.5px dashed var(--line-strong);display:grid;place-items:center;color:var(--fg-3);margin-bottom:6px}
-.line{width:100%;max-width:150px;height:22px;border-radius:5px;background:var(--sunken);font-size:12.5px;color:var(--fg-3);display:grid;place-items:center}
-.line.b{height:26px;font-weight:600;color:var(--fg-2)}
+.ava{width:112px;height:112px;border-radius:50%;object-fit:cover;background:var(--sunken);border:2px solid #287B4D;margin-bottom:8px}
+.mem-n{font-size:16px;font-weight:700;color:var(--fg);line-height:1.3}
+.mem-d{font-size:13.5px;color:var(--fg-2);line-height:1.4;text-wrap:balance}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .flow .arrow{color:var(--fg-3);font-size:13px}
 .phase{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -887,10 +887,17 @@ body.present.idle{cursor:none}
   const secParts = (id) => parts.filter((p) => p.dataset.sec === id);
   const key = (p) => p.dataset.sec === p.dataset.id ? p.dataset.id : p.dataset.sec + '/' + p.dataset.id;
 
-  /* Team member placeholders */
-  document.getElementById('members').innerHTML = [1, 2, 3, 4, 5].map((n) =>
-    '<div class="card mem"><div class="ava"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>' +
-    '<div class="muted">Thành viên ' + n + '</div><div class="line b">Họ và tên</div><div class="line">Vị trí</div><div class="line">Đơn vị</div></div>').join('');
+  /* Team members: photo, name, department */
+  const TEAM = [
+    ['Nguyễn Thị Linh Ka', 'Phòng ISP', 'nguyen-thi-linh-ka'],
+    ['Nguyễn Thùy Trang', 'Phòng Vận Hành Dịch Vụ', 'nguyen-thuy-trang'],
+    ['Phạm Thị Luyến', 'Phòng Vận Hành Dịch Vụ', 'pham-thi-luyen'],
+    ['Hà Mai Linh', 'Phòng Nhân Sự Và Quản Trị Hành Chính', 'ha-mai-linh'],
+    ['Phạm Vũ Trung', 'Phòng An Ninh Bảo Mật', 'pham-vu-trung']
+  ];
+  document.getElementById('members').innerHTML = TEAM.map((m) =>
+    '<div class="card mem"><img class="ava" src="assets/img/team/' + m[2] + '.webp" width="160" height="160" alt="' + esc(m[0]) + '">' +
+    '<b class="mem-n">' + esc(m[0]) + '</b><span class="mem-d">' + esc(m[1]) + '</span></div>').join('');
 
   /* Screen parts: screenshot + notes + links */
   parts.filter((p) => p.dataset.shot).forEach((p) => {
