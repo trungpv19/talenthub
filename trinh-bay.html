@@ -295,14 +295,22 @@ body:not(.present) .hero+.ph-h .eyebrow{display:none}
 
 /* Section 08 pilot: numbered checks + side column (hypothesis, 14-day timeline, budget), role swimlane, metric rows.
    Roles keep one hue each across slides: NTD amber, team pilot blue, ứng viên green; amber also marks the paid step. */
-.pl-l{display:grid;gap:20px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.pl-l{display:grid;gap:24px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+.pl-steps{gap:12px}
+.pl-steps .pt-h{border-bottom:0;padding:14px 18px 2px}
+.pl-steps .pt-n{width:32px;height:32px;font-size:16px}
+.pl-steps .pt-b{padding:0 18px 14px 64px}
+.pl-side{display:flex;flex-direction:column;gap:12px}
+.pl-box{padding:16px 18px}
+.pl-box.is-grow{flex:1;display:flex;flex-direction:column}
+.pl-box.is-grow .pl-bud{flex:1;align-content:space-evenly}
 .pl-steps>.k,.pl-side .k,.pl-ms>.k{color:#62EE9A;margin:0}
-.pl-steps .pt-h{padding:12px 18px}.pl-steps .pt .pt-h h2{font-size:17px}.pl-steps .pt-b{padding:12px 18px 14px}
+.pl-steps .pt .pt-h h2{font-size:17px}
 .pl-steps .pt h2 i{font-weight:400;color:var(--fg-2)}
 .pl-steps ul.dl{gap:4px}.pl-steps ul.dl li{font-size:14.5px}
 .pl-hyp{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.28);color:var(--fg)}.pl-hyp b{color:#FCD34D}
-.pl-side .k{margin-bottom:8px}
-.pl-tl{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px 4px}
+.pl-side .k{margin-bottom:10px}
+.pl-tl{display:grid;grid-template-columns:repeat(3,minmax(0,1.6fr)) repeat(11,minmax(0,1fr));gap:6px 4px}
 .pl-tl-i{padding:8px 10px;border-radius:8px;font-size:13.5px;line-height:1.35;color:var(--fg)}
 .pl-tl-i b{display:block;font-size:14px}
 .pl-tl-i.t-prep{background:rgba(96,165,250,.16);border:1px solid rgba(96,165,250,.35)}.pl-tl-i.t-prep b{color:#93C5FD}
@@ -781,20 +789,20 @@ body.present.idle{cursor:none}
         </div>
         <div class="stack pl-side">
           <div class="note pl-hyp"><span><b>Giả thuyết:</b> NTD part-time sẵn sàng trả phí theo kết nối nếu có ứng viên đã xác thực; UV ưu tiên trải nghiệm ứng tuyển nhanh, uy tín.</span></div>
-          <div><div class="k">Lịch trình</div>
+          <section class="card pl-box"><div class="k">Lịch trình</div>
             <div class="pl-tl" role="list" aria-label="Lịch trình 14 ngày">
               <div class="pl-tl-i t-prep" style="grid-column:1/4" role="listitem"><b>N1–3</b>Chuẩn bị form, prototype</div>
               <div class="pl-tl-i t-run" style="grid-column:4/10" role="listitem"><b>N4–9</b>Khảo sát, phỏng vấn sâu</div>
               <div class="pl-tl-i t-end" style="grid-column:10/15" role="listitem"><b>N10–14</b>Tổng hợp, báo cáo</div>
               <div class="pl-tl-i t-prep is-row" style="grid-column:6/15" role="listitem"><b>N6–14 · Kết nối thủ công</b></div>
-            </div></div>
-          <div><div class="k">Ngân sách 5.000.000đ · ưu tiên kênh miễn phí</div>
+            </div></section>
+          <section class="card pl-box is-grow"><div class="k">Ngân sách 5.000.000đ · ưu tiên kênh miễn phí</div>
             <div class="bars pl-bud">
               <div class="bar-r hl"><span>Quà khảo sát, phỏng vấn (voucher)</span><span class="bar-t" style="--w:100%"><i></i></span><b>2,0tr</b></div>
               <div class="bar-r hl"><span>Quảng cáo đẩy form (dự phòng nếu thiếu mẫu)</span><span class="bar-t" style="--w:75%"><i></i></span><b>1,5tr</b></div>
               <div class="bar-r hl"><span>Hỗ trợ deal thử (phí search CV/tìm UV)</span><span class="bar-t" style="--w:50%"><i></i></span><b>1,0tr</b></div>
               <div class="bar-r hl"><span>Dự phòng</span><span class="bar-t" style="--w:25%"><i></i></span><b>0,5tr</b></div>
-            </div></div>
+            </div></section>
         </div>
       </div>
     </article>
