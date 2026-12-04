@@ -5,10 +5,17 @@
   const TH = window.TH, I = TH.icon, esc = TH.esc;
   const job = function (id) { return TH.byId(TH.data.jobs, id); };
 
-  /* Full-width tonal band (Stitch c-profile design); n = how many featured jobs (default all six). */
+  /* Full-width tonal band (Stitch c-profile design). n = how many featured jobs show first; the rest open in place from a
+     "+N tin từ M nhà tuyển dụng khác" button, so the reader sees how many more employers are hiring urgently. */
   TH.featuredJobs = function (n) {
-    return '<section class="mk-featured"><div class="mk-featured-in"><div class="ph-section-h"><div><div class="ph-kicker">Tin đăng nổi bật</div><h2>Nhà tuyển dụng đang cần gấp</h2></div><span class="small muted">Cập nhật hằng ngày</span></div>' +
-      '<div class="tc-board" style="--cols:3">' + TH.data.home.featured.slice(0, n || 6).map(function (id) { return TH.jobCard(job(id)); }).join('') + '</div></div></section>';
+    const ids = TH.data.home.featured, first = n || ids.length;
+    const shown = ids.slice(0, first).map(function (id) { return job(id).company; });
+    const more = ids.slice(first), moreCos = more.map(function (id) { return job(id).company; })
+      .filter(function (c, i, a) { return a.indexOf(c) === i && shown.indexOf(c) === -1; });
+    return '<section class="mk-featured' + (more.length ? ' is-collapsed' : '') + '" data-featured><div class="mk-featured-in"><div class="ph-section-h"><div><div class="ph-kicker">Tin đăng nổi bật</div><h2>Nhà tuyển dụng đang cần gấp</h2></div><span class="small muted">Cập nhật hằng ngày</span></div>' +
+      '<div class="tc-board" style="--cols:3">' + ids.map(function (id, i) { return TH.jobCard(job(id)).replace('<article class="tc-card tc-job"', '<article class="tc-card tc-job' + (i >= first ? ' is-extra' : '') + '"'); }).join('') + '</div>' +
+      (more.length ? '<div class="ph-more"><button type="button" class="btn btn-sm" data-featured-more>+' + more.length + ' tin' +
+        (moreCos.length ? ' từ ' + moreCos.length + ' nhà tuyển dụng khác' : ' nổi bật khác') + ' · Xem thêm →</button></div>' : '') + '</div></section>';
   };
 
   TH.jobModal = function () {
@@ -36,6 +43,8 @@
   };
 
   document.addEventListener('click', function (e) {
+    const more = e.target.closest && e.target.closest('[data-featured-more]');
+    if (more) { more.closest('[data-featured]').classList.remove('is-collapsed'); more.parentNode.remove(); return; }
     const t = e.target.closest && e.target.closest('[data-job]');
     if (t) { e.preventDefault(); TH.openJob(t.dataset.job); }
   });

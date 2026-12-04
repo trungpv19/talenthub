@@ -47,6 +47,7 @@ a.text-btn { text-decoration: none; font-weight: 600; }
 /* Candidates band: tonal, full-bleed */
 .ph-band { margin-inline: calc(50% - 50vw); padding: 32px calc(50vw - 50% + 0px); background: var(--sunken); border-block: 1px solid var(--line); }
 .ph-more { display: flex; justify-content: flex-end; margin-top: 24px; }
+.ph-cos.is-collapsed .is-extra { display: none; } /* companies past the top 3 open from "+N công ty khác" */
 
 /* Company logo (neutral tile) + illustrated avatar */
 .ph-brand { color: var(--fg-2); }

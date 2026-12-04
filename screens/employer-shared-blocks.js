@@ -8,9 +8,9 @@
 
   /* Compact card for paid "top" candidates. */
   TH.boostCard = function (c) {
-    return '<button class="mk-boost" data-toast="' + INVITE + '">' + TH.trustRing(c, 'sm', { verifiedTag: true }) +
-      '<span class="grow"><span class="t">' + esc(TH.maskName(c.name)) + TH.onlineDot(c) + '</span><span class="d">' + esc(c.role) + ' · ' + c.city + '</span>' +
-      (c.bio ? '<span class="mk-boost-bio">' + esc(c.bio) + '</span>' : '') + TH.signalDots(c) + '</span></button>';
+    return '<button class="mk-boost" data-toast="' + INVITE + '"><span class="mk-boost-h">' + TH.trustRing(c, 'sm', { verifiedTag: true }) +
+      '<span class="grow"><span class="t">' + esc(TH.maskName(c.name)) + TH.onlineDot(c) + '</span><span class="d">' + esc(c.role) + ' · ' + c.city + '</span></span></span>' +
+      (c.bio ? '<span class="mk-boost-bio">' + esc(c.bio) + '</span>' : '') + TH.signalDots(c) + '</button>';
   };
   TH.boostedCandidates = function () {
     return TH.data.marketCandidates.filter(function (c) { return c.boosted; }).sort(function (a, b) { return TH.trustScore(b) - TH.trustScore(a); });

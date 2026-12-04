@@ -78,7 +78,7 @@
     desc: 'Lối vào cho NTD và ứng viên, việc làm nổi bật, ứng viên nổi bật theo ngành, xếp hạng công ty.',
     render: function () {
       const h = TH.data.home;
-      const ranked = TH.data.companies.slice().sort(function (a, b) { return b.open - a.open; }).slice(0, 3);
+      const ranked = TH.data.companies.slice().sort(function (a, b) { return b.open - a.open; }); /* top 3 shown, the rest open from "+N công ty khác" */
       return hero() +
         '<section class="ph-roles">' +
           role({ cls: 'is-ntd', eyebrow: 'Dành cho doanh nghiệp', icon: 'briefcase', title: 'Bạn là nhà tuyển dụng',
@@ -100,11 +100,16 @@
         '<section class="ph-band" data-tabs>' + head('Ứng viên &amp; Chuyên gia nổi bật', 'Chỉ hiển thị ứng viên bật hồ sơ công khai và đã xác minh thông tin.',
             pills(h.industries.map(function (g, i) { return ['ind-' + i, g.name]; }))) + industries(h.industries) + '</section>' +
 
-        '<section>' + head('Công ty tuyển nhiều nhất', 'Xếp hạng theo số việc đang tuyển và lịch sử hoàn thành đơn.') +
-          '<div class="tc-board" style="--cols:3">' + ranked.map(function (c, i) { return company(c, i + 1); }).join('') + '</div></section>' +
+        '<section class="ph-cos is-collapsed" data-cos>' + head('Công ty tuyển nhiều nhất', 'Xếp hạng theo số việc đang tuyển và lịch sử hoàn thành đơn.') +
+          '<div class="tc-board" style="--cols:3">' + ranked.map(function (c, i) { return company(c, i + 1).replace('<article class="tc-card ph-co"', '<article class="tc-card ph-co' + (i >= 3 ? ' is-extra' : '') + '"'); }).join('') + '</div>' +
+          (ranked.length > 3 ? '<div class="ph-more"><button type="button" class="btn btn-sm" data-cos-more>+' + (ranked.length - 3) + ' công ty khác · Xem thêm →</button></div>' : '') + '</section>' +
         footer();
     },
     mount: function (root) {
+      root.querySelector('[data-cos]').addEventListener('click', function (e) {
+        const b = e.target.closest('[data-cos-more]'); if (!b) return;
+        this.classList.remove('is-collapsed'); b.parentNode.remove();
+      });
       const form = root.querySelector('[data-home-search]');
       form.addEventListener('submit', function (e) {
         e.preventDefault();
