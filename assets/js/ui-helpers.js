@@ -97,4 +97,17 @@
 
   /* Find helpers */
   TH.byId = function (list, id) { return list.find(function (x) { return x.id === id; }); };
+  /* Page buttons: 1 2 3 … last (current page highlighted). */
+  TH.pager = function (page, pages) {
+    if (pages < 2) return '';
+    const nums = [];
+    for (let p = 1; p <= pages; p++) if (p <= 3 || p === pages || Math.abs(p - page) <= 1) nums.push(p);
+    let out = '', prev = 0;
+    nums.forEach(function (p) {
+      if (p - prev > 1) out += '<span class="mk-gap">…</span>';
+      out += '<button type="button" class="mk-page' + (p === page ? ' is-active' : '') + '" data-page="' + p + '"' + (p === page ? ' aria-current="page"' : '') + '>' + p + '</button>';
+      prev = p;
+    });
+    return '<div class="mk-pages">' + out + '</div>';
+  };
 })();

@@ -29,7 +29,7 @@
     }).join('');
     const s = TH.trustScore(c);
     const verified = c.verify >= 100;
-    const under = o && o.verifiedTag
+    const under = o && o.plain ? '' : o && o.verifiedTag
       ? (size === 'sm' ? (verified ? '<span class="tc-ring-vb" aria-label="Đã xác minh">' + I('shield-check', 11) + '</span>' : '')
         : verified ? '<span class="tc-ring-v">' + I('shield-check', 13) + 'Đã xác minh</span>' : '<span class="tc-ring-v is-part">' + c.verify + '% xác thực</span>')
       : '<span class="tc-ring-s' + (s >= 90 ? ' is-high' : '') + '"><b>' + s + '</b><span>uy tín</span></span>';

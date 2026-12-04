@@ -3,7 +3,8 @@
    2) then by trust score (average of employer rating, verification %, order completion %).
    Searches are saved in the browser (TH.searchStore), so searching "marketing" makes the list lean to marketing, and the
    search box suggests recent searches + roles/skills (with candidate counts), biased to the trend field when empty.
-   Bottom: paid top candidates (QC) + ticker of candidates who just closed an order. */
+   Layout after the team's Stitch screen "Nhà tuyển dụng — Tìm ứng viên" (2026-12-04): filters in a green banner, pill sort,
+   six candidates per page with a pager, paid top candidates (QC) in the right column, ticker of candidates who just closed an order. */
 (function () {
   const TH = window.TH, esc = TH.esc;
   const D = TH.data;
@@ -50,25 +51,31 @@
     desc: 'Danh sách ứng viên ẩn dữ liệu cá nhân, xếp theo lịch sử tìm kiếm của NTD rồi theo điểm uy tín.',
     render: function () {
       store = store || TH.searchStore('employer', D.searchHistory);
-      return TH.pageHead({ eyebrow: 'Minh Phát Retail', title: 'Tìm ứng viên', sub: 'Ứng viên hợp với những gì bạn hay tìm được xếp lên trước, sau đó theo điểm uy tín.' }) +
-        '<form class="card mk-searchbar" data-search>' +
-          '<div class="input-group grow">' + TH.icon('search', 16) + '<input name="q" placeholder="Vị trí, kỹ năng… ví dụ: marketing" autocomplete="off"></div>' +
-          '<select class="select" name="field">' + opts('Tất cả ngành', D.fields) + '</select>' +
-          '<select class="select" name="city">' + opts('Mọi địa điểm', D.cities) + '</select>' +
-          '<select class="select" name="level">' + opts('Mọi cấp bậc', D.levels) + '</select>' +
-          '<button class="btn btn-primary">Tìm</button></form>' +
-        '<div class="stack mk-search" style="--gap:12px"><div class="mk-list-h"><span data-count></span><div class="seg" data-sort><button type="button" class="is-active" data-v="trend">Hợp lịch sử</button><button type="button" data-v="trust">Điểm uy tín</button></div></div>' +
-          '<div data-list></div></div>' +
-        '<section class="mk-qc"><div class="ph-section-h"><h2>Top ứng viên nổi bật</h2></div>' +
-          '<div class="grid g-2 mk-qc-grid">' + TH.boostedCandidates().map(TH.boostCard).join('') + '</div></section>' +
-        TH.orderTicker();
+      return '<section class="mk-banner is-search"><div class="mk-banner-in"><div><span class="mk-banner-k">Minh Phát Retail · Kho ứng viên đã xác thực</span><h1>Tìm ứng viên</h1>' +
+          '<p>Ứng viên hợp với những gì bạn hay tìm được xếp lên trước, sau đó theo điểm uy tín.</p></div>' +
+          '<form class="ph-search mk-bsearch mk-esearch" data-search><label class="input-group mk-bq">' + TH.icon('search', 18) + '<input name="q" aria-label="Vị trí, kỹ năng" placeholder="Vị trí, kỹ năng… ví dụ: marketing" autocomplete="off"></label>' +
+            '<select name="field" aria-label="Ngành nghề">' + opts('Tất cả ngành', D.fields) + '</select>' +
+            '<select name="city" aria-label="Địa điểm">' + opts('Mọi địa điểm', D.cities) + '</select>' +
+            '<select name="level" aria-label="Cấp bậc">' + opts('Mọi cấp bậc', D.levels) + '</select>' +
+            '<button class="btn btn-primary">Tìm</button></form></div></section>' +
+        '<div class="grid g-main mk-search">' +
+          '<div class="stack" style="--gap:32px"><div class="mk-list-h"><span data-count></span><div class="ph-pills" data-sort role="group" aria-label="Sắp xếp">' +
+              '<button type="button" class="ph-pill is-active" data-v="trend">Hợp lịch sử</button><button type="button" class="ph-pill" data-v="trust">Điểm uy tín</button></div></div>' +
+            '<div data-list></div><div class="mk-pager" data-pager></div></div>' +
+          '<aside class="stack mk-side"><div class="card mk-topc"><div class="mk-topc-h"><h2>Top ứng viên nổi bật</h2>' +
+            '<p class="small soft">Thông tin cá nhân được ẩn đến khi ứng viên đồng ý lời mời.</p></div>' +
+            '<div class="stack" style="--gap:12px">' + TH.boostedCandidates().slice(0, 4).map(TH.boostCard).join('') + '</div></div></aside>' +
+        '</div>' + TH.orderTicker();
     },
     mount: function (root) {
       const form = root.querySelector('[data-search]'), list = root.querySelector('[data-list]');
-      const sortSeg = root.querySelector('[data-sort]');
-      function update() {
+      const sortBox = root.querySelector('[data-sort]'), pagerBox = root.querySelector('[data-pager]');
+      const PER_PAGE = 6;
+      let byTrend = true, page = 1;
+      function update(keepPage) {
+        if (!keepPage) page = 1;
         const f = new FormData(form), q = String(f.get('q') || '').trim();
-        const t = trend(), byTrend = sortSeg.querySelector('.is-active').dataset.v === 'trend';
+        const t = trend();
         const rows = D.marketCandidates.filter(function (c) {
           return matches(c, q) && (!f.get('field') || c.field === f.get('field')) && (!f.get('city') || c.city === f.get('city')) && (!f.get('level') || c.level === f.get('level'));
         }).map(function (c) {
@@ -76,9 +83,14 @@
         }).sort(function (a, b) {
           return byTrend ? (b.trend - a.trend) || (b.score - a.score) || (b.fit - a.fit) : (b.score - a.score);
         });
+        const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+        page = Math.min(page, pages);
+        const from = (page - 1) * PER_PAGE, shown = rows.slice(from, from + PER_PAGE);
+        const totals = { hit: rows.filter(function (r) { return r.trend; }).length, rest: rows.filter(function (r) { return !r.trend; }).length };
         root.querySelector('[data-count]').innerHTML = '<b>' + rows.length + '</b> ứng viên' + (byTrend && t.field ? ' · ưu tiên <b>' + t.field + '</b>' : '');
-        list.innerHTML = rows.length ? TH.candBoard(rows, byTrend, t.field) :
+        list.innerHTML = rows.length ? TH.candBoard(shown, byTrend, t.field, totals) :
           '<div class="card card-b small muted">Không có ứng viên khớp bộ lọc. Thử bỏ bớt điều kiện.</div>';
+        pagerBox.innerHTML = rows.length ? '<span class="small soft">Hiển thị ' + (from + 1) + '–' + (from + shown.length) + ' trên ' + rows.length + ' ứng viên phù hợp</span>' + TH.pager(page, pages) : '';
       }
       form.addEventListener('submit', function () {
         const f = new FormData(form), q = String(f.get('q') || '').trim();
@@ -96,8 +108,18 @@
           form.requestSubmit();
         }
       });
-      form.addEventListener('change', update);
-      sortSeg.addEventListener('click', function () { setTimeout(update); }); /* after the router toggles .is-active */
+      form.addEventListener('change', function () { update(); });
+      sortBox.addEventListener('click', function (e) {
+        const b = e.target.closest('[data-v]'); if (!b) return;
+        byTrend = b.dataset.v === 'trend';
+        sortBox.querySelectorAll('[data-v]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        update();
+      });
+      pagerBox.addEventListener('click', function (e) {
+        const b = e.target.closest('[data-page]'); if (!b) return;
+        page = +b.dataset.page; update(true);
+        root.querySelector('.mk-list-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
       update();
     }
   });

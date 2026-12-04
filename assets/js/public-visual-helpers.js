@@ -9,7 +9,8 @@
 
   /* Photos and logos come from the team's Stitch projects (2026-12-04): every candidate has a photo in assets/img/photos/
      (the illustrated SVG in assets/img/avatars/ is only a fallback if a photo fails to load). Logos: assets/img/logos/. */
-  const LOGOS = ['minh-phat-retail', 'finnova', 'lotus-spa-chain', 'edunext', 'techpro-distribution'];
+  const LOGOS = ['minh-phat-retail', 'finnova', 'lotus-spa-chain', 'edunext', 'techpro-distribution', 'an-khang-land', 'hoa-binh-packaging',
+    'sen-vang-f-b', 'bep-nha-organic', 'vietlink-travel', 'goship-logistics']; /* every company in the sample data */
 
   /* Avatar: Stitch photo when there is one, otherwise the illustrated SVG; keeps the verification ring + corner mark of TH.avatar. */
   TH.photo = function (name, size, level) {

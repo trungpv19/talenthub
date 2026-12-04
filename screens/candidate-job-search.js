@@ -52,20 +52,6 @@
     return terms.concat(titles);
   }
 
-  /* Page buttons: 1 2 3 … last (current page highlighted). */
-  function pager(page, pages) {
-    if (pages < 2) return '';
-    const nums = [];
-    for (let p = 1; p <= pages; p++) if (p <= 3 || p === pages || Math.abs(p - page) <= 1) nums.push(p);
-    let out = '', prev = 0;
-    nums.forEach(function (p) {
-      if (p - prev > 1) out += '<span class="mk-gap">…</span>';
-      out += '<button type="button" class="mk-page' + (p === page ? ' is-active' : '') + '" data-page="' + p + '"' + (p === page ? ' aria-current="page"' : '') + '>' + p + '</button>';
-      prev = p;
-    });
-    return '<div class="mk-pages">' + out + '</div>';
-  }
-
   TH.register('c-jobs', {
     portal: 'candidate',
     title: 'Tìm việc',
@@ -104,7 +90,7 @@
         root.querySelector('[data-count]').innerHTML = '<b>' + rows.length + '</b> việc phù hợp';
         list.innerHTML = rows.length ? '<div class="tc-board" style="--cols:2">' + shown.map(function (j) { return TH.jobCard(j); }).join('') + '</div>' :
           '<div class="card card-b small muted">Không có việc khớp bộ lọc. Thử bỏ bớt điều kiện.</div>';
-        pagerBox.innerHTML = rows.length ? '<span class="small soft">Hiển thị ' + (from + 1) + '–' + (from + shown.length) + ' trên ' + rows.length + ' việc phù hợp</span>' + pager(page, pages) : '';
+        pagerBox.innerHTML = rows.length ? '<span class="small soft">Hiển thị ' + (from + 1) + '–' + (from + shown.length) + ' trên ' + rows.length + ' việc phù hợp</span>' + TH.pager(page, pages) : '';
       }
       const sg = TH.searchSuggest(qf.q, {
         store: store,
