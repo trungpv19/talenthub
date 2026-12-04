@@ -293,6 +293,43 @@ body.note-pick main *:hover{outline:2px dashed var(--accent-text);outline-offset
 body:not(.present) .hero+.ph-h .eyebrow{display:none}
 @media(max-width:640px){.hero{min-height:200px;padding:52px 20px 20px}.hero-b{left:20px}.hero-n{font-size:64px}.hero-t{font-size:21px}.hero svg{opacity:.35}}
 
+/* Section 08 pilot: numbered checks + side column (hypothesis, 14-day timeline, budget), role swimlane, metric rows.
+   Roles keep one hue each across slides: NTD amber, team pilot blue, ứng viên green; amber also marks the paid step. */
+.pl-l{display:grid;gap:20px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.pl-steps>.k,.pl-side .k,.pl-ms>.k{color:#62EE9A;margin:0}
+.pl-steps .pt-h{padding:12px 18px}.pl-steps .pt .pt-h h2{font-size:17px}.pl-steps .pt-b{padding:12px 18px 14px}
+.pt-n.is-paid{background:#FBBF24}
+.pl-steps ul.dl{gap:4px}.pl-steps ul.dl li{font-size:14.5px}
+.pl-hyp{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.28);color:var(--fg)}.pl-hyp b{color:#FCD34D}
+.pl-side .k{margin-bottom:8px}
+.pl-tl{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px 4px}
+.pl-tl-i{padding:8px 10px;border-radius:8px;font-size:13.5px;line-height:1.35;color:var(--fg)}
+.pl-tl-i b{display:block;font-size:14px}
+.pl-tl-i.t-prep{background:rgba(96,165,250,.16);border:1px solid rgba(96,165,250,.35)}.pl-tl-i.t-prep b{color:#93C5FD}
+.pl-tl-i.t-run{background:rgba(0,177,79,.16);border:1px solid rgba(64,237,134,.35)}.pl-tl-i.t-run b{color:#77FF9D}
+.pl-tl-i.t-end{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35)}.pl-tl-i.t-end b{color:#FCD34D}
+.pl-tl-i.is-row{padding-block:6px}
+.pl-bud .bar-r{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 52px}.pl-bud .bar-r b{color:#FCD34D}
+.pl-lane{display:grid;gap:6px;min-width:860px}
+.pl-row{display:grid;grid-template-columns:130px repeat(5,minmax(0,1fr));gap:6px}
+.pl-row>*{padding:12px 14px;border-radius:8px;font-size:14.5px;line-height:1.45}
+.pl-row:first-child>b{padding:8px 14px;background:rgba(255,255,255,.09);color:#fff;font-weight:700}
+.pl-row:first-child>b:not(:last-child)::after{content:" ›";color:#62EE9A}
+.pl-row>b[role=rowheader]{display:flex;align-items:center;color:#fff;font-size:16px;font-weight:700}
+.pl-row>span[role=cell]{color:var(--fg-2)}
+.r-ntd>b{background:#92400E}.r-ntd>span{background:rgba(251,191,36,.08)}
+.r-team>b{background:#1E40AF}.r-team>span{background:rgba(96,165,250,.08)}
+.r-uv>b{background:#00873D}.r-uv>span{background:rgba(0,177,79,.10)}
+.r-kpi>b{background:rgba(255,255,255,.09)}.r-kpi>span[role=cell]{border:1px dashed rgba(251,191,36,.55);color:#FCD34D;font-weight:600}
+.pl-ms{gap:8px;grid-template-rows:auto repeat(4,1fr)}
+.pl-m{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:10px 18px;border-radius:12px;background:#101813;border:1px solid #294434}
+.pl-m b{font-size:24px;font-weight:700;color:#77FF9D;line-height:1.2}.pl-m.is-key b{color:#FCD34D}
+.pl-m span{color:var(--fg-2);font-size:14.5px}
+.pl-dec>div{padding:14px 20px;border-radius:12px;color:#fff}.pl-dec b{display:block;font-size:16px;margin-bottom:4px}
+.pl-dec p{margin:0}.pl-dec ul.dl{gap:2px}.pl-dec ul.dl li{color:#fff}.pl-dec ul.dl li::before{background:#fff}
+.pl-go{background:#00873D}.pl-adj{background:#92400E}
+@media(max-width:1100px){.pl-l{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.pl-m{grid-template-columns:minmax(0,1fr);gap:2px}.pl-tl-i{font-size:12.5px;padding:6px}}
 /* ---- Present mode: fullscreen, one part per screen, scaled to fit ---- */
 .present-btn{flex:none;margin-left:auto;height:36px;padding:0 14px}
 .pbar{display:none}
@@ -326,7 +363,7 @@ body.present .pain{grid-template-columns:repeat(5,minmax(0,1fr))}body.present .p
 body.present .tbl-c th,body.present .tbl-c td{padding-block:7px}
 /* Short slides: roomier rows and larger chips instead of a bare lower half */
 body.present [data-id="ket-noi"] .phase{padding-block:30px}body.present [data-id="ket-noi"] .flow .tag{height:32px;padding:0 10px;font-size:14px}
-body.present [data-id="chien-dich"] .card-b{padding:26px 28px}body.present [data-id="chien-dich"] .card-b h3{font-size:18px}body.present [data-id="chien-dich"] .note{padding:18px 20px;font-size:15px}body.present .tbl-c tr:last-child td{padding-bottom:14px}
+body.present .tbl-c tr:last-child td{padding-bottom:14px}
 /* Dense slides (risk table, fraud signs, pilot phases) trade spacing for type size */
 body.present .tbl ul.dl,body.present .card-b ul.dl{gap:5px}body.present .phase{padding-block:12px}body.present .card-h{padding-block:11px}
 /* Title stays put at one size on every slide; the body below it follows the title and is scaled to fill the rest */
@@ -719,73 +756,86 @@ body.present.idle{cursor:none}
         </tbody></table></section>
     </article>
 
-    <!-- 08 Phương án chạy thử -->
-    <article class="part" data-sec="pilot" data-id="pilot" data-title="Lộ trình thử nghiệm">
+    <!-- 08 Phương án chạy thử: 3 bước kiểm chứng trong 14 ngày, các bước vận hành theo vai, chỉ số và tiêu chí quyết định -->
+    <article class="part" data-sec="pilot" data-id="pilot" data-title="Phương án chạy thử">
       <div class="ph-h"><div>
         <div class="eyebrow">Phương án chạy thử</div>
-        <h1>Thử nghiệm có kiểm soát</h1>
-        <p class="lead">Bắt đầu với việc mô tả rõ và nhà tuyển dụng đã xác minh. Chỉ mở rộng khi đã đo được nhu cầu thật và kiểm soát được tỉ lệ vi phạm.</p>
+        <h1>Phương án chạy thử: chứng minh NTD sẵn sàng trả phí</h1>
       </div></div>
-      <div class="stack">
-        <section class="card">
-          <div class="phase"><div class="phase-k">Giai đoạn 1<span>Thử nghiệm</span></div><div>
-            <p style="margin:0">Chỉ mở nhóm việc rủi ro thấp: Content, SEO, thiết kế, video, Marketing, chăm sóc khách hàng online, gia sư, vận hành thương mại điện tử.</p></div></div>
-          <div class="phase"><div class="phase-k">Giai đoạn 2<span>Tiêu chuẩn tin</span></div><div>
-            <p style="margin:0">Bắt buộc đủ thông tin đơn vị, người phụ trách, mô tả, thời gian, cách trả lương, hợp đồng. Cấm tin đòi ứng viên nộp tiền.</p></div></div>
-          <div class="phase"><div class="phase-k">Giai đoạn 3<span>Xác minh, kiểm duyệt</span></div><div><ul class="dl">
-            <li>Xác minh pháp lý và người đại diện tuyển dụng; đối chiếu thông tin doanh nghiệp với nội dung tin</li>
-            <li>Bộ từ khoá cảnh báo; tin rủi ro trung bình và cao chuyển duyệt thủ công</li>
-            <li>Chức năng báo cáo tin đáng ngờ; theo dõi doanh nghiệp bị phản ánh nhiều</li></ul></div></div>
-          <div class="phase"><div class="phase-k">Giai đoạn 4<span>Đánh giá</span></div><div>
-            <p style="margin:0">Đo các chỉ số đánh giá để quyết định mở rộng.</p></div></div>
-        </section>
+      <div class="pl-l">
+        <div class="stack pl-steps">
+          <div class="k">3 bước kiểm chứng (chưa cần sản phẩm)</div>
+          <section class="card pt"><div class="pt-h"><span class="pt-n">1</span><h2>Khảo sát online</h2></div><div class="pt-b"><ul class="dl">
+            <li>≥ 50 NTD (tập trung vào ngành F&amp;B, Bán lẻ, TMĐT, Giáo dục, IT), ≥ 150 UV</li>
+            <li>Kênh: social TopCV, group, quan hệ cá nhân</li>
+            <li>Nội dung khảo sát gồm: <i>nhu cầu, pain points, mức độ sẵn sàng trả phí, trải nghiệm sản phẩm &amp; góp ý, chọn gói đặt trước để nhận ưu đãi 50%,…</i></li>
+            <li>Đối chiếu số liệu tin part-time và số liệu liên quan trên TopCV</li></ul></div></section>
+          <section class="card pt"><div class="pt-h"><span class="pt-n">2</span><h2>Phỏng vấn sâu + nhận góp ý cụ thể hơn về sản phẩm</h2></div><div class="pt-b"><ul class="dl">
+            <li>8–10 NTD, 10 UV qua quan hệ cá nhân</li>
+            <li>Trải nghiệm sản phẩm qua bản demo: góp ý giá, hình thức trả phí, tính năng</li></ul></div></section>
+          <section class="card pt"><div class="pt-h"><span class="pt-n is-paid">3</span><h2>Kết nối thủ công, có thu phí</h2></div><div class="pt-b"><ul class="dl">
+            <li>Chọn 3–5 NTD đã đặt trước và đang cần tuyển</li>
+            <li>Team tìm UV (đã đồng ý), kết nối qua Zalo 3 bên</li>
+            <li>Mục tiêu: 1–2 deal thu phí theo kết nối</li></ul></div></section>
+        </div>
+        <div class="stack pl-side">
+          <div class="note pl-hyp"><span><b>Giả thuyết:</b> NTD part-time sẵn sàng trả phí theo kết nối nếu có ứng viên đã xác thực; UV ưu tiên trải nghiệm ứng tuyển nhanh, uy tín.</span></div>
+          <div><div class="k">Lịch trình</div>
+            <div class="pl-tl" role="list" aria-label="Lịch trình 14 ngày">
+              <div class="pl-tl-i t-prep" style="grid-column:1/4" role="listitem"><b>N1–3</b>Chuẩn bị form, prototype</div>
+              <div class="pl-tl-i t-run" style="grid-column:4/10" role="listitem"><b>N4–9</b>Khảo sát, phỏng vấn sâu</div>
+              <div class="pl-tl-i t-end" style="grid-column:10/15" role="listitem"><b>N10–14</b>Tổng hợp, báo cáo</div>
+              <div class="pl-tl-i t-prep is-row" style="grid-column:6/15" role="listitem"><b>N6–14 · Kết nối thủ công</b></div>
+            </div></div>
+          <div><div class="k">Ngân sách 5.000.000đ · ưu tiên kênh miễn phí</div>
+            <div class="bars pl-bud">
+              <div class="bar-r hl"><span>Quà khảo sát, phỏng vấn (voucher)</span><span class="bar-t" style="--w:100%"><i></i></span><b>2,0tr</b></div>
+              <div class="bar-r hl"><span>Quảng cáo đẩy form (dự phòng nếu thiếu mẫu)</span><span class="bar-t" style="--w:75%"><i></i></span><b>1,5tr</b></div>
+              <div class="bar-r hl"><span>Hỗ trợ deal thử (phí search CV/tìm UV)</span><span class="bar-t" style="--w:50%"><i></i></span><b>1,0tr</b></div>
+              <div class="bar-r hl"><span>Dự phòng</span><span class="bar-t" style="--w:25%"><i></i></span><b>0,5tr</b></div>
+            </div></div>
+        </div>
       </div>
     </article>
 
-    <article class="part" data-sec="pilot" data-id="chien-dich" data-title="Hai chiến dịch">
+    <article class="part" data-sec="pilot" data-id="van-hanh-thu" data-title="Các bước vận hành">
       <div class="ph-h"><div>
         <div class="eyebrow">Phương án chạy thử</div>
-        <h1>Hai chiến dịch, mở dần nhà tuyển dụng</h1>
+        <h1>Mô tả các bước vận hành</h1>
+      </div></div>
+      <div class="tbl-wrap"><div class="pl-lane" role="table" aria-label="Các bước vận hành theo vai">
+        <div role="row" class="pl-row"><span role="columnheader"></span><b role="columnheader">1 · Tiếp cận</b><b role="columnheader">2 · Khảo sát</b><b role="columnheader">3 · Phỏng vấn sâu</b><b role="columnheader">4 · Kết nối thử</b><b role="columnheader">5 · Kết quả</b></div>
+        <div role="row" class="pl-row r-ntd"><b role="rowheader">NTD</b><span role="cell">Nhận link form qua social, group, người quen</span><span role="cell">Trả lời ≤ 10 câu; để lại SĐT, chọn gói đặt trước</span><span role="cell">Thử prototype; góp ý giá, cách trả phí</span><span role="cell">Gửi nhu cầu tuyển thật; xem hồ sơ UV ẩn danh</span><span role="cell">Phỏng vấn, nhận UV; trả phí kết nối</span></div>
+        <div role="row" class="pl-row r-team"><b role="rowheader">Team pilot</b><span role="cell">Gửi form, mời phỏng vấn; lấy số liệu TopCV</span><span role="cell">Theo dõi phản hồi; lọc NTD đã đặt trước</span><span role="cell">Chuẩn bị prototype Figma; ghi chép</span><span role="cell">Tìm UV phù hợp; tạo nhóm Zalo 3 bên</span><span role="cell">Ghi kết quả vào Google Sheet</span></div>
+        <div role="row" class="pl-row r-uv"><b role="rowheader">Ứng viên</b><span role="cell">Nhận link form qua social, group</span><span role="cell">Trả lời form; để lại SĐT nếu muốn nhận việc</span><span role="cell">Góp ý trải nghiệm ứng tuyển không cần CV</span><span role="cell">Đồng ý kết nối với NTD</span><span role="cell">Đi làm, đánh giá NTD</span></div>
+        <div role="row" class="pl-row r-kpi"><b role="rowheader">Đo gì</b><span role="cell">Số phản hồi theo kênh</span><span role="cell">% sẵn sàng trả phí, % đặt trước</span><span role="cell">Mức giá, cách trả, top tính năng</span><span role="cell">Số NTD cần tuyển thật, % UV đồng ý</span><span role="cell">Số deal có thu phí</span></div>
+      </div></div>
+    </article>
+
+    <article class="part" data-sec="pilot" data-id="chi-so" data-title="Chỉ số và tiêu chí quyết định">
+      <div class="ph-h"><div>
+        <div class="eyebrow">Phương án chạy thử</div>
+        <h1>Chỉ số đo lường và tiêu chí quyết định</h1>
       </div></div>
       <div class="stack">
         <div class="g2">
-          <div class="card card-b"><div class="k">Chiến dịch 1</div><h3>Nhà tuyển dụng đã từng đăng tin</h3><p class="muted" style="font-size:14px;margin:0">TopCV gửi thông báo hoặc chạy chiến dịch nhỏ tới nhà tuyển dụng thân thiết. Giảm tối đa rủi ro doanh nghiệp ma.</p></div>
-          <div class="card card-b"><div class="k">Chiến dịch 2</div><h3>Thu hút nhà tuyển dụng mới</h3><p class="muted" style="font-size:14px;margin:0">Bắt đầu khi chiến dịch 1 đã có một số đơn hàng. Bước kiểm duyệt cần chặt hơn.</p></div>
+          <div class="stack pl-ms"><div class="k">Sẵn sàng trả phí (chỉ số chính)</div>
+            <div class="pl-m is-key"><b>≥ 30%</b><span>NTD sẵn sàng trả phí theo kết nối</span></div>
+            <div class="pl-m is-key"><b>≥ 20%</b><span>NTD để lại SĐT, chọn gói đặt trước</span></div>
+            <div class="pl-m"><b>Đầu ra</b><span>Mức giá mỗi kết nối được chọn nhiều nhất</span></div>
+            <div class="pl-m"><b>Đầu ra</b><span>Hình thức trả ưa thích: gói điểm, theo lượt, gói tháng</span></div>
+          </div>
+          <div class="stack pl-ms"><div class="k">Input sản phẩm, cỡ mẫu, hành vi thật</div>
+            <div class="pl-m"><b>Đầu ra</b><span>Top 3 tính năng NTD và UV đánh giá quan trọng nhất</span></div>
+            <div class="pl-m"><b>50 / 150</b><span>NTD / UV trả lời khảo sát; 8–10 NTD phỏng vấn sâu</span></div>
+            <div class="pl-m"><b>≥ 1</b><span>Deal kết nối có thu phí thật (điểm cộng)</span></div>
+            <div class="pl-m"><b>Đối chiếu</b><span>Tỷ trọng tin part-time, thời vụ trên TopCV 2024–2026</span></div>
+          </div>
         </div>
-      </div>
-    </article>
-
-    <article class="part" data-sec="pilot" data-id="chi-so" data-title="Chỉ số đánh giá">
-      <div class="ph-h"><div>
-        <div class="eyebrow">Phương án chạy thử</div>
-        <h1>Chỉ số đánh giá sau thử nghiệm</h1>
-        <p class="lead">Danh sách chỉ số từ báo cáo thị trường.</p>
-      </div></div>
-      <div class="stack">
-        <div class="g3">
-          <div class="card card-b"><div class="k">Nguồn cầu</div><ul class="dl"><li>Số nhà tuyển dụng đăng tin online</li><li>Số tin online được duyệt</li><li>Tỉ lệ doanh nghiệp quay lại đăng tin</li></ul></div>
-          <div class="card card-b"><div class="k">Nguồn cung</div><ul class="dl"><li>Lượt tìm kiếm và lượt xem tin</li><li>Số lượt ứng tuyển</li><li>Tỉ lệ ứng viên phù hợp</li></ul></div>
-          <div class="card card-b"><div class="k">An toàn và doanh thu</div><ul class="dl"><li>Tỉ lệ tin bị báo cáo hoặc vi phạm</li><li>Doanh thu từ danh mục việc làm online</li></ul></div>
+        <div class="g2 pl-dec">
+          <div class="pl-go"><b>Đi tiếp</b><p>Đạt 2 chỉ số chính + đủ mẫu → đề xuất xây MVP</p></div>
+          <div class="pl-adj"><b>Điều chỉnh</b><ul class="dl"><li>Có nhu cầu nhưng trả phí &lt; 30% → thử mức giá, hình thức khác</li><li>Trả phí &lt; 15%, không ai đặt trước → đổi phân khúc</li></ul></div>
         </div>
-        <div class="card card-b"><div class="k">Thu phí khi thử nghiệm</div><p style="margin:0;color:var(--fg-2)">Đăng tin miễn phí, thu trên lượt kết nối.</p></div>
-      </div>
-    </article>
-
-    <article class="part" data-sec="pilot" data-id="du-lieu" data-title="Dữ liệu cần bổ sung">
-      <div class="ph-h"><div>
-        <div class="eyebrow">Bước tiếp theo</div>
-        <h1>Lấp khoảng trống dữ liệu trước khi chốt mục tiêu doanh thu 2027</h1>
-      </div></div>
-      <div class="g2">
-        <section class="card"><div class="card-h"><h2>Dữ liệu cần bổ sung</h2></div><div class="card-b"><ul class="dl">
-          <li>Số tin part-time, freelance thực tế theo ngành trên TopCV và các sàn.</li>
-          <li>Quy mô nhu cầu nhóm gia sư, giáo dục trực tuyến.</li>
-          <li>Quy mô tệp chuyên gia sẵn sàng tư vấn theo dự án.</li>
-        </ul></div></section>
-        <section class="card"><div class="card-h"><h2>Rủi ro gắn với số liệu</h2></div><div class="card-b"><ul class="dl con">
-          <li>57,5% việc làm của thanh niên là phi chính thức, chỉ 41,4% tham gia BHXH.</li>
-          <li>Nhóm "CTV chốt đơn, việc online" là nơi lừa đảo nhiều nhất: xác thực nhà tuyển dụng là điều kiện để mở rộng.</li>
-        </ul></div></section>
       </div>
     </article>
 
