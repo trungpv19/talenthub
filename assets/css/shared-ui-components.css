@@ -75,17 +75,17 @@
 .card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: var(--r); border: 1px solid #A7DFBE; background: var(--surface); color: var(--accent-text); font-weight: 500; font-size: 13.5px; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background .15s, border-color .15s; }
-.btn:hover { background: var(--accent-soft); border-color: var(--accent); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
-.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn-soft { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
-.btn-soft:hover { background: #D9F2E3; border-color: transparent; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--accent-text); font-weight: 600; font-size: 13.5px; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background .15s, border-color .15s; }
+.btn:hover { background: var(--surface); border-color: var(--accent-text); }
+.btn-primary { background: var(--grad); border-color: transparent; color: var(--accent-fg); font-weight: 600; }
+.btn-primary:hover { background: var(--accent-text); border-color: transparent; }
+.btn-soft { background: var(--sunken); border-color: transparent; color: var(--accent-text); }
+.btn-soft:hover { background: var(--accent-strong); border-color: transparent; }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--fg-2); }
 .btn-ghost:hover { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
 .btn-danger { color: var(--danger); border-color: var(--line); }
 .btn-danger:hover { background: var(--danger-soft); border-color: var(--danger); }
-.btn-sm { height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 8px; }
+.btn-sm { height: 30px; padding: 0 14px; font-size: 12.5px; }
 .btn-lg { height: 44px; padding: 0 20px; font-size: 15px; }
 .btn-icon { width: 36px; padding: 0; }
 .btn-sm.btn-icon { width: 30px; }
@@ -108,7 +108,7 @@
 .vbadge .ic { color: var(--v); }
 .stack > .badge, .stack > .vbadge { align-self: flex-start; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--sunken); font-size: 12.5px; color: var(--fg-2); white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--sunken-2); font-size: 12.5px; color: var(--fg-2); white-space: nowrap; }
 
 /* Chips (toggle filters) */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -167,9 +167,9 @@
 .input-group input { border: 0; background: transparent; outline: none; flex: 1; min-width: 0; height: 100%; font: inherit; font-size: 14px; color: var(--fg); }
 .input-group .suffix { font-size: 12.5px; color: var(--fg-3); white-space: nowrap; }
 .input-group:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunken); }
-.seg > button { border: 0; background: transparent; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--fg-2); white-space: nowrap; }
-.seg > button.is-active { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px var(--shadow-c); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 999px; background: var(--sunken); }
+.seg > button { border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--fg-2); white-space: nowrap; }
+.seg > button.is-active { background: var(--grad); color: #fff; box-shadow: none; }
 @media (max-width: 640px) {
   .seg { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .page-h .actions > .seg > button { flex: 1; }

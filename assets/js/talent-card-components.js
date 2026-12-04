@@ -1,9 +1,9 @@
 /* Shared card components used on every page (home, employer, candidate) so they look the same everywhere:
    - TH.trustRing(person, size): 3-arc ring around the avatar, one arc per trust signal
      (one green family: deep = employer rating, brand green = verification %, light = order completion %), score pill below.
-   - TH.playerCard(person, opts): candidate card (ring, name + active dot, role, 2-line bio, meta, tags, signal dots, actions).
+   - TH.playerCard(person, opts): candidate card (trust ring, name + active dot, role, 2-line bio, meta, tags, signal dots, actions).
      Signal dots explain themselves in a tooltip on hover/focus, so pages need no colour legend.
-   - TH.jobCard(job, opts): job card in the same card shell (logo, title, salary, kind · working time · level, 2-line summary, meta, optional stat).
+   - TH.jobCard(job, opts): job card in the layout of the team's Stitch design (Trang chủ — TopCV Flex, 2026-12-04).
    person needs: name, role, rate (/5), ratings, verify (%), done (%); optional city, level, years, skills, bio, active.
    job needs the sample-job-board-data.js fields plus kind, hours, tier.
    Styles: assets/css/talent-card-components.css. Needs TH.photo / TH.brandLogo from public-visual-helpers.js. */
@@ -59,7 +59,9 @@
   /* Green "đang hoạt động" dot placed after a candidate's name (nothing when inactive). */
   TH.onlineDot = function (c) { return c.active ? '<span class="tc-online" title="Đang hoạt động" aria-label="Đang hoạt động"></span>' : ''; };
 
-  /* o: { display (name shown), lock, ring, foot (html under the dots), actions (html) } */
+  /* Candidate card: trust ring around the avatar ("Đã xác minh" under it at 100%), name + active dot, role, 2-line intro,
+     meta, skills, the three signal dots (explained on hover) and the actions. Owner asked to keep the ring and dots (2026-12-04).
+     o: { display (name shown), lock, ring, foot (html under the dots), actions (html) } */
   TH.playerCard = function (c, o) {
     const opt = o || {};
     const meta = [c.city, c.level, c.years ? c.years + ' năm' : ''].filter(Boolean);
@@ -74,21 +76,23 @@
       (opt.actions ? '<div class="tc-actions">' + opt.actions + '</div>' : '') + '</article>';
   };
 
-  /* o: { stat (html, bottom-right), href (link to another page) } — otherwise data-job opens the job modal. */
+  /* Job card (Stitch layout): logo, title (the link to the job, stretched over the card), company, save button,
+     salary, chips (kind · working time · level; expert and C-level stand out), 2-line summary, field · place and "Ứng tuyển".
+     o: { href (open on another page) } — otherwise data-job opens the job modal. Applicant counts are never shown. */
   TH.jobCard = function (j, o) {
     const opt = o || {};
-    const open = opt.href ? '<a class="tc-card tc-job' : '<button class="tc-card tc-job';
-    const attrs = opt.href ? '" target="_blank" rel="noopener" href="' + opt.href + '">' : '" data-job="' + j.id + '">';
-    return open + attrs +
-      '<span class="tc-job-h">' + TH.brandLogo(j.company, 'lg') + '<span class="grow"><span class="t">' + esc(j.title) + '</span><span class="d">' + esc(j.company) + '</span></span>' +
-        '</span>' +
+    const go = opt.href ? 'target="_blank" rel="noopener" href="' + opt.href + '"' : 'type="button" data-job="' + j.id + '"';
+    const el = opt.href ? 'a' : 'button';
+    const strong = j.tier === 'Chuyên gia' || j.tier === 'C-level';
+    return '<article class="tc-card tc-job">' +
+      '<header class="tc-job-h">' + TH.brandLogo(j.company, 'lg') +
+        '<span class="grow"><' + el + ' class="tc-job-t" ' + go + '>' + esc(j.title) + '</' + el + '><span class="d">' + esc(j.company) + '</span></span>' +
+        '<button type="button" class="tc-save" data-toast="Đã lưu việc" aria-label="Lưu tin">' + I('bookmark', 16) + '</button></header>' +
       '<span class="tc-job-s">' + esc(j.salary) + '</span>' +
-      (j.kind ? '<span class="tc-job-k">' +
-        '<span title="Loại công việc">' + I('briefcase', 13) + esc(j.kind) + '</span>' +
-        '<span title="Thời gian làm việc">' + I('clock', 13) + esc(j.hours) + '</span>' +
-        '<span title="Trình độ">' + I('award', 13) + esc(j.tier) + '</span></span>' : '') +
-      (j.summary ? '<span class="tc-job-sum">' + esc(j.summary) + '</span>' : '') +
-      '<span class="tc-job-f"><span class="tc-meta"><span>' + esc(j.dept) + '</span><span>' + esc(j.location) + '</span>' + (j.kind ? '' : '<span>' + esc(j.term.split(' · ')[0]) + '</span>') + '</span>' +
-        (opt.stat ? '<span class="tc-job-stat">' + opt.stat + '</span>' : '') + '</span>' + (opt.href ? '</a>' : '</button>');
+      (j.kind ? '<span class="tc-job-k"><span title="Loại công việc">' + esc(j.kind) + '</span><span title="Thời gian làm việc">' + esc(j.hours) + '</span>' +
+        '<span title="Trình độ"' + (strong ? ' class="is-strong"' : '') + '>' + esc(j.tier) + '</span></span>' : '') +
+      (j.summary ? '<p class="tc-job-sum">' + esc(j.summary) + '</p>' : '') +
+      '<footer class="tc-job-f"><span class="tc-job-m">' + esc(j.dept) + ' · ' + esc(j.location) + '</span>' +
+        '<' + el + ' class="btn btn-sm btn-soft tc-job-go" ' + go + ' tabindex="-1">Ứng tuyển</' + el + '></footer></article>';
   };
 })();

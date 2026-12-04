@@ -1,13 +1,15 @@
-/* Clean Functional Minimalist — light-only by design. White-first: white surfaces on a soft slate canvas, charcoal
-   text, TopCV-style green (#00B14F) as the only brand color — fills for primary buttons, selected state, logo,
-   progress; a darker green (#00873D, 4.6:1 on white) for any green text, link, icon or focus ring.
+/* Tokens follow the team's Google Stitch design "Trang chủ — TopCV Flex" (2026-12-04): white surfaces on a green-tinted
+   canvas (#F7FAF7), near-black green text, TopCV green (#00B14F) for fills and the dark green #006E2E for green text,
+   links and focus. Primary actions use the dark-green gradient (--grad). Headings: Plus Jakarta Sans; body: Inter. Pill buttons.
    Layout: sticky top navbar (logo · links · actions) → centered content column ≤1280px. 8px grid. */
 :root {
   color-scheme: light;
-  --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F8FAFC; --sunken: #F1F5F9;
-  --line: #E2E8F0; --line-strong: #CBD5E1;
-  --fg: #0F172A; --fg-2: #475569; --fg-3: #64748B;
-  --accent: #00B14F; --accent-hover: #009643; --accent-soft: #EAF8F0; --accent-fg: #FFFFFF; --accent-text: #00873D;
+  --bg: #F7FAF7; --surface: #FFFFFF; --surface-2: #F7FAF7; --sunken: #EFF5EF; --sunken-2: #E8F0E8;
+  --line: #D0DDD0; --line-strong: #B4C6B4;
+  --fg: #161D16; --fg-2: #3D4A3D; --fg-3: #5B695B;
+  --accent: #00B14F; --accent-hover: #009643; --accent-soft: #EFF5EF; --accent-fg: #FFFFFF; --accent-text: #006E2E;
+  --accent-strong: #B2EEB6; --accent-strong-fg: #195127; /* "Đã xác minh", expert-level chips */
+  --grad: linear-gradient(90deg, #003A15, #006E2E); --grad-hero: linear-gradient(135deg, #003A15, #006E2E 55%, #336A3D);
   --gold: #B45309; --gold-soft: #FFFBEB;
   /* Verification tiers: Basic slate → Experience blue → Expert amber. Only for verify badges and avatar rings. */
   --v1: #64748B; --v1-text: #475569; --v1-soft: #F8FAFC; --v1-line: #CBD5E1;
@@ -23,9 +25,10 @@
   --shadow-lg: 0 16px 48px rgba(15, 23, 42, .12);
   --scrim: rgba(15, 23, 42, .32);
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --r-sm: 6px; --r: 8px; --r-lg: 12px;
-  --proto-h: 60px; /* height of the sticky top navbar; sticky panels offset by it */
+  --proto-h: 64px; /* height of the sticky top navbar; sticky panels offset by it */
   --ease: cubic-bezier(.2, 0, 0, 1);
 }
 
@@ -33,7 +36,7 @@
 [hidden] { display: none !important; }
 img { max-width: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11', 'ss01'; }
-h1, h2, h3, h4 { margin: 0; line-height: 1.25; text-wrap: balance; font-weight: 600; letter-spacing: -.02em; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; text-wrap: balance; font-weight: 700; letter-spacing: -.02em; font-family: var(--display); }
 p { margin: 0; }
 a { color: var(--accent-text); text-decoration: none; }
 button { font: inherit; color: inherit; }
@@ -49,12 +52,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .topnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topnav-in { max-width: 1280px; margin: 0 auto; min-height: var(--proto-h); display: flex; align-items: center; gap: 24px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
 .brand { display: flex; align-items: center; gap: 10px; flex: none; color: var(--fg); font-weight: 600; font-size: 15px; letter-spacing: -.02em; }
-.brand-logo { display: block; height: 28px; width: auto; }
+.brand-logo { display: block; height: 40px; width: auto; }
 .brand .app { font-weight: 500; color: var(--fg-3); padding-left: 10px; border-left: 1px solid var(--line); }
 .nav-links { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; justify-content: safe center; overflow-x: auto; scrollbar-width: none; }
-.nav-link { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r); border: 0; background: transparent; color: var(--fg-2); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease); }
+.nav-link { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; color: var(--fg-2); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease); }
 .nav-link:hover { background: var(--sunken); color: var(--fg); }
-.nav-link.is-active { color: var(--accent-text); background: var(--accent-soft); }
+.nav-link.is-active { color: var(--accent-text); background: var(--sunken); }
 .nav-link .cnt { font-size: 11.5px; font-weight: 600; color: var(--fg-2); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; line-height: 18px; }
 .nav-actions { display: flex; align-items: center; gap: 8px; flex: none; }
 .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r); border: 0; background: transparent; color: var(--fg-2); position: relative; flex: none; transition: background .15s var(--ease); }

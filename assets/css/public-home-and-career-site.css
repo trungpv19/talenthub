@@ -1,63 +1,97 @@
 /* Public home (p-home) + company career site (p-company). Prefix: .ph-*
-   The public pages are more expressive than the work apps: illustrated avatars, hue-tinted company logos,
-   gold/silver/bronze ranks and a soft green band behind "Top ứng viên". --h is a per-company hue. */
-.content:has(.ph-hero), .content:has(.ph-site) { display: flex; flex-direction: column; gap: 44px; }
-.ph-section-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.ph-section-h h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+   Home follows the team's Google Stitch design "Trang chủ — TopCV Flex" (2026-12-04): full-width green hero, role cards,
+   pill toggles, a tonal band behind the candidates, ranked company cards, footer. --h is a per-company hue. */
+body:has(.ph-hero) { overflow-x: clip; } /* the hero, band and footer bleed to the window edges */
+.content:has(.ph-hero), .content:has(.ph-site) { display: flex; flex-direction: column; gap: 48px; }
+.content:has(.ph-hero) { padding-top: 0; padding-bottom: 0; }
+.ph-section-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.ph-section-h h2 { font-size: 28px; line-height: 36px; letter-spacing: -.01em; }
+.ph-section-h p { margin-top: 4px; font-size: 14px; color: var(--fg-2); }
+.ph-section-a { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ph-kicker { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 4px; }
-a.text-btn { text-decoration: none; }
-.ph-credit { text-align: center; margin-top: -24px; }
+a.text-btn { text-decoration: none; font-weight: 600; }
 
-/* Hero + two entry boxes */
-.ph-hero { text-align: center; padding-top: 8px; }
-.ph-hero h1 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.025em; line-height: 1.15; }
-.ph-answer { color: var(--accent-text); }
-.ph-hero p { margin-top: 10px; font-size: 15.5px; }
-.ph-entries { margin-top: -20px; }
-.ph-entry { padding: 24px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
-.ph-entry::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--accent); }
-.ph-entry h2 { font-size: 22px; letter-spacing: -.02em; }
-.ph-entry .eyebrow { margin: 0; }
-.ph-entry-cta { margin-top: auto; padding-top: 10px; }
+/* Hero: full-bleed dark-green gradient */
+.ph-hero { margin-inline: calc(50% - 50vw); background: var(--grad-hero); color: #fff; padding: 48px 24px; }
+.ph-hero-in { max-width: 768px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.ph-hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--surface); color: var(--accent-text); font-size: 12px; font-weight: 600; }
+.ph-hero h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.18; letter-spacing: -.01em; color: #fff; }
+.ph-hero p { font-size: 16px; line-height: 24px; color: #fff; max-width: 640px; }
+.ph-search { width: 100%; display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--surface); color: var(--fg-3); }
+.ph-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--fg); }
+.ph-search select { height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font: inherit; font-size: 14px; color: var(--fg); }
+.ph-search .btn { height: 40px; padding: 0 24px; font-size: 14px; }
+.ph-popular { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; }
+.ph-popular a { padding: 4px 12px; border-radius: 999px; background: var(--surface); color: var(--accent-text); }
+.ph-popular a:hover { background: var(--accent-strong); }
+.ph-proof { width: 100%; max-width: 672px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 8px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .22); }
+.ph-proof div { display: flex; flex-direction: column; align-items: center; }
+.ph-proof b { font-family: var(--display); font-size: 22px; line-height: 30px; font-variant-numeric: tabular-nums; }
+.ph-proof span { font-size: 13px; }
 
-/* Company logo (neutral tile, same for every company so cards stay calm) + illustrated avatar */
+/* Role cards: employer on the tonal surface, candidate on white */
+.ph-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ph-role { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.ph-role.is-ntd { background: var(--sunken); }
+.ph-role-k { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; color: var(--accent-text); }
+.ph-role h2 { font-size: 22px; line-height: 30px; }
+.ph-role p { font-size: 14px; line-height: 20px; color: var(--fg-2); }
+.ph-role-a { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 16px; }
+
+/* Pill toggles (job lists, industries) */
+.ph-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.ph-pill { height: 28px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg-2); font-size: 12px; font-weight: 600; }
+.ph-pill:hover { border-color: var(--accent-text); }
+.ph-pill.is-active { background: var(--grad); border-color: transparent; color: #fff; }
+
+/* Candidates band: tonal, full-bleed */
+.ph-band { margin-inline: calc(50% - 50vw); padding: 32px calc(50vw - 50% + 0px); background: var(--sunken); border-block: 1px solid var(--line); }
+.ph-more { display: flex; justify-content: flex-end; margin-top: 24px; }
+
+/* Company logo (neutral tile) + illustrated avatar */
 .ph-brand { color: var(--fg-2); }
 .ph-photo { background: var(--surface); }
 .ph-photo > img { width: 100%; height: 100%; border-radius: 50%; display: block; }
 .avatar.ph-photo:not(.has-v) { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line); }
 
-
-/* "Top ứng viên" band */
-/* Plain section like the others: no tinted panel behind it */
-.ph-band { background: none; border: 0; padding: 0; }
-.ph-tabs { margin: -6px 0 16px; }
-
 .ph-rating { display: inline-flex; align-items: center; gap: 6px; }
 .ph-rating b { font-size: 13.5px; }
 .ph-starbar { font-size: 13px; letter-spacing: 1px; line-height: 1; background: linear-gradient(90deg, #F59E0B var(--p), #E2E8F0 var(--p)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* Rank marker: medals for the top 3 */
+/* Numbered marker (also the step numbers on c-profile) */
 .ph-rank { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; border: 1.5px solid var(--line-strong); color: var(--fg-2); font-size: 12px; font-weight: 600; background: var(--surface); }
 
-/* Company ranking cards */
-.ph-co { padding: 18px 16px 16px; gap: 14px; }
-.ph-co::before { content: none; }
+/* Company cards */
+.ph-co { padding: 24px; gap: 16px; }
+.ph-co-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .ph-co-id { display: flex; gap: 12px; align-items: center; flex: 1; min-width: 0; border: 0; background: none; padding: 0; text-align: left; color: inherit; }
 .ph-co-id .grow { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ph-co-id .t { font-weight: 600; font-size: 14.5px; }
+.ph-co-id .t { font-weight: 600; font-size: 16px; }
 .ph-co-id:hover .t { color: var(--accent-text); }
-.ph-co-id .d { font-size: 12.5px; color: var(--fg-3); }
+.ph-co-id .d { font-size: 13px; color: var(--fg-2); }
+.ph-co-rank { flex: none; padding: 2px 12px; border-radius: 999px; background: var(--sunken); color: var(--accent-text); font-size: 12px; font-weight: 600; }
 .ph-co-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--fg-2); }
 .ph-co-stats b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
-/* Home company card: three equal columns (number above its label) so every card in the ranking wraps the same way. */
-.ph-co .ph-co-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 12.5px; line-height: 1.35; }
+.ph-co .ph-co-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-block: 8px; border-block: 1px solid var(--line); text-align: center; font-size: 13px; }
 .ph-co .ph-co-stats span { display: flex; flex-direction: column; gap: 2px; }
-.ph-co .ph-co-stats b { font-size: 17px; }
-.ph-co-f { --gap: 8px; margin-top: auto; }
+.ph-co .ph-co-stats b { font-size: 16px; }
+.ph-co-f { display: flex; gap: 8px; margin-top: auto; }
+.ph-co-f > .btn { flex: 1; }
 .ph-follow .on, .ph-follow.is-on .off { display: none; }
 .ph-follow.is-on .on { display: inline; }
-.ph-follow:not(.is-on) { border-color: var(--accent); color: var(--accent-text); }
+.ph-follow:not(.is-on) { color: var(--fg); }
 .ph-follow.is-on { background: var(--sunken); border-color: var(--line); color: var(--fg-2); }
+
+/* Footer */
+.ph-foot { margin-inline: calc(50% - 50vw); padding: 32px 24px 16px; background: var(--surface); border-top: 1px solid var(--line); }
+.ph-foot-in { max-width: 1232px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.ph-foot-in > div { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.ph-foot-in img { width: auto; height: 24px; margin-bottom: 4px; align-self: flex-start; }
+.ph-foot-in p { color: var(--fg-2); }
+.ph-foot-in b { font-size: 14px; color: var(--fg); margin-bottom: 4px; }
+.ph-foot-in a { color: var(--fg-2); cursor: pointer; }
+.ph-foot-in a:hover { color: var(--accent-text); }
+.ph-credit { max-width: 1232px; margin: 24px auto 0; font-size: 12px; color: var(--fg-3); }
 
 /* Career site */
 .ph-site-h { overflow: hidden; }
@@ -72,12 +106,18 @@ a.text-btn { text-decoration: none; }
 .ph-site { margin-top: -20px; }
 .content:has(.ph-site) > .back-link { margin-bottom: -28px; }
 
+@media (max-width: 900px) { .ph-roles { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .content:has(.ph-hero), .content:has(.ph-site) { gap: 32px; }
-  .ph-band { padding: 18px 12px; border-radius: 16px; }
-  .ph-section-h h2 { font-size: 20px; }
-  .ph-entry { padding: 20px; }
-  .ph-entry-cta > .btn { flex: 1 1 auto; }
+  .ph-section-h h2 { font-size: 22px; line-height: 30px; }
+  .ph-hero { padding: 32px 16px; }
+  .ph-search { flex-wrap: wrap; border-radius: 20px; padding: 12px; }
+  .ph-search input { flex-basis: calc(100% - 30px); }
+  .ph-search select, .ph-search .btn { flex: 1; }
+  .ph-proof { gap: 8px; } .ph-proof b { font-size: 18px; } .ph-proof span { font-size: 12px; }
+  .ph-role { padding: 20px; }
+  .ph-role-a > .btn { flex: 1 1 auto; }
+  .ph-foot-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ph-starbar { font-size: 11px; letter-spacing: 0; }
   .ph-site-id { padding: 16px; }
   .ph-site-id > .org { --org-size: 60px; margin-top: -46px; font-size: 20px; }

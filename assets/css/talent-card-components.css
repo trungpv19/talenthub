@@ -1,10 +1,10 @@
 /* Shared card components (assets/js/talent-card-components.js). Prefix: .tc-*
-   One card shell for candidates, jobs and companies: 18px radius, soft top gradient,
-   hover = green border + shadow (no lift, so rows stay level). Trust ring colours: amber rating, blue verify, green done. */
-.tc-card { position: relative; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; color: inherit; text-decoration: none; text-align: left;
-  background: linear-gradient(180deg, var(--surface-2), var(--surface) 46%); transition: box-shadow .2s var(--ease), border-color .2s var(--ease); }
-.tc-card:hover { border-color: #9FDDBA; box-shadow: 0 0 0 1px #9FDDBA, 0 14px 32px rgba(15, 23, 42, .08); }
-.tc-board { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+   One card shell for candidates, jobs and companies (Stitch design): white surface, green-grey outline, 16px radius,
+   hover = dark-green outline (no lift, so rows stay level). Trust ring: one green family per signal. */
+.tc-card { position: relative; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; color: inherit; text-decoration: none; text-align: left;
+  background: var(--surface); transition: border-color .12s ease-out; }
+.tc-card:hover { border-color: var(--accent-text); }
+.tc-board { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 24px; align-items: stretch; }
 @media (max-width: 1100px) { .tc-board { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
 .tc-dots span { display: inline-flex; align-items: center; gap: 6px; }
 .tc-dots i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
@@ -29,7 +29,7 @@
 .tc-ring-track, .tc-ring-fill { fill: none; stroke-width: 7; }
 .tc-ring-xl .tc-ring-track, .tc-ring-xl .tc-ring-fill { stroke-width: 6; }
 .tc-ring-sm .tc-ring-track, .tc-ring-sm .tc-ring-fill { stroke-width: 9; }
-.tc-ring-track { stroke: #EDF1F6; }
+.tc-ring-track { stroke: #E3EBE3; }
 .tc-ring-fill { animation: tc-draw .9s var(--ease) .15s both; }
 .tc-ring > .avatar { --av-size: calc(var(--ring) * .74); box-shadow: 0 0 0 1px var(--line); }
 .tc-ring-s { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: 99px; background: var(--fg); color: #CBD5E1; font-size: 11px; white-space: nowrap; box-shadow: 0 0 0 3px var(--surface); }
@@ -65,27 +65,33 @@
 .tc-more-c { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); font-weight: 600; font-size: 22px; margin-bottom: 12px; }
 
 
-/* Job card */
-.tc-job { gap: 10px; padding: 16px; width: 100%; font: inherit; }
-.tc-job-h { display: flex; gap: 12px; align-items: center; min-width: 0; }
-.tc-job-h .grow { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.tc-job-h .t { font-weight: 600; font-size: 14.5px; }
-.tc-job-h .d { font-size: 12.5px; color: var(--fg-3); }
-.tc-job:hover .t { color: var(--accent-text); }
-.tc-job-s { font-weight: 600; font-size: 13.5px; color: var(--accent-text); }
-.tc-job-k { display: flex; flex-wrap: wrap; gap: 6px; }
-.tc-job-k > span { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--sunken); font-size: 12px; color: var(--fg-2); white-space: nowrap; }
-.tc-job-k .ic { color: var(--fg-3); flex: none; }
-.tc-job-sum { font-size: 13px; line-height: 1.55; color: var(--fg-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.tc-job-f { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
-.tc-job-stat { flex: none; text-align: right; font-size: 12px; color: var(--fg-3); }
-.tc-job-stat b { display: block; font-size: 18px; color: var(--fg); font-variant-numeric: tabular-nums; }
+/* Job card (Stitch): the title link is stretched over the card; save and "Ứng tuyển" sit above it. */
+.tc-job { gap: 12px; padding: 24px; width: 100%; font: inherit; }
+.tc-job-h { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+.tc-job-h .grow { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.tc-job-t { all: unset; font-family: var(--font); font-weight: 600; font-size: 16px; line-height: 24px; color: var(--fg); cursor: pointer; }
+.tc-job-t::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.tc-job-t:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 4px; }
+.tc-job:hover .tc-job-t { color: var(--accent-text); }
+.tc-job-h .d { font-size: 13px; color: var(--fg-2); }
+.tc-save { position: relative; z-index: 1; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg-2); }
+.tc-save:hover { color: var(--accent-text); border-color: var(--accent-text); }
+.tc-job-s { font-weight: 600; font-size: 16px; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.tc-job-k { display: flex; flex-wrap: wrap; gap: 4px; }
+.tc-job-k > span { display: inline-flex; align-items: center; height: 24px; padding: 0 12px; border-radius: 999px; background: var(--sunken-2); font-size: 12px; font-weight: 600; color: var(--fg-2); white-space: nowrap; }
+.tc-job-k > span.is-strong { background: var(--accent-strong); color: var(--accent-strong-fg); }
+.tc-job-sum { margin: 0; font-size: 14px; line-height: 20px; color: var(--fg-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tc-job-f { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.tc-job-m { font-size: 13px; color: var(--fg-2); min-width: 0; }
+.tc-job-go { position: relative; z-index: 1; flex: none; }
 
 @keyframes tc-draw { from { stroke-dasharray: 0 400; } }
 
 @media (max-width: 640px) {
   .tc-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .tc-board.is-list { grid-template-columns: minmax(0, 1fr); }
+  .tc-board:has(> .tc-job), .tc-board:has(> .ph-co) { grid-template-columns: minmax(0, 1fr); gap: 16px; } /* wide content: one per row */
+  .tc-job { padding: 20px; }
   .tc-player { padding: 18px 10px 12px; border-radius: 16px; }
   .tc-ring-lg { --ring: 96px; } .tc-ring-md { --ring: 84px; }
   .tc-name { font-size: 14.5px; }
