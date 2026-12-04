@@ -7,17 +7,16 @@
     return String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   };
 
-  /* Photos and logos taken from the team's Stitch design (2026-12-04); everyone else keeps the illustrated avatar / letter tile. */
-  const PHOTOS = ['nguyen-hoang-long', 'le-quang-vinh', 'tran-thi-hanh', 'le-thi-thu'];
+  /* Photos and logos come from the team's Stitch projects (2026-12-04): every candidate has a photo in assets/img/photos/
+     (the illustrated SVG in assets/img/avatars/ is only a fallback if a photo fails to load). Logos: assets/img/logos/. */
   const LOGOS = ['minh-phat-retail', 'finnova', 'lotus-spa-chain', 'edunext', 'techpro-distribution'];
 
   /* Avatar: Stitch photo when there is one, otherwise the illustrated SVG; keeps the verification ring + corner mark of TH.avatar. */
   TH.photo = function (name, size, level) {
     const v = TH.VERIFY[level], big = size === 'lg' || size === 'xl';
     const slug = TH.avatarSlug(name);
-    const src = PHOTOS.indexOf(slug) !== -1 ? 'assets/img/photos/' + slug + '.webp' : 'assets/img/avatars/' + slug + '.svg';
     return '<span class="avatar avatar-' + (size || 'md') + ' ph-photo' + (v ? ' has-v ' + v.cls : '') + '">' +
-      '<img src="' + src + '" alt="" loading="lazy">' +
+      '<img src="assets/img/photos/' + slug + '.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'assets/img/avatars/' + slug + '.svg\'">' +
       (v && big ? '<span class="av-v">' + TH.icon(v.icon, size === 'xl' ? 14 : 12) + '</span>' : '') + '</span>';
   };
 
@@ -28,9 +27,14 @@
   }
   TH.brandHue = hue;
   /* Company logo tile tinted by a hue derived from the name (stable per company). */
+  /* Candidates have photos; signed-in employer / staff accounts (not in the candidate data) keep their initials. */
+  TH.HAS_PHOTO = function (name) {
+    const d = TH.data || {}, n = String(name);
+    return !!((d.me && d.me.name === n) || (d.marketCandidates || []).some(function (c) { return c.name === n; }) || (d.profiles && d.profiles[n]));
+  };
   /* Signed-in user in the header / profile switcher: photo when there is one, initials otherwise. */
   TH.userAvatar = function (name, size, level) {
-    return PHOTOS.indexOf(TH.avatarSlug(name)) !== -1 ? TH.photo(name, size) : TH.avatar(name, size, level);
+    return TH.HAS_PHOTO(name) ? TH.photo(name, size) : TH.avatar(name, size, level);
   };
 
   TH.brandLogo = function (name, size) {
