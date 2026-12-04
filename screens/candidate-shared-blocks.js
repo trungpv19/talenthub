@@ -5,9 +5,10 @@
   const TH = window.TH, I = TH.icon, esc = TH.esc;
   const job = function (id) { return TH.byId(TH.data.jobs, id); };
 
-  TH.featuredJobs = function () {
-    return '<section class="mk-featured"><div class="ph-section-h"><div><div class="ph-kicker">Tin đăng nổi bật</div><h2>Nhà tuyển dụng đang cần gấp</h2></div><span class="small muted">Cập nhật hằng ngày</span></div>' +
-      '<div class="tc-board" style="--cols:3">' + TH.data.home.featured.map(function (id) { return TH.jobCard(job(id)); }).join('') + '</div></section>';
+  /* Full-width tonal band (Stitch c-profile design); n = how many featured jobs (default all six). */
+  TH.featuredJobs = function (n) {
+    return '<section class="mk-featured"><div class="mk-featured-in"><div class="ph-section-h"><div><div class="ph-kicker">Tin đăng nổi bật</div><h2>Nhà tuyển dụng đang cần gấp</h2></div><span class="small muted">Cập nhật hằng ngày</span></div>' +
+      '<div class="tc-board" style="--cols:3">' + TH.data.home.featured.slice(0, n || 6).map(function (id) { return TH.jobCard(job(id)); }).join('') + '</div></div></section>';
   };
 
   TH.jobModal = function () {

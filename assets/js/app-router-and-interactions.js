@@ -37,10 +37,10 @@
     const cur = TH.portals[active];
     const items = page.portals.map(function (p) {
       const cfg = TH.portals[p];
-      return '<button class="menu-item" data-go="' + cfg.home + '">' + TH.avatar(cfg.user.name, 'sm', cfg.user.verify) +
+      return '<button class="menu-item" data-go="' + cfg.home + '">' + (TH.userAvatar || TH.avatar)(cfg.user.name, 'sm', cfg.user.verify) +
         '<span><span class="t">' + cfg.label + '</span><span class="s">' + esc(cfg.user.name) + '</span></span>' + (p === active ? I('check', 16) : '') + '</button>';
     }).join('');
-    return '<details class="menu"><summary aria-label="Đổi hồ sơ">' + TH.avatar(cur.user.name, 'sm', cur.user.verify) + '<span class="hide-sm">' + cur.label + '</span>' + I('chevron-down', 14) + '</summary>' +
+    return '<details class="menu"><summary aria-label="Đổi hồ sơ">' + (TH.userAvatar || TH.avatar)(cur.user.name, 'sm', cur.user.verify) + '<span class="hide-sm">' + cur.label + '</span>' + I('chevron-down', 14) + '</summary>' +
       '<div class="menu-pop"><div class="menu-label">Hồ sơ đang dùng</div>' + items + '</div></details>';
   }
 
@@ -53,7 +53,7 @@
     }).join('');
     const multi = page.portals.length > 1;
     const who = cfg.guest ? '<a class="btn btn-sm hide-sm" target="_blank" rel="noopener" href="' + TH.pageHref('employer', 'e-post') + '">Dành cho NTD</a><button class="btn btn-sm btn-primary" data-toast="Bản mẫu chưa có màn đăng nhập">Đăng nhập</button>' :
-      multi ? profileMenu(s.portal) : '<span class="row hide-sm" style="--gap:8px">' + TH.avatar(cfg.user.name, 'sm') + '<span class="small strong">' + esc(cfg.user.name) + '</span></span>';
+      multi ? profileMenu(s.portal) : '<span class="row hide-sm" style="--gap:8px">' + (TH.userAvatar || TH.avatar)(cfg.user.name, 'sm') + '<span class="small strong">' + esc(cfg.user.name) + '</span></span>';
     return '<header class="topnav"><div class="topnav-in">' +
       '<span class="brand"><img class="brand-logo" src="assets/img/brand/topcv-flex-logo-with-tagline.png" alt="TopCV Flex: Tiếp lợi thế, Nối thành công" width="162" height="40"><span class="app">' + (multi ? 'Ứng viên' : cfg.tag) + '</span></span>' +
       '<nav class="nav-links" aria-label="' + cfg.label + '">' + links + '</nav>' +

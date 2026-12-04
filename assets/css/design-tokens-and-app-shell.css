@@ -53,16 +53,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .topnav-in { max-width: 1280px; margin: 0 auto; min-height: var(--proto-h); display: flex; align-items: center; gap: 24px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
 .brand { display: flex; align-items: center; gap: 10px; flex: none; color: var(--fg); font-weight: 600; font-size: 15px; letter-spacing: -.02em; }
 .brand-logo { display: block; height: 40px; width: auto; }
-.brand .app { font-weight: 500; color: var(--fg-3); padding-left: 10px; border-left: 1px solid var(--line); }
+.brand .app { padding: 4px 12px; border-radius: 999px; background: var(--sunken-2); color: var(--fg-2); font-size: 12px; font-weight: 600; letter-spacing: 0; } /* page chip (Stitch header) */
 .nav-links { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; justify-content: safe center; overflow-x: auto; scrollbar-width: none; }
 .nav-link { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; color: var(--fg-2); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease); }
 .nav-link:hover { background: var(--sunken); color: var(--fg); }
 .nav-link.is-active { color: var(--accent-text); background: var(--sunken); }
 .nav-link .cnt { font-size: 11.5px; font-weight: 600; color: var(--fg-2); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; line-height: 18px; }
 .nav-actions { display: flex; align-items: center; gap: 8px; flex: none; }
-.icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r); border: 0; background: transparent; color: var(--fg-2); position: relative; flex: none; transition: background .15s var(--ease); }
+.icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg-2); position: relative; flex: none; transition: background .15s var(--ease); }
 .icon-btn:hover { background: var(--sunken); color: var(--fg); }
-.icon-btn .pip { position: absolute; top: 8px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+.icon-btn .pip { position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
 
 /* Profile switcher (candidate app) */
 .menu { position: relative; }

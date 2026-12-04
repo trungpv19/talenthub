@@ -8,7 +8,7 @@
   };
 
   /* Photos and logos taken from the team's Stitch design (2026-12-04); everyone else keeps the illustrated avatar / letter tile. */
-  const PHOTOS = ['nguyen-hoang-long', 'le-quang-vinh', 'tran-thi-hanh'];
+  const PHOTOS = ['nguyen-hoang-long', 'le-quang-vinh', 'tran-thi-hanh', 'le-thi-thu'];
   const LOGOS = ['minh-phat-retail', 'finnova', 'lotus-spa-chain', 'edunext', 'techpro-distribution'];
 
   /* Avatar: Stitch photo when there is one, otherwise the illustrated SVG; keeps the verification ring + corner mark of TH.avatar. */
@@ -28,6 +28,11 @@
   }
   TH.brandHue = hue;
   /* Company logo tile tinted by a hue derived from the name (stable per company). */
+  /* Signed-in user in the header / profile switcher: photo when there is one, initials otherwise. */
+  TH.userAvatar = function (name, size, level) {
+    return PHOTOS.indexOf(TH.avatarSlug(name)) !== -1 ? TH.photo(name, size) : TH.avatar(name, size, level);
+  };
+
   TH.brandLogo = function (name, size) {
     const slug = TH.avatarSlug(name);
     if (LOGOS.indexOf(slug) !== -1) return '<span class="org org-' + (size || 'md') + ' ph-brand has-img" aria-hidden="true"><img src="assets/img/logos/' + slug + '.webp" alt="" loading="lazy"></span>';

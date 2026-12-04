@@ -1,5 +1,5 @@
 /* UV – Xem trước chuyên trang (c-landing): the Premium personal landing page as an employer would see it at
-   talenthub.vn/<slug>. Opened from the "Xem trước" buttons on c-profile. Before upgrading, a banner says it is
+   topcvflex.vn/<slug>. Opened from the "Xem trước" buttons on c-profile. Before upgrading, a banner says it is
    only a preview. Contact goes through TopCV Flex (no phone/email on the page). */
 (function () {
   const TH = window.TH, I = TH.icon, esc = TH.esc;
@@ -29,7 +29,7 @@
     render: function () {
       const live = !!TH.candPremium, trust = TH.trustScore(ME);
       return '<div class="lp-bar' + (live ? ' is-live' : '') + '"><span>' + I(live ? 'globe' : 'eye', 16) + (live ? 'Chuyên trang đang hoạt động' : 'Bản xem trước. Chuyên trang chỉ hiển thị công khai khi bạn dùng gói Premium.') + '</span>' +
-          '<span class="lp-url">talenthub.vn/' + ME.slug + '</span>' +
+          '<span class="lp-url">topcvflex.vn/' + ME.slug + '</span>' +
           (live ? '<button class="btn btn-sm" data-toast="Đã sao chép đường dẫn chuyên trang">Sao chép link</button>' : '<button class="btn btn-sm btn-primary" data-go="c-profile">Nâng cấp ở màn Tạo hồ sơ</button>') + '</div>' +
 
         '<article class="lp">' +
