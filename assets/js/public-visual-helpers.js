@@ -7,11 +7,17 @@
     return String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   };
 
-  /* Illustrated avatar; keeps the verification ring + corner mark of TH.avatar (level 1–3, experts only). */
+  /* Photos and logos taken from the team's Stitch design (2026-12-04); everyone else keeps the illustrated avatar / letter tile. */
+  const PHOTOS = ['nguyen-hoang-long', 'le-quang-vinh', 'tran-thi-hanh'];
+  const LOGOS = ['minh-phat-retail', 'finnova', 'lotus-spa-chain', 'edunext', 'techpro-distribution'];
+
+  /* Avatar: Stitch photo when there is one, otherwise the illustrated SVG; keeps the verification ring + corner mark of TH.avatar. */
   TH.photo = function (name, size, level) {
     const v = TH.VERIFY[level], big = size === 'lg' || size === 'xl';
+    const slug = TH.avatarSlug(name);
+    const src = PHOTOS.indexOf(slug) !== -1 ? 'assets/img/photos/' + slug + '.webp' : 'assets/img/avatars/' + slug + '.svg';
     return '<span class="avatar avatar-' + (size || 'md') + ' ph-photo' + (v ? ' has-v ' + v.cls : '') + '">' +
-      '<img src="assets/img/avatars/' + TH.avatarSlug(name) + '.svg" alt="" loading="lazy">' +
+      '<img src="' + src + '" alt="" loading="lazy">' +
       (v && big ? '<span class="av-v">' + TH.icon(v.icon, size === 'xl' ? 14 : 12) + '</span>' : '') + '</span>';
   };
 
@@ -23,6 +29,8 @@
   TH.brandHue = hue;
   /* Company logo tile tinted by a hue derived from the name (stable per company). */
   TH.brandLogo = function (name, size) {
+    const slug = TH.avatarSlug(name);
+    if (LOGOS.indexOf(slug) !== -1) return '<span class="org org-' + (size || 'md') + ' ph-brand has-img" aria-hidden="true"><img src="assets/img/logos/' + slug + '.webp" alt="" loading="lazy"></span>';
     return TH.orgLogo(name, size).replace('class="org', 'style="--h:' + hue(name) + '" class="ph-brand org');
   };
 

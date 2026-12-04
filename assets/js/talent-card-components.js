@@ -18,8 +18,8 @@
   TH.trustScore = function (c) { return Math.round((c.rate / 5 * 100 + c.verify + c.done) / 3); };
 
   /* size: 'sm' (56) | 'md' (96) | 'lg' (116, default) | 'xl' (168).
-     o.verifiedTag: cards shown to others put "Đã xác minh" under the avatar (only at 100% verification, nothing otherwise;
-     a shield badge on the small ring) instead of the score pill. The score stays in the ring's tooltip and in the sort.
+     o.verifiedTag: cards shown to others put "Đã xác minh" under the avatar at 100% verification, otherwise "NN% xác thực"
+     (Stitch design, 2026-12-04); the small ring gets only a shield badge when verified. Replaces the score pill. The score stays in the ring's tooltip and in the sort.
      Without it (the candidate's own "Điểm uy tín của bạn"), the score pill shows. */
   TH.trustRing = function (c, size, o) {
     const arcs = [c.rate / 5 * 100, c.verify, c.done].map(function (p, i) {
@@ -30,7 +30,8 @@
     const s = TH.trustScore(c);
     const verified = c.verify >= 100;
     const under = o && o.verifiedTag
-      ? (verified ? (size === 'sm' ? '<span class="tc-ring-vb" aria-label="Đã xác minh">' + I('shield-check', 11) + '</span>' : '<span class="tc-ring-v">' + I('shield-check', 13) + 'Đã xác minh</span>') : '')
+      ? (size === 'sm' ? (verified ? '<span class="tc-ring-vb" aria-label="Đã xác minh">' + I('shield-check', 11) + '</span>' : '')
+        : verified ? '<span class="tc-ring-v">' + I('shield-check', 13) + 'Đã xác minh</span>' : '<span class="tc-ring-v is-part">' + c.verify + '% xác thực</span>')
       : '<span class="tc-ring-s' + (s >= 90 ? ' is-high' : '') + '"><b>' + s + '</b><span>uy tín</span></span>';
     return '<span class="tc-ring tc-ring-' + (size || 'lg') + '" title="' + (o && o.verifiedTag && verified ? 'Đã xác minh. ' : '') + 'Điểm uy tín ' + s + ' = trung bình của đánh giá NTD, mức xác thực, tỉ lệ hoàn thành đơn">' +
       '<svg viewBox="0 0 100 100" aria-hidden="true">' + arcs + '</svg>' + TH.photo(c.name, 'lg') + under + '</span>';
@@ -66,7 +67,7 @@
     const opt = o || {};
     const meta = [c.city, c.level, c.years ? c.years + ' năm' : ''].filter(Boolean);
     return '<article class="tc-card tc-player">' +
-      '<div class="tc-vis">' + TH.trustRing(c, opt.ring || 'lg', { verifiedTag: true }) + '</div>' +
+      '<div class="tc-vis">' + TH.trustRing(c, opt.ring || 'md', { verifiedTag: true }) + '</div>' +
       '<div class="tc-body"><div class="tc-name"><b>' + esc(opt.display || c.name) + '</b>' + TH.onlineDot(c) +
         (opt.lock ? '<span class="tc-lock" title="Ẩn họ tên đầy đủ, số điện thoại, email, CV">' + I('lock', 13) + '</span>' : '') + '</div>' +
         '<div class="tc-role">' + esc(c.role) + '</div>' +
