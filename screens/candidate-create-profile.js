@@ -16,7 +16,7 @@
     return '<div class="mk-lp" aria-hidden="true"><div class="mk-lp-cover"></div><div class="mk-lp-id">' + TH.photo(ME.name, 'xl') +
       '<div><b>' + ME.name + '</b><div class="small soft">' + ME.role + ' · ' + ME.city + '</div></div></div>' +
       '<div class="mk-lp-grid"><div class="mk-lp-block"><span class="hint">Dự án tiêu biểu</span><i></i><i></i></div><div class="mk-lp-block"><span class="hint">Đánh giá từ NTD</span><i></i><i></i></div>' +
-      '<div class="mk-lp-block"><span class="hint">Kỹ năng</span><i></i><i></i></div><div class="mk-lp-block"><span class="hint">Liên hệ qua TalentHub</span><i></i></div></div></div>';
+      '<div class="mk-lp-block"><span class="hint">Kỹ năng</span><i></i><i></i></div><div class="mk-lp-block"><span class="hint">Liên hệ qua TopCV Flex</span><i></i></div></div></div>';
   }
 
   TH.register('c-profile', {

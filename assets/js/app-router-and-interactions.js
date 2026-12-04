@@ -55,7 +55,7 @@
     const who = cfg.guest ? '<a class="btn btn-sm hide-sm" target="_blank" rel="noopener" href="' + TH.pageHref('employer', 'e-post') + '">Dành cho NTD</a><button class="btn btn-sm btn-primary" data-toast="Bản mẫu chưa có màn đăng nhập">Đăng nhập</button>' :
       multi ? profileMenu(s.portal) : '<span class="row hide-sm" style="--gap:8px">' + TH.avatar(cfg.user.name, 'sm') + '<span class="small strong">' + esc(cfg.user.name) + '</span></span>';
     return '<header class="topnav"><div class="topnav-in">' +
-      '<span class="brand"><span class="logo">TH</span>TalentHub<span class="app">' + (multi ? 'Ứng viên' : cfg.tag) + '</span></span>' +
+      '<span class="brand"><img class="brand-logo" src="assets/img/brand/topcv-flex-logo.png" alt="TopCV Flex" width="144" height="28"><span class="app">' + (multi ? 'Ứng viên' : cfg.tag) + '</span></span>' +
       '<nav class="nav-links" aria-label="' + cfg.label + '">' + links + '</nav>' +
       '<div class="nav-actions"><button class="icon-btn" aria-label="Tìm kiếm">' + I('search', 18) + '</button>' +
       (cfg.guest ? '' : '<button class="icon-btn" aria-label="Thông báo">' + I('bell', 18) + '<span class="pip"></span></button>') + who + '</div>' +

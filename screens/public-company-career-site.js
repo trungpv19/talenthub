@@ -30,7 +30,7 @@
           '<div class="stack">' +
             '<div class="card"><div class="card-h"><h2>Giới thiệu</h2></div><div class="card-b stack" style="--gap:14px"><p class="soft">' + esc(c.about) + '</p>' +
               kv('Lĩnh vực', esc(c.industry)) + kv('Quy mô', esc(c.size)) + kv('Trụ sở', esc(c.hq)) + kv('Website', '<a href="#" data-toast="Bản mẫu không mở website ngoài">' + esc(c.web) + '</a>') +
-              kv('Đã thuê qua TalentHub', nf.format(c.hires) + ' người') + '</div></div>' +
+              kv('Đã thuê qua TopCV Flex', nf.format(c.hires) + ' người') + '</div></div>' +
             '<div class="card"><div class="card-h"><h2>Khi làm việc tại đây</h2></div><div class="card-b">' + TH.tags(c.perks) + '</div></div>' +
             '<div class="note">' + I('bell', 16) + '<div>Theo dõi để nhận thông báo khi công ty đăng việc mới, nhất là các đợt tuyển thời vụ theo mùa.</div></div>' +
           '</div>' +

@@ -15,7 +15,7 @@
       pts: ['Đăng tin, thêm yêu cầu ứng viên tuỳ ý', 'Danh sách ứng viên ẩn dữ liệu cá nhân', 'Xếp hạng theo lịch sử tìm kiếm và điểm uy tín'] },
     { p: 'candidate', icon: 'user', box: 'info', title: 'Ứng viên', who: 'Free, nâng cấp Premium khi cần',
       pts: ['Giới thiệu cơ bản và CV miễn phí', 'Chuyên trang cá nhân như landing page (Premium)', 'Trả phí đẩy hồ sơ lên top khi NTD tìm'] },
-    { p: 'admin', icon: 'shield-check', box: 'gold', title: 'Vận hành dịch vụ (VHDV)', who: 'Nội bộ TalentHub, gồm đội xác minh hồ sơ',
+    { p: 'admin', icon: 'shield-check', box: 'gold', title: 'Vận hành dịch vụ (VHDV)', who: 'Nội bộ TopCV Flex, gồm đội xác minh hồ sơ',
       pts: ['Xác thực danh tính, kinh nghiệm, tham chiếu', 'Mức xác thực là 1 trong 3 chỉ số của điểm uy tín', 'Giữ chất lượng danh sách ứng viên'] }
   ];
 
@@ -46,7 +46,7 @@
     const pg = TH.pages[key];
     const multi = pg.portals.length > 1;
     const count = TH.order.filter(function (k) { return pg.portals.indexOf(TH.screens[k].portal) !== -1; }).length;
-    return '<section class="card hub-portal"><div class="hub-portal-h"><span class="logo">TH</span><b>' + pg.label + '</b><span class="badge">' + count + ' màn</span>' +
+    return '<section class="card hub-portal"><div class="hub-portal-h"><b>' + pg.label + '</b><span class="badge">' + count + ' màn</span>' +
       '<a class="btn btn-sm" style="margin-left:auto" target="_blank" rel="noopener" href="' + TH.href(TH.portals[pg.portals[0]].home) + '">Mở ' + I('arrow-right', 14) + '</a></div>' +
       pg.portals.map(function (p) {
         return (multi ? '<div class="hub-sub">Hồ sơ ' + TH.portals[p].label + '</div>' : '') + screenLinks(p);
@@ -63,8 +63,9 @@
       const deckHref = (TH.pageLinks && TH.pageLinks.deck) || 'trinh-bay.html';
       const total = TH.order.filter(function (k) { return TH.screens[k].portal !== 'hub'; }).length;
       return '<section class="hub-hero"><div>' +
-          '<div class="eyebrow">' + I('layers', 14) + 'TalentHub · Bản mẫu v0.1 · ' + total + ' màn hình</div>' +
-          '<h1>Cần ai, cần bao lâu?<br><span class="hub-h1-answer">TalentHub kết nối đúng người.</span></h1>' +
+          '<img class="hub-logo" src="assets/img/brand/topcv-flex-logo-with-tagline.png" alt="TopCV Flex: Tiếp lợi thế, Nối thành công" width="235" height="58">' +
+          '<div class="eyebrow">' + I('layers', 14) + 'Bản mẫu v0.1 · ' + total + ' màn hình</div>' +
+          '<h1>Cần ai, cần bao lâu?<br><span class="hub-h1-answer">TopCV Flex kết nối nhân sự linh hoạt cho mọi quy mô.</span></h1>' +
           '<p class="lead"><b>Thuê ngắn hạn theo giờ, theo ngày hoặc theo dự án.</b> NTD đăng tin và tìm ứng viên xếp theo điểm uy tín; ứng viên tạo hồ sơ miễn phí, nâng cấp Premium khi cần. Bản mẫu dùng để kiểm chứng ai trả tiền cho tin nổi bật, đẩy top và chuyên trang.</p>' +
           '<div class="row wrap" style="margin-top:22px"><a class="btn btn-lg" target="_blank" rel="noopener" href="' + TH.href('p-home') + '">Trang chủ</a><a class="btn btn-primary btn-lg" target="_blank" rel="noopener" href="' + TH.href('e-post') + '">Trang Nhà tuyển dụng ' + I('arrow-right', 16) + '</a><a class="btn btn-lg" target="_blank" rel="noopener" href="' + TH.href('c-profile') + '">Trang Ứng viên</a><a class="btn btn-lg" target="_blank" rel="noopener" href="' + TH.href('a-queue') + '">Trang VHDV</a><a class="btn btn-lg" target="_blank" rel="noopener" href="' + flowsHref + '">Luồng nghiệp vụ</a><a class="btn btn-lg" target="_blank" rel="noopener" href="' + deckHref + '">Trình bày dự án</a></div>' +
         '</div>' +

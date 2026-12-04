@@ -51,7 +51,7 @@
     desc: 'Tìm kiếm, bộ lọc bên trái theo nhóm ngành nghề, danh sách tin và tin nổi bật của NTD trả phí.',
     render: function () {
       store = store || TH.searchStore('jobs', []);
-      return TH.pageHead({ eyebrow: 'Việc làm ngắn hạn', title: 'Tìm việc', sub: 'Thời vụ, theo giờ, theo dự án. Ứng tuyển bằng hồ sơ TalentHub của bạn.' }) +
+      return TH.pageHead({ eyebrow: 'Việc làm ngắn hạn', title: 'Tìm việc', sub: 'Thời vụ, theo giờ, theo dự án. Ứng tuyển bằng hồ sơ TopCV Flex của bạn.' }) +
         '<form class="card mk-searchbar" data-q><div class="input-group grow">' + I('search', 16) + '<input name="q" placeholder="Vị trí, kỹ năng, công ty…" autocomplete="off"></div>' +
           '<select class="select" name="city" aria-label="Địa điểm"><option value="">Mọi địa điểm</option>' + TH.data.cities.map(function (c) {
             return '<option value="' + CITY_CODE[c] + '">' + c + ' (' + count('city', CITY_CODE[c]) + ')</option>'; }).join('') + '</select>' +

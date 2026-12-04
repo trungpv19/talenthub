@@ -27,7 +27,7 @@
       '<div class="mk-modal-b stack" style="--gap:16px"><div class="mk-facts"><div><span class="hint">Mức lương</span><b>' + esc(j.salary) + '</b></div><div><span class="hint">Thời hạn</span><b>' + esc(j.term) + '</b></div>' +
         '<div><span class="hint">Ca làm</span><b>' + esc(j.shift) + '</b></div><div><span class="hint">Hạn nộp</span><b>' + esc(j.deadline) + '</b></div></div>' +
         '<p class="soft">' + esc(j.summary) + '</p>' + list('Công việc', j.resp) + list('Yêu cầu', j.reqs) + list('Quyền lợi', j.perks) + '</div>' +
-      '<div class="card-f"><button class="btn" data-toast="Đã lưu việc">Lưu</button><button class="btn btn-primary" data-close data-toast="Đã ứng tuyển bằng hồ sơ TalentHub của bạn">Ứng tuyển bằng hồ sơ</button></div>';
+      '<div class="card-f"><button class="btn" data-toast="Đã lưu việc">Lưu</button><button class="btn btn-primary" data-close data-toast="Đã ứng tuyển bằng hồ sơ TopCV Flex của bạn">Ứng tuyển bằng hồ sơ</button></div>';
     m.hidden = false;
     m.querySelector('[data-close]').focus();
   };

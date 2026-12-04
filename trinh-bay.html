@@ -2,12 +2,12 @@
 <html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trình bày dự án TalentHub</title>
+<title>Trình bày dự án TopCV Flex</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Project presentation for TalentHub: 8 sections in a vertical menu, one slide-like part at a time.
+/* Project presentation for TopCV Flex: 8 sections in a vertical menu, one slide-like part at a time.
    Outline and text follow the team's "Khung Website" sheet (v2); market numbers come from the report
    "Nhu cầu thị trường 2023–2025". The page scrolls top to bottom; present mode shows one 16:9 slide at a time.
    THEME follows the Neurovia reference the owner picked (2026-12-03); see the theme block below. */
@@ -22,7 +22,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .topnav-in{min-height:60px;display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;flex:none;color:var(--fg);font-weight:600;font-size:15px;letter-spacing:-.02em}
 .brand:hover{text-decoration:none}
-.logo{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.brand-logo{display:block;height:28px;width:auto}
 .brand .app{font-weight:500;color:var(--fg-3);padding-left:10px;border-left:1px solid var(--line)}
 .nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:safe center;overflow-x:auto;scrollbar-width:none}
 .nav-link{flex:none;display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:var(--r);color:var(--fg-2);font-size:14px;font-weight:500;white-space:nowrap}
@@ -192,7 +192,6 @@ body{font-family:var(--font);background:#050706;color:var(--fg);min-height:100vh
 body::before{background:#050706}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px) 0 0/32px 32px,var(--canvas)}
 .topnav{background:rgba(8,13,11,.93);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom-color:#1C2E23}
-.logo{background:var(--fill);color:var(--on-fill);border-radius:50%}
 .brand .app{border-left-color:var(--line)}
 /* Gradient text: section numbers, title prefix, ranks; the eyebrow and menu use solid mint */
 .hero-n,.dv-n{align-self:flex-start;width:fit-content}
@@ -280,7 +279,8 @@ body.note-pick main *:hover{outline:2px dashed var(--accent-text);outline-offset
 /* Section poster: the present-mode divider slide in miniature, opening each section on the page */
 .hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;margin:0 0 28px;padding:52px 32px 22px;border-radius:var(--r-lg);border:1px solid transparent;background:radial-gradient(ellipse at 85% 0%,#185C35,transparent 60%) padding-box,linear-gradient(145deg,#0E2418,#080C0A 70%) padding-box,var(--edge) border-box}
 .hero-b{position:absolute;top:18px;left:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff}
-.hero-b .logo{width:22px;height:22px;border-radius:6px;font-size:10px}
+.hero-b .brand-logo{height:24px}
+.dv-b .brand-logo{height:34px}
 .hero-n{font-size:72px;font-weight:700;line-height:1;letter-spacing:-.03em;position:relative}
 .hero-t{margin-top:6px;font-size:24px;font-weight:700;color:#fff;position:relative;line-height:1.25;text-wrap:balance;max-width:24ch}
 .hero-l{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;position:relative;max-width:640px}
@@ -367,9 +367,9 @@ body.present.idle{cursor:none}
 @media(prefers-reduced-motion:reduce){.part.on{animation:none}}
 </style>
 
-<nav class="topnav" aria-label="TalentHub">
+<nav class="topnav" aria-label="TopCV Flex">
   <div class="wrap topnav-in">
-    <a class="brand" href="index.html"><span class="logo">TH</span>TalentHub<span class="app">Trình bày dự án</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/brand/topcv-flex-logo-on-dark.png" alt="TopCV Flex" width="144" height="28"><span class="app">Trình bày dự án</span></a>
     <div class="nav-links">
       <a class="nav-link" href="home.html">Trang chủ</a>
       <a class="nav-link" href="employer.html">Nhà tuyển dụng</a>
@@ -638,7 +638,7 @@ body.present.idle{cursor:none}
     <article class="part" data-sec="giai-phap" data-id="man-tim-viec" data-title="Màn UV - Tìm việc" data-shot="c-jobs" data-href="candidate.html#c-jobs" data-flow="tim-viec">
       <div class="ph-h"><div><div class="eyebrow">Giải pháp · Màn hình ứng viên</div><h1>Tìm việc</h1></div></div>
       <ul class="dl" data-notes>
-        <li>Việc thời vụ, theo giờ, theo dự án; ứng tuyển bằng hồ sơ TalentHub.</li>
+        <li>Việc thời vụ, theo giờ, theo dự án; ứng tuyển bằng hồ sơ TopCV Flex.</li>
         <li>Lọc theo nhóm ngành, hình thức, mức lương, cấp bậc; ô tìm kiếm có gợi ý.</li>
         <li>Mỗi tin ghi rõ mức lương theo giờ/buổi/tháng, địa điểm và thời hạn.</li>
       </ul>
@@ -872,7 +872,7 @@ body.present.idle{cursor:none}
     }
     if (secParts(p.dataset.sec)[0] === p) {
       p.classList.add('sec-start');
-      p.insertAdjacentHTML('afterbegin', '<div class="hero">' + DOTS + '<span class="hero-b"><span class="logo">TH</span>TalentHub</span><span class="hero-n">' + pad(i) + '</span><span class="hero-t">' + esc(SECS[i][1]) + '</span>' +
+      p.insertAdjacentHTML('afterbegin', '<div class="hero">' + DOTS + '<span class="hero-b"><img class="brand-logo" src="assets/img/brand/topcv-flex-logo-on-dark.png" alt="TopCV Flex" width="124" height="24"></span><span class="hero-n">' + pad(i) + '</span><span class="hero-t">' + esc(SECS[i][1]) + '</span>' +
         (secParts(p.dataset.sec).length > 1 ? '<ol class="hero-l">' + secParts(p.dataset.sec).map((x) => '<li>' + esc(x.dataset.title) + '</li>').join('') + '</ol>' : '') + '</div>');
     }
   });
@@ -919,7 +919,7 @@ body.present.idle{cursor:none}
       cur = i;
       parts[i].classList.add('on');
       renderMenu();
-      document.title = parts[i].dataset.title + ' · Trình bày dự án TalentHub';
+      document.title = parts[i].dataset.title + ' · Trình bày dự án TopCV Flex';
     }
     if (scroll && !presenting) parts[i].scrollIntoView({ block: 'start' });
     fit();
@@ -981,13 +981,13 @@ body.present.idle{cursor:none}
   }
   function renderDivider(i) {
     if (i < 0) {
-      divider.innerHTML = '<div class="dv-b"><span class="logo">TH</span>TalentHub<span class="dv-team">BÁ KHÍ<small>Không sợ khá bí</small></span></div>' + dots(560, 810, 18, 96) +
+      divider.innerHTML = '<div class="dv-b"><img class="brand-logo" src="assets/img/brand/topcv-flex-logo-on-dark.png" alt="TopCV Flex" width="175" height="34"><span class="dv-team">BÁ KHÍ<small>Không sợ khá bí</small></span></div>' + dots(560, 810, 18, 96) +
         '<div class="dv-n">Cảm ơn</div><div class="dv-t">Hỏi đáp và góp ý</div>' +
-        '<ol class="dv-l"><li>Bản mẫu TalentHub</li><li>Luồng nghiệp vụ</li></ol>';
+        '<ol class="dv-l"><li>Bản mẫu TopCV Flex</li><li>Luồng nghiệp vụ</li></ol>';
       return;
     }
     const s = SECS[i];
-    divider.innerHTML = '<div class="dv-b"><span class="logo">TH</span>TalentHub<span class="dv-team">BÁ KHÍ<small>Không sợ khá bí</small></span></div>' + dots(560, 810, 18, 96) +
+    divider.innerHTML = '<div class="dv-b"><img class="brand-logo" src="assets/img/brand/topcv-flex-logo-on-dark.png" alt="TopCV Flex" width="175" height="34"><span class="dv-team">BÁ KHÍ<small>Không sợ khá bí</small></span></div>' + dots(560, 810, 18, 96) +
       '<div class="dv-n">' + pad(i) + '</div><div class="dv-t">' + esc(s[1]) + '</div>' +
       '<ol class="dv-l">' + secParts(s[0]).map((p) => '<li>' + esc(p.dataset.title) + '</li>').join('') + '</ol>';
   }

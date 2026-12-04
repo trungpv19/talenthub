@@ -9,6 +9,7 @@
 .hub-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 .hub-hero h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -.025em; line-height: 1.15; }
 .hub-h1-answer { color: var(--accent-text); }
+.hub-logo { display: block; height: 58px; width: auto; margin-bottom: 18px; }
 .hub-hero .lead { font-size: 16px; color: var(--fg-2); margin-top: 14px; max-width: 58ch; line-height: 1.6; }
 .hub-flow { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 4px; }
 .hub-flow-step { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 8px; border-radius: var(--r); cursor: pointer; border: 0; background: none; text-align: left; font: inherit; color: inherit; width: 100%; }

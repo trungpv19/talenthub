@@ -2,17 +2,17 @@
 <html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luồng nghiệp vụ TalentHub</title>
+<title>Luồng nghiệp vụ TopCV Flex</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-/* VOICE work: product flow reference for the TalentHub team, styled as one more screen of the prototype
+/* VOICE work: product flow reference for the TopCV Flex team, styled as one more screen of the prototype
    IDEA a sequence diagram that plays itself: each step is a hand-off arrow between roles
    PICTURE role lifelines (only the roles in this scenario), arrows on the left, step text in its own column
    COLOUR the prototype's tokens: white-first, slate canvas #F8FAFC, TopCV green #00B14F; role colours green NTD,
-     slate TalentHub, blue Ứng viên, amber VHDV (same blue/amber as the prototype's verification tiers),
+     slate TopCV Flex, blue Ứng viên, amber VHDV (same blue/amber as the prototype's verification tiers),
      violet for the external payment partner
    TYPE Inter 400/500/600, the prototype's face and weights
    LAYOUT prototype top navbar, page header with controls, scenario chips, diagram card + sticky side cards */
@@ -25,7 +25,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
 .topnav-in{min-height:60px;display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;flex:none;color:var(--fg);font-weight:600;font-size:15px;letter-spacing:-.02em}
-.logo{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.brand-logo{display:block;height:28px;width:auto}
 .brand .app{font-weight:500;color:var(--fg-3);padding-left:10px;border-left:1px solid var(--line)}
 .nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:safe center;overflow-x:auto;scrollbar-width:none}
 .nav-link{flex:none;display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:var(--r);color:var(--fg-2);font-size:14px;font-weight:500;white-space:nowrap}
@@ -104,9 +104,9 @@ h1{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.25;margin
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
-<nav class="topnav" aria-label="TalentHub">
+<nav class="topnav" aria-label="TopCV Flex">
   <div class="wrap topnav-in">
-    <a class="brand" href="index.html"><span class="logo">TH</span>TalentHub<span class="app">Luồng nghiệp vụ</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/brand/topcv-flex-logo.png" alt="TopCV Flex" width="144" height="28"><span class="app">Luồng nghiệp vụ</span></a>
     <div class="nav-links">
       <a class="nav-link" href="home.html">Trang chủ</a>
       <a class="nav-link" href="employer.html">Nhà tuyển dụng</a>
@@ -122,7 +122,7 @@ h1{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.25;margin
   <div class="page-h">
     <div class="grow">
       <div class="eyebrow">Tài liệu sản phẩm</div>
-      <h1>Luồng nghiệp vụ TalentHub</h1>
+      <h1>Luồng nghiệp vụ TopCV Flex</h1>
       <p class="sub">Mỗi tình huống chạy lần lượt từng bước giữa các vai trò: ai làm gì, hệ thống xử lý ra sao, và chuyện gì xảy ra nếu khác đi.</p>
     </div>
     <div class="ctl">
@@ -145,14 +145,14 @@ h1{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.25;margin
       <section class="card cap"><div class="card-h"><h2>Bước đang xem</h2></div><div class="card-b" id="cap" aria-live="polite"></div></section>
     </aside>
   </div>
-  <p class="note">Luồng dựng theo bản mẫu TalentHub ngày 30/11/2026, phần thanh toán theo mô hình thu phí, phần kiểm duyệt theo tài liệu giải pháp rủi ro. Phím ← → để chuyển bước, Space để dừng hoặc phát.</p>
+  <p class="note">Luồng dựng theo bản mẫu TopCV Flex ngày 30/11/2026, phần thanh toán theo mô hình thu phí, phần kiểm duyệt theo tài liệu giải pháp rủi ro. Phím ← → để chuyển bước, Space để dừng hoặc phát.</p>
 </main>
 
 <script>
 {
 const ROLES = {
   ntd: { n: 'Nhà tuyển dụng', k: 'NTD', s: 'Đăng tin, tìm và mời ứng viên' },
-  th: { n: 'TalentHub', k: 'TalentHub', s: 'Lưu, xếp hạng, ghi nhận đơn' },
+  th: { n: 'TopCV Flex', k: 'TopCV Flex', s: 'Lưu, xếp hạng, ghi nhận đơn' },
   uv: { n: 'Ứng viên', k: 'Ứng viên', s: 'Hồ sơ, tìm việc, xác thực' },
   ad: { n: 'Vận hành dịch vụ', k: 'VHDV', s: 'Xác minh hồ sơ, kiểm duyệt tin' },
   pay: { n: 'Đối tác thanh toán', k: 'Thanh toán', s: 'Cổng thanh toán có giấy phép' }
@@ -167,7 +167,7 @@ const SC = [
     ['ntd', 'Thêm yêu cầu ứng viên', 'Chọn sẵn hoặc tự gõ, ví dụ "Làm được ca tối", "Có xe máy". Mỗi yêu cầu là một thẻ, bấm × để bỏ.', '', 'employer.html#e-post'],
     ['ntd', 'Chọn đẩy tin nổi bật', 'Trả phí để tin lên mục "Tin đăng nổi bật". Chỉ NTD thấy trạng thái này, ứng viên không thấy nhãn trả phí.', 'Không đẩy tin: tin vẫn hiện trong Tìm việc, xếp theo mới nhất.', 'employer.html#e-post'],
     ['th', 'Kiểm duyệt rồi đăng lên Tìm việc', 'Tin qua quét tự động và kiểm duyệt trước khi hiện. Tin đã đẩy xuất hiện thêm ở Trang chủ và khối "Tin đăng nổi bật".', 'Tin có dấu hiệu lừa đảo: chuyển VHDV duyệt kỹ, xem tình huống "Kiểm duyệt tin đăng".', 'home.html'],
-    ['uv', 'Ứng viên mở tin và ứng tuyển', 'Ứng tuyển bằng hồ sơ TalentHub, không cần gửi file CV.', '', 'candidate.html#c-jobs'],
+    ['uv', 'Ứng viên mở tin và ứng tuyển', 'Ứng tuyển bằng hồ sơ TopCV Flex, không cần gửi file CV.', '', 'candidate.html#c-jobs'],
     ['ntd', 'NTD nhận hồ sơ kèm điểm uy tín', 'Điểm uy tín là trung bình của đánh giá NTD, mức xác thực và tỉ lệ hoàn thành đơn.', '', '']
   ] },
   { id: 'tim-ung-vien', by: 'ntd', name: 'Tìm ứng viên', goal: 'NTD tìm người làm marketing và chỉ thấy thông tin cá nhân khi ứng viên đồng ý.', steps: [
@@ -180,7 +180,7 @@ const SC = [
     ['th', 'Mở họ tên và liên hệ cho NTD', 'Thông tin cá nhân chỉ hiện sau khi ứng viên đồng ý.', '', '']
   ] },
   { id: 'chot-don', by: 'ntd', name: 'Chốt đơn và đánh giá', goal: 'Hai bên làm việc xong và kết quả quay về điểm uy tín của ứng viên.', steps: [
-    ['ntd', 'Thoả thuận công việc với ứng viên', 'TalentHub chỉ là cầu nối: không chấm công, không giữ tiền.', '', ''],
+    ['ntd', 'Thoả thuận công việc với ứng viên', 'TopCV Flex chỉ là cầu nối: không chấm công, không giữ tiền.', '', ''],
     ['uv', 'Ứng viên xác nhận chốt đơn', 'Đơn được theo dõi để tính tỉ lệ hoàn thành.', '', ''],
     ['th', 'Ghi nhận đơn, báo "vừa chốt đơn"', 'Thanh cuối trang hiện tên đã che, ví dụ "Kiều A. T. vừa chốt đơn chạy quảng cáo Meta 1 tháng".', '', 'employer.html#e-search'],
     ['ntd', 'Xong việc, NTD chấm sao', 'Đánh giá trên thang 5 sao.', '', ''],
@@ -222,7 +222,7 @@ const SC = [
     ['ad', 'VHDV xem xét báo cáo', 'Báo cáo của ứng viên chưa đủ để kết luận lừa đảo: kiểm tra xem đúng sự thật hay chỉ là ý kiến cá nhân.', 'Báo cáo không có cơ sở: tin giữ nguyên.', ''],
     ['ad', 'Gỡ tin, khoá tài khoản NTD', 'Áp dụng khi xác nhận lừa đảo. Sự vụ nghiêm trọng được cảnh báo công khai trên nền tảng.', '', ''],
     ['th', 'Cập nhật bộ lọc quét tin', 'Thêm từ khoá và dấu hiệu mới vào hệ thống quét. Bộ lọc cập nhật hằng tuần.', '', ''],
-    ['uv', 'Hỗ trợ ứng viên bị ảnh hưởng', 'TalentHub hỗ trợ ứng viên khi cần làm việc với cơ quan chức năng.', '', '']
+    ['uv', 'Hỗ trợ ứng viên bị ảnh hưởng', 'TopCV Flex hỗ trợ ứng viên khi cần làm việc với cơ quan chức năng.', '', '']
   ] },
   { id: 'kiem-duyet-tin', by: 'ad', name: 'Kiểm duyệt tin đăng', goal: 'Máy lọc trước, người duyệt sau: chặn tin lừa đảo trước khi ứng viên nhìn thấy.', steps: [
     ['ntd', 'Xác minh tài khoản nhà tuyển dụng', 'NTD mới nộp giấy tờ theo nhóm: doanh nghiệp (MST, GPKD, website, người đại diện), hộ kinh doanh, cá nhân, doanh nghiệp nước ngoài. NTD thân thiết đã xác thực bỏ qua bước này.', 'Không đủ giấy tờ: không được đăng tin.', ''],
@@ -244,9 +244,9 @@ const SC = [
     ['ntd', 'Chọn ứng viên muốn liên hệ', 'Từ hồ sơ ứng tuyển vào tin hoặc từ kết quả Tìm ứng viên. Đăng tin không mất phí.', '', 'employer.html#e-search'],
     ['th', 'Báo số điểm cần cho lượt kết nối', 'Mở chat hoặc gọi trong app lần đầu với một ứng viên cần dùng điểm.', 'Ví điểm còn đủ: trừ điểm và mở kết nối ngay, bỏ qua bước thanh toán.', ''],
     ['ntd', 'Chọn cách trả', 'Mua gói điểm trả trước để dùng nhiều lần, hoặc quét mã trả riêng cho lượt này. Đẩy tin nổi bật trả theo cùng cách.', '', ''],
-    ['pay', 'Đối tác thanh toán xử lý giao dịch', 'NTD quét mã QR hoặc chuyển khoản qua đối tác có giấy phép. TalentHub không lưu thông tin thẻ.', 'Thanh toán lỗi hoặc mã hết hạn: không cộng điểm, NTD thử lại hoặc đổi cách trả.', ''],
+    ['pay', 'Đối tác thanh toán xử lý giao dịch', 'NTD quét mã QR hoặc chuyển khoản qua đối tác có giấy phép. TopCV Flex không lưu thông tin thẻ.', 'Thanh toán lỗi hoặc mã hết hạn: không cộng điểm, NTD thử lại hoặc đổi cách trả.', ''],
     ['th', 'Nhận xác nhận, cộng rồi trừ điểm', 'Giao dịch và lượt dùng điểm ghi vào lịch sử của NTD.', '', ''],
-    ['uv', 'Ứng viên nhận tin nhắn trong app', 'Hai bên trao đổi bằng chat hoặc gọi ngay trong TalentHub.', '', '']
+    ['uv', 'Ứng viên nhận tin nhắn trong app', 'Hai bên trao đổi bằng chat hoặc gọi ngay trong TopCV Flex.', '', '']
   ] },
   { id: 'thanh-toan-uv', by: 'uv', grp: 'pay', name: 'Thanh toán Premium và đẩy top', goal: 'Ứng viên trả phí để mở chuyên trang cá nhân hoặc đẩy top hồ sơ 7 ngày. Giá là minh hoạ, chưa chốt.', steps: [
     ['uv', 'Bấm Nâng cấp Premium hoặc Đẩy top', 'Trên màn Tạo hồ sơ, bảng So sánh gói cho thấy Free và Premium khác nhau thế nào.', '', 'candidate.html#c-profile'],

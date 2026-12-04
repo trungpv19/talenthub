@@ -1,6 +1,6 @@
 /* UV – Xem trước chuyên trang (c-landing): the Premium personal landing page as an employer would see it at
    talenthub.vn/<slug>. Opened from the "Xem trước" buttons on c-profile. Before upgrading, a banner says it is
-   only a preview. Contact goes through TalentHub (no phone/email on the page). */
+   only a preview. Contact goes through TopCV Flex (no phone/email on the page). */
 (function () {
   const TH = window.TH, I = TH.icon, esc = TH.esc;
   const ME = Object.assign({}, TH.data.me, {
@@ -25,7 +25,7 @@
     portal: 'candidate',
     navParent: 'c-profile',
     title: 'Xem trước chuyên trang',
-    desc: 'Chuyên trang cá nhân (Premium) như NTD nhìn thấy: giới thiệu, dự án tiêu biểu, đánh giá, kỹ năng, liên hệ qua TalentHub.',
+    desc: 'Chuyên trang cá nhân (Premium) như NTD nhìn thấy: giới thiệu, dự án tiêu biểu, đánh giá, kỹ năng, liên hệ qua TopCV Flex.',
     render: function () {
       const live = !!TH.candPremium, trust = TH.trustScore(ME);
       return '<div class="lp-bar' + (live ? ' is-live' : '') + '"><span>' + I(live ? 'globe' : 'eye', 16) + (live ? 'Chuyên trang đang hoạt động' : 'Bản xem trước. Chuyên trang chỉ hiển thị công khai khi bạn dùng gói Premium.') + '</span>' +
@@ -35,7 +35,7 @@
         '<article class="lp">' +
           '<header class="lp-hero"><div class="lp-cover"></div><div class="lp-hero-in">' + TH.trustRing(ME, 'xl') +
             '<div class="lp-id"><h1>' + ME.name + '</h1><p class="lp-role">' + ME.role + ' · ' + ME.city + ' · ' + ME.years + ' năm kinh nghiệm</p><p class="lp-pitch">' + ME.pitch + '</p></div>' +
-            '<div class="lp-cta"><button class="btn btn-primary btn-lg" data-toast="NTD gửi lời mời qua TalentHub, bạn nhận thông báo ngay">Mời làm việc qua TalentHub</button><button class="btn btn-lg" data-toast="Đã lưu ứng viên">Lưu hồ sơ</button></div>' +
+            '<div class="lp-cta"><button class="btn btn-primary btn-lg" data-toast="NTD gửi lời mời qua TopCV Flex, bạn nhận thông báo ngay">Mời làm việc qua TopCV Flex</button><button class="btn btn-lg" data-toast="Đã lưu ứng viên">Lưu hồ sơ</button></div>' +
           '</div>' +
           '<div class="lp-stats">' + stat(trust, 'điểm uy tín') + stat(ME.rate.toFixed(1).replace('.', ',') + '/5', ME.ratings + ' đánh giá từ NTD') + stat(ME.done + '%', 'hoàn thành đơn') + stat(ME.orders, 'đơn đã chốt') + '</div></header>' +
 
@@ -54,8 +54,8 @@
               }).join('') + '</ol>' +
               '<div class="lp-verify">' + I('shield-check', 18) + '<div><b>Đã xác thực ' + ME.verify + '%</b><div class="small soft">' + TH.verifyLabel(ME.verify) + '</div></div></div></section>' +
 
-            '<section class="lp-sec lp-wide lp-contact"><div><h2>Liên hệ qua TalentHub</h2><p class="soft">Số điện thoại và email được ẩn. Gửi lời mời, Thu sẽ phản hồi trong ứng dụng.</p></div>' +
-              '<button class="btn btn-primary btn-lg" data-toast="NTD gửi lời mời qua TalentHub, bạn nhận thông báo ngay">Gửi lời mời</button></section>' +
+            '<section class="lp-sec lp-wide lp-contact"><div><h2>Liên hệ qua TopCV Flex</h2><p class="soft">Số điện thoại và email được ẩn. Gửi lời mời, Thu sẽ phản hồi trong ứng dụng.</p></div>' +
+              '<button class="btn btn-primary btn-lg" data-toast="NTD gửi lời mời qua TopCV Flex, bạn nhận thông báo ngay">Gửi lời mời</button></section>' +
           '</div></article>';
     }
   });

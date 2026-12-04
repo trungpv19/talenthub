@@ -49,7 +49,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .topnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topnav-in { max-width: 1280px; margin: 0 auto; min-height: var(--proto-h); display: flex; align-items: center; gap: 24px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
 .brand { display: flex; align-items: center; gap: 10px; flex: none; color: var(--fg); font-weight: 600; font-size: 15px; letter-spacing: -.02em; }
-.logo { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-size: 12px; font-weight: 600; letter-spacing: -.02em; flex: none; }
+.brand-logo { display: block; height: 28px; width: auto; }
 .brand .app { font-weight: 500; color: var(--fg-3); padding-left: 10px; border-left: 1px solid var(--line); }
 .nav-links { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; justify-content: safe center; overflow-x: auto; scrollbar-width: none; }
 .nav-link { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r); border: 0; background: transparent; color: var(--fg-2); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease); }

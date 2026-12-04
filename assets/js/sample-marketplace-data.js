@@ -1,7 +1,7 @@
 /* Marketplace sample data (fictional) for the employer + candidate pages.
    candidates: shown to employers with personal data hidden (masked name, no phone/email/CV file).
      rate: average employer rating /5 · ratings: how many · verify: % of identity/experience/reference checks passed
-     done: % of orders completed · orders: orders closed on TalentHub · boosted: candidate paid to be pushed to the top (never labelled to others; only the candidate sees it on their own profile).
+     done: % of orders completed · orders: orders closed on TopCV Flex · boosted: candidate paid to be pushed to the top (never labelled to others; only the candidate sees it on their own profile).
    Trust score (điểm uy tín) = average of rate/5·100, verify and done — see TH.trustScore in talent-card-components.js.
    searchHistory: seed of this employer's recent searches; the most frequent field/city/level is the trend the list leans to.
    closedOrders: footer ticker "ứng viên vừa chốt đơn" (names already masked). */
