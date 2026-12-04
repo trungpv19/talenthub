@@ -27,8 +27,8 @@
   function hero() {
     return '<section class="ph-hero"><div class="ph-hero-in">' +
       '<span class="ph-hero-badge">' + I('shield-check', 14) + 'Nền tảng nhân sự linh hoạt &amp; chuyên gia xác minh</span>' +
-      '<h1>Cần ai, cần bao lâu? Kết nối nhân sự linh hoạt cho mọi quy mô.</h1>' +
-      '<p>Thuê chuyên gia theo dự án, nhân sự bán thời gian hoặc thời vụ từ đội ngũ đã qua thẩm định 4 lớp.</p>' +
+      '<h1>Cần ai, cần bao lâu?<br><span class="ph-h1-a">TopCV Flex kết nối đúng người.</span></h1>' +
+      '<p>Thuê và nhận việc ngắn hạn theo giờ, theo ngày hoặc theo dự án.</p>' +
       '<form class="ph-search" data-home-search>' + I('search', 18) +
         '<input type="search" name="q" aria-label="Tìm việc hoặc chuyên gia" placeholder="Tìm vị trí, kỹ năng (VD: React, CSKH ca tối, CFO)...">' +
         '<select name="mode" aria-label="Bạn muốn tìm"><option value="jobs">Tìm việc làm</option><option value="people">Tìm chuyên gia</option></select>' +

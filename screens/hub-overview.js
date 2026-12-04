@@ -65,7 +65,7 @@
       return '<section class="hub-hero"><div>' +
           '<img class="hub-logo" src="assets/img/brand/topcv-flex-logo-with-tagline.png" alt="TopCV Flex: Tiếp lợi thế, Nối thành công" width="235" height="58">' +
           '<div class="eyebrow">' + I('layers', 14) + 'Bản mẫu v0.1 · ' + total + ' màn hình</div>' +
-          '<h1>Cần ai, cần bao lâu?<br><span class="hub-h1-answer">TopCV Flex kết nối nhân sự linh hoạt cho mọi quy mô.</span></h1>' +
+          '<h1>Cần ai, cần bao lâu?<br><span class="hub-h1-answer">TopCV Flex kết nối đúng người.</span></h1>' +
           '<p class="lead"><b>Thuê bán thời gian, thời vụ, theo dự án hoặc theo sản phẩm.</b> NTD đăng tin và tìm ứng viên xếp theo điểm uy tín; ứng viên tạo hồ sơ miễn phí, nâng cấp Premium khi cần. Bản mẫu dùng để kiểm chứng ai trả tiền cho tin nổi bật, đẩy top và chuyên trang.</p>' +
           '<div class="row wrap" style="margin-top:22px"><a class="btn btn-lg" target="_blank" rel="noopener" href="' + TH.href('p-home') + '">Trang chủ</a><a class="btn btn-primary btn-lg" target="_blank" rel="noopener" href="' + TH.href('e-post') + '">Trang Nhà tuyển dụng ' + I('arrow-right', 16) + '</a><a class="btn btn-lg" target="_blank" rel="noopener" href="' + TH.href('c-profile') + '">Trang Ứng viên</a><a class="btn btn-lg" target="_blank" rel="noopener" href="' + TH.href('a-queue') + '">Trang VHDV</a><a class="btn btn-lg" target="_blank" rel="noopener" href="' + flowsHref + '">Luồng nghiệp vụ</a><a class="btn btn-lg" target="_blank" rel="noopener" href="' + deckHref + '">Trình bày dự án</a></div>' +
         '</div>' +

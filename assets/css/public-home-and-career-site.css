@@ -16,6 +16,7 @@ a.text-btn { text-decoration: none; font-weight: 600; }
 .ph-hero-in { max-width: 768px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
 .ph-hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--surface); color: var(--accent-text); font-size: 12px; font-weight: 600; }
 .ph-hero h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.18; letter-spacing: -.01em; color: #fff; }
+.ph-hero h1 .ph-h1-a { color: #B2EEB6; }
 .ph-hero p { font-size: 16px; line-height: 24px; color: #fff; max-width: 640px; }
 .ph-search { width: 100%; display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--surface); color: var(--fg-3); }
 .ph-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--fg); }
