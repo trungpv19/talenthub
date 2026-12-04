@@ -40,8 +40,8 @@
             /* Same kinds and "thời gian làm việc" meaning as the job card (TH.data.kindTime); the time field relabels per kind. */
             '<div class="field"><span class="label">Loại công việc *</span>' + pick(D.jobKinds, k0, 'mk-kinds') + '</div>' +
             '<div class="grid g-3" style="--gap:16px">' +
-              '<label class="field"><span class="label" data-time-label>' + D.kindTime[k0][0] + '</span><input class="input" data-time value="' + D.kindTime[k0][1] + '"></label>' +
-              field('Thời hạn', '<input class="input" value="Đến 15/02/2027" placeholder="VD: 3 tháng, 4 tuần...">') +
+              '<label class="field"><span class="label" data-time-label>' + D.kindTime[k0][0] + ' *</span><input class="input" data-time value="' + D.kindTime[k0][1] + '"></label>' +
+              field('Thời hạn *', '<input class="input" value="Đến 15/02/2027" placeholder="VD: 3 tháng, 4 tuần...">') +
               field('Mức lương *', '<input class="input" value="30.000–35.000 ₫/giờ" placeholder="VD: 35.000 ₫/giờ">') + '</div>' +
             field('Mô tả công việc *', '<textarea class="textarea" rows="3">Trả lời khách hàng qua hotline và chat cho chuỗi 120 cửa hàng mùa cao điểm Tết. Hỗ trợ tra cứu đơn hàng, đổi trả và ghi nhận phản hồi trên hệ thống.</textarea>') +
             '<div class="mk-reqbox"><div class="row wrap" style="justify-content:space-between;--gap:8px"><span class="label">Yêu cầu ứng viên</span><span class="small soft">Bổ sung, có thể bỏ bất kỳ lúc nào</span></div>' +
@@ -85,7 +85,7 @@
         const b = e.target.closest('button');
         if (!b) return;
         const t = D.kindTime[b.dataset.v];
-        form.querySelector('[data-time-label]').textContent = t[0];
+        form.querySelector('[data-time-label]').textContent = t[0] + ' *';
         form.querySelector('[data-time]').value = t[1];
       });
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add(input.value); input.value = ''; } });
