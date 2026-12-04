@@ -291,6 +291,8 @@ body.note-pick main *:hover{outline:2px dashed var(--accent-text);outline-offset
 .team-n{font-size:20px;font-weight:700;letter-spacing:.03em;color:var(--fg);line-height:1.2}.team-n small{font-size:15px;color:var(--fg-2)}
 .dv-team{padding-left:10px;border-left:1px solid rgba(255,255,255,.25);font-weight:700;letter-spacing:.03em;color:#fff;line-height:1.15}.dv-team small{font-size:.8em;color:var(--fg-2)}
 body:not(.present) .hero+.ph-h .eyebrow{display:none}
+/* Team slide has no title of its own (the name card below says it); on the page the empty title row collapses */
+body:not(.present) [data-id="nhom"] .ph-h{display:none}
 @media(max-width:640px){.hero{min-height:200px;padding:52px 20px 20px}.hero-b{left:20px}.hero-n{font-size:64px}.hero-t{font-size:21px}.hero svg{opacity:.35}}
 
 /* Section 08 pilot: numbered checks + side column (hypothesis, 14-day timeline, budget), role swimlane, metric rows.
@@ -435,7 +437,7 @@ body.present.idle{cursor:none}
     <!-- 01 Thông tin nhóm -->
     <article class="part" data-sec="nhom" data-id="nhom" data-title="Thông tin nhóm">
       <div class="ph-h"><div>
-        <h1 class="team">BÁ KHÍ<small>Không sợ khá bí</small></h1>
+        <div class="eyebrow"></div>
       </div></div>
       <div class="stack">
         <div class="card"><div class="card-b" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
