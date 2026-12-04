@@ -25,10 +25,6 @@ a.text-btn { text-decoration: none; font-weight: 600; }
 .ph-popular { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; }
 .ph-popular a { padding: 4px 12px; border-radius: 999px; background: var(--surface); color: var(--accent-text); }
 .ph-popular a:hover { background: var(--accent-strong); }
-.ph-proof { width: 100%; max-width: 672px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 8px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .22); }
-.ph-proof div { display: flex; flex-direction: column; align-items: center; }
-.ph-proof b { font-family: var(--display); font-size: 22px; line-height: 30px; font-variant-numeric: tabular-nums; }
-.ph-proof span { font-size: 13px; }
 
 /* Role cards: employer on the tonal surface, candidate on white */
 .ph-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -115,7 +111,6 @@ a.text-btn { text-decoration: none; font-weight: 600; }
   .ph-search { flex-wrap: wrap; border-radius: 20px; padding: 12px; }
   .ph-search input { flex-basis: calc(100% - 30px); }
   .ph-search select, .ph-search .btn { flex: 1; }
-  .ph-proof { gap: 8px; } .ph-proof b { font-size: 18px; } .ph-proof span { font-size: 12px; }
   .ph-role { padding: 20px; }
   .ph-role-a > .btn { flex: 1 1 auto; }
   .ph-foot-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }

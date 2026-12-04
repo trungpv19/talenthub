@@ -12,7 +12,6 @@
   const LOGIN_NTD = 'Đăng nhập tài khoản nhà tuyển dụng để xem hồ sơ đầy đủ';
   const VIEW = '<button class="btn btn-sm" data-toast="' + LOGIN_NTD + '">Xem hồ sơ</button>';
   const POPULAR = ['Theo dự án', 'Bán thời gian', 'Chuyên gia C-level', 'Thời vụ Tết'];
-  const PROOF = [['1.240+', 'Chuyên gia đã xác minh'], ['48 giờ', 'Nhận hồ sơ phù hợp'], ['98,2%', 'Hoàn thành đúng cam kết']];
 
   function head(title, sub, aside) {
     return '<div class="ph-section-h"><div><h2>' + title + '</h2><p>' + sub + '</p></div>' + (aside || '') + '</div>';
@@ -34,7 +33,6 @@
         '<select name="mode" aria-label="Bạn muốn tìm"><option value="jobs">Tìm việc làm</option><option value="people">Tìm chuyên gia</option></select>' +
         '<button class="btn btn-primary">Tìm kiếm</button></form>' +
       '<div class="ph-popular"><span>Phổ biến:</span>' + POPULAR.map(function (p) { return '<a ' + page('candidate', 'c-jobs') + '>' + p + '</a>'; }).join('') + '</div>' +
-      '<div class="ph-proof">' + PROOF.map(function (p) { return '<div><b>' + p[0] + '</b><span>' + p[1] + '</span></div>'; }).join('') + '</div>' +
     '</div></section>';
   }
 
