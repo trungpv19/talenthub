@@ -4,7 +4,9 @@
      done: % of orders completed · orders: orders closed on TopCV Flex · boosted: candidate paid to be pushed to the top (never labelled to others; only the candidate sees it on their own profile).
    Trust score (điểm uy tín) = average of rate/5·100, verify and done — see TH.trustScore in talent-card-components.js.
    searchHistory: seed of this employer's recent searches; the most frequent field/city/level is the trend the list leans to.
-   closedOrders: footer ticker "ứng viên vừa chốt đơn" (names already masked). */
+   closedOrders: footer ticker "ứng viên vừa chốt đơn" (names already masked).
+   bio / active (2-line intro and green "đang hoạt động" dot on the card): taken from TH.data.profiles (home data) when the
+   person is there, otherwise written from their role, years and skills below. */
 (function () {
   const TH = (window.TH = window.TH || {});
   TH.data = TH.data || {};
@@ -104,7 +106,16 @@
   ];
 
   /* Signed-in candidate (candidate page): used by c-profile and c-landing. */
-  TH.data.me = { name: 'Lê Thị Thu', role: 'Marketing Executive', field: 'Marketing', city: 'Hà Nội', level: 'Junior', years: 3, rate: 4.8, ratings: 12, verify: 67, done: 100, orders: 12 };
+  /* Intro + active flag for every marketplace candidate (same text as the home page for people listed there). */
+  const AVAIL = ['Nhận việc theo dự án, làm từ xa được.', 'Sẵn sàng nhận việc thời vụ 1–3 tháng.', 'Nhận ca tối và cuối tuần.', 'Ưu tiên hợp đồng theo mốc bàn giao.', 'Có thể bắt đầu ngay trong tuần.'];
+  function joinVi(list) { return list.length > 1 ? list.slice(0, -1).join(', ') + ' và ' + list[list.length - 1] : list[0]; }
+  TH.data.marketCandidates.forEach(function (c, i) {
+    const known = (TH.data.profiles || {})[c.name];
+    c.bio = known ? known[0] : c.years + ' năm làm ' + (/[^\x00-\x7F]/.test(c.role.split(' ')[0]) ? c.role.charAt(0).toLowerCase() + c.role.slice(1) : c.role) + '. Thành thạo ' + joinVi(c.skills) + '. ' + AVAIL[i % AVAIL.length];
+    c.active = known ? !!known[1] : (i * 7) % 10 < 6;
+  });
+
+  TH.data.me = { name: 'Lê Thị Thu', role: 'Marketing Executive', field: 'Marketing', city: 'Hà Nội', level: 'Junior', years: 3, rate: 4.8, ratings: 12, verify: 67, done: 100, orders: 12, active: true };
 
   TH.data.requirementIdeas = ['Có kinh nghiệm bán lẻ', 'Làm được ca tối', 'Có xe máy', 'Bắt đầu trước 15/12', 'Tiếng Anh giao tiếp', 'Đã xác thực danh tính'];
 

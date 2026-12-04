@@ -1,6 +1,5 @@
 /* UV – Tìm việc (c-jobs): search bar with a location select (same list as the employer's e-search),
-   filters on the left (field group, form,
-   salary, level) beside the job list, paid featured jobs below. Deep link c-jobs/<jobId> opens that job (used by the public home).
+   filters on the left (field group, kind of work, salary, level of the person; same labels as the job card) beside the job list, paid featured jobs below. Deep link c-jobs/<jobId> opens that job (used by the public home).
    Searches are saved in the browser (TH.searchStore 'jobs'); the search box suggests recent searches, fields, companies and titles. */
 (function () {
   const TH = window.TH, I = TH.icon, esc = TH.esc;
@@ -11,7 +10,6 @@
   /* Location names shared with e-search (TH.data.cities) → job city codes in sample-job-board-data.js */
   const CITY_CODE = { 'Hà Nội': 'hn', 'TP.HCM': 'hcm', 'Đà Nẵng': 'dn', 'Làm từ xa': 'remote' };
   const SAL = [['', 'Tất cả'], ['lt10', 'Dưới 10 triệu'], ['10-20', '10–20 triệu'], ['gt20', 'Trên 20 triệu']];
-  const LEVELS = ['Mới đi làm', 'Junior', 'Middle', 'Senior', 'Trưởng nhóm'];
 
   function count(key, v) { return jobs().filter(function (j) { return j[key] === v; }).length; }
   function checks(name, key, values, label) {
@@ -25,9 +23,9 @@
     const fields = jobs().map(function (j) { return j.dept; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
     return '<form class="card mk-filters" data-filters><div class="mk-filters-h"><h2>Lọc</h2><div class="row" style="--gap:12px"><button type="reset" class="text-btn small">Đặt lại</button><button type="button" class="btn btn-sm mk-filter-close" data-filter-toggle>Xong</button></div></div>' +
       group('Nhóm ngành nghề', checks('dept', 'dept', fields), true) +
-      group('Hình thức', checks('form', 'form', ['Ngắn hạn', 'Theo giờ']), true) +
+      group('Loại công việc', checks('kind', 'kind', TH.data.jobKinds), true) +
       group('Mức lương', SAL.map(function (s, i) { return '<label class="check mk-check"><input type="radio" name="sal" value="' + s[0] + '"' + (i ? '' : ' checked') + '><span>' + s[1] + '</span></label>'; }).join('')) +
-      group('Cấp bậc', checks('level', 'level', LEVELS)) + '</form>';
+      group('Trình độ', checks('tier', 'tier', TH.data.jobTiers)) + '</form>';
   }
 
   /* Fields and companies (with job counts), then job titles, containing the typed text. Empty → busiest fields. */
@@ -51,7 +49,7 @@
     desc: 'Tìm kiếm, bộ lọc bên trái theo nhóm ngành nghề, danh sách tin và tin nổi bật của NTD trả phí.',
     render: function () {
       store = store || TH.searchStore('jobs', []);
-      return TH.pageHead({ eyebrow: 'Việc làm ngắn hạn', title: 'Tìm việc', sub: 'Thời vụ, theo giờ, theo dự án. Ứng tuyển bằng hồ sơ TopCV Flex của bạn.' }) +
+      return TH.pageHead({ eyebrow: 'Việc làm ngắn hạn', title: 'Tìm việc', sub: 'Bán thời gian, thời vụ, theo dự án hoặc theo sản phẩm. Ứng tuyển bằng hồ sơ TopCV Flex của bạn.' }) +
         '<form class="card mk-searchbar" data-q><div class="input-group grow">' + I('search', 16) + '<input name="q" placeholder="Vị trí, kỹ năng, công ty…" autocomplete="off"></div>' +
           '<select class="select" name="city" aria-label="Địa điểm"><option value="">Mọi địa điểm</option>' + TH.data.cities.map(function (c) {
             return '<option value="' + CITY_CODE[c] + '">' + c + ' (' + count('city', CITY_CODE[c]) + ')</option>'; }).join('') + '</select>' +
@@ -70,7 +68,7 @@
         const pick = function (k) { return f.getAll(k); };
         const rows = jobs().filter(function (j) {
           return (!q || norm(j.title + ' ' + j.company + ' ' + j.dept).indexOf(q) !== -1) &&
-            (!city || j.city === city) && ['dept', 'form', 'level'].every(function (k) { const v = pick(k); return !v.length || v.indexOf(j[k]) !== -1; }) && salaryOk(j, f.get('sal'));
+            (!city || j.city === city) && ['dept', 'kind', 'tier'].every(function (k) { const v = pick(k); return !v.length || v.indexOf(j[k]) !== -1; }) && salaryOk(j, f.get('sal'));
         }).sort(function (a, b) { return sort.value === 'pay' ? b.max - a.max : a.days - b.days; });
         root.querySelector('[data-count]').innerHTML = '<b>' + rows.length + '</b> việc phù hợp';
         list.innerHTML = rows.length ? '<div class="tc-board" style="--cols:2">' + rows.map(function (j) { return TH.jobCard(j); }).join('') + '</div>' :

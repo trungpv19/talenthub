@@ -33,8 +33,8 @@
           (live ? '<button class="btn btn-sm" data-toast="Đã sao chép đường dẫn chuyên trang">Sao chép link</button>' : '<button class="btn btn-sm btn-primary" data-go="c-profile">Nâng cấp ở màn Tạo hồ sơ</button>') + '</div>' +
 
         '<article class="lp">' +
-          '<header class="lp-hero"><div class="lp-cover"></div><div class="lp-hero-in">' + TH.trustRing(ME, 'xl') +
-            '<div class="lp-id"><h1>' + ME.name + '</h1><p class="lp-role">' + ME.role + ' · ' + ME.city + ' · ' + ME.years + ' năm kinh nghiệm</p><p class="lp-pitch">' + ME.pitch + '</p></div>' +
+          '<header class="lp-hero"><div class="lp-cover"></div><div class="lp-hero-in">' + TH.trustRing(ME, 'xl', { verifiedTag: true }) +
+            '<div class="lp-id"><h1>' + ME.name + TH.onlineDot(ME) + '</h1><p class="lp-role">' + ME.role + ' · ' + ME.city + ' · ' + ME.years + ' năm kinh nghiệm</p><p class="lp-pitch">' + ME.pitch + '</p></div>' +
             '<div class="lp-cta"><button class="btn btn-primary btn-lg" data-toast="NTD gửi lời mời qua TopCV Flex, bạn nhận thông báo ngay">Mời làm việc qua TopCV Flex</button><button class="btn btn-lg" data-toast="Đã lưu ứng viên">Lưu hồ sơ</button></div>' +
           '</div>' +
           '<div class="lp-stats">' + stat(trust, 'điểm uy tín') + stat(ME.rate.toFixed(1).replace('.', ',') + '/5', ME.ratings + ' đánh giá từ NTD') + stat(ME.done + '%', 'hoàn thành đơn') + stat(ME.orders, 'đơn đã chốt') + '</div></header>' +

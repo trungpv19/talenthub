@@ -26,11 +26,14 @@
               '<div class="grid g-2" style="--gap:14px">' +
                 field('Nhóm ngành', '<select class="select">' + opts(D.fields, 'CSKH') + '</select>') +
                 field('Địa điểm', '<select class="select">' + opts(D.cities, 'Hà Nội') + '</select>') +
-                field('Cấp bậc', '<select class="select">' + opts(D.levels, 'Junior') + '</select>') +
+                field('Trình độ', '<select class="select">' + opts(D.jobTiers, 'Chưa kinh nghiệm') + '</select>') +
                 field('Số lượng cần tuyển', '<input class="input" type="number" min="1" value="12">') +
               '</div>' +
-              '<div class="field"><span class="label">Hình thức</span><div class="seg"><button type="button" class="is-active">Thời vụ</button><button type="button">Theo giờ</button><button type="button">Theo dự án</button></div></div>' +
-              '<div class="grid g-2" style="--gap:14px">' +
+              /* Same kinds and "thời gian làm việc" meaning as the job card (TH.data.kindTime); the time field relabels per kind. */
+              '<div class="field"><span class="label">Loại công việc</span><div class="seg" data-kind>' + D.jobKinds.map(function (k, i) {
+                return '<button type="button" data-v="' + esc(k) + '"' + (i ? '' : ' class="is-active"') + '>' + k + '</button>'; }).join('') + '</div></div>' +
+              '<div class="grid g-3" style="--gap:14px">' +
+                '<label class="field"><span class="label" data-time-label>' + D.kindTime[D.jobKinds[0]][0] + '</span><input class="input" data-time value="' + D.kindTime[D.jobKinds[0]][1] + '"></label>' +
                 field('Thời hạn', '<input class="input" value="15/12/2026 – 15/02/2027">') +
                 field('Mức lương', '<input class="input" value="30.000–35.000 ₫/giờ">') +
               '</div>' +
@@ -75,6 +78,13 @@
         if (e.target.closest('[data-post-submit]')) {
           TH.toast(form.querySelector('[data-feature]').checked ? 'Đã đăng tin và đẩy lên Tin đăng nổi bật' : 'Đã đăng tin');
         }
+      });
+      form.querySelector('[data-kind]').addEventListener('click', function (e) {
+        const b = e.target.closest('button');
+        if (!b) return;
+        const t = D.kindTime[b.dataset.v];
+        form.querySelector('[data-time-label]').textContent = t[0];
+        form.querySelector('[data-time]').value = t[1];
       });
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add(input.value); input.value = ''; } });
     }

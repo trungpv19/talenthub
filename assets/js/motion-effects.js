@@ -6,7 +6,7 @@
   if (!app || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   /* What reveals on scroll. Sticky/fixed panels and modal content are left alone. */
-  const REVEAL = '.page-h, .ph-hero > *, .ph-section-h, .tc-group-h, .tc-legend, .tc-card, .card, .ph-entry, .mk-searchbar, .mk-list-h, .lp-bar, .lp-hero, .lp-sec, .hub-hero > *, .hub-section-h';
+  const REVEAL = '.page-h, .ph-hero > *, .ph-section-h, .tc-group-h, .tc-card, .card, .ph-entry, .mk-searchbar, .mk-list-h, .lp-bar, .lp-hero, .lp-sec, .hub-hero > *, .hub-section-h';
   const SKIP = '.mk-filters, .modal, .menu-pop, .mk-side .card, .mk-ticker';
   const COUNT = '.tc-ring-s b, .tc-job-stat b, .ph-co-stats b, .lp-stat b, .tc-more-c, .tc-foot b, .kpi, .stat .v';
   const NUM = /(\d{1,3}(?:\.\d{3})+|\d+)(,\d+)?/;

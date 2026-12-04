@@ -18,7 +18,9 @@
   TH.trustScore = function (c) { return Math.round((c.rate / 5 * 100 + c.verify + c.done) / 3); };
 
   /* size: 'sm' (56) | 'md' (96) | 'lg' (116, default) | 'xl' (168).
-     o.verifiedTag: show "Đã xác minh" under the avatar (only when verification is 100%) instead of the score pill. */
+     o.verifiedTag: cards shown to others put "Đã xác minh" under the avatar (only at 100% verification, nothing otherwise;
+     a shield badge on the small ring) instead of the score pill. The score stays in the ring's tooltip and in the sort.
+     Without it (the candidate's own "Điểm uy tín của bạn"), the score pill shows. */
   TH.trustRing = function (c, size, o) {
     const arcs = [c.rate / 5 * 100, c.verify, c.done].map(function (p, i) {
       const rot = 'rotate(' + (-90 + i * 120 + (GAP / C) * 180) + ' 50 50)';
@@ -26,10 +28,11 @@
         '<circle class="tc-ring-fill" cx="50" cy="50" r="' + R + '" style="stroke:' + SIG[i][1] + '" stroke-dasharray="' + (SEG * p / 100).toFixed(1) + ' ' + C.toFixed(1) + '" transform="' + rot + '"/>';
     }).join('');
     const s = TH.trustScore(c);
+    const verified = c.verify >= 100;
     const under = o && o.verifiedTag
-      ? (c.verify >= 100 ? '<span class="tc-ring-v">' + I('shield-check', 13) + 'Đã xác minh</span>' : '')
+      ? (verified ? (size === 'sm' ? '<span class="tc-ring-vb" aria-label="Đã xác minh">' + I('shield-check', 11) + '</span>' : '<span class="tc-ring-v">' + I('shield-check', 13) + 'Đã xác minh</span>') : '')
       : '<span class="tc-ring-s' + (s >= 90 ? ' is-high' : '') + '"><b>' + s + '</b><span>uy tín</span></span>';
-    return '<span class="tc-ring tc-ring-' + (size || 'lg') + '"' + (o && o.verifiedTag ? '' : ' title="Điểm uy tín ' + s + ' = trung bình của đánh giá NTD, mức xác thực, tỉ lệ hoàn thành đơn"') + '>' +
+    return '<span class="tc-ring tc-ring-' + (size || 'lg') + '" title="' + (o && o.verifiedTag && verified ? 'Đã xác minh. ' : '') + 'Điểm uy tín ' + s + ' = trung bình của đánh giá NTD, mức xác thực, tỉ lệ hoàn thành đơn">' +
       '<svg viewBox="0 0 100 100" aria-hidden="true">' + arcs + '</svg>' + TH.photo(c.name, 'lg') + under + '</span>';
   };
 
@@ -52,18 +55,17 @@
       return '<span class="tc-tip" tabindex="0" data-tip="' + esc(tip[i]) + '" aria-label="' + esc(tip[i]) + '"><i style="background:' + SIG[i][1] + '"></i>' + x + '</span>';
     }).join('') + '</div>';
   };
-  TH.trustLegend = function () {
-    return '<div class="tc-legend">' + SIG.map(function (s) { return '<span><i style="background:' + s[1] + '"></i>' + s[0] + '</span>'; }).join('') + '</div>';
-  };
 
-  /* o: { display (name shown), lock, ring, verifiedTag (see trustRing), foot (html under the dots), actions (html) } */
+  /* Green "đang hoạt động" dot placed after a candidate's name (nothing when inactive). */
+  TH.onlineDot = function (c) { return c.active ? '<span class="tc-online" title="Đang hoạt động" aria-label="Đang hoạt động"></span>' : ''; };
+
+  /* o: { display (name shown), lock, ring, foot (html under the dots), actions (html) } */
   TH.playerCard = function (c, o) {
     const opt = o || {};
     const meta = [c.city, c.level, c.years ? c.years + ' năm' : ''].filter(Boolean);
     return '<article class="tc-card tc-player">' +
-      '<div class="tc-vis">' + TH.trustRing(c, opt.ring || 'lg', { verifiedTag: opt.verifiedTag }) + '</div>' +
-      '<div class="tc-body"><div class="tc-name"><b>' + esc(opt.display || c.name) + '</b>' +
-        (c.active ? '<span class="tc-online" title="Đang hoạt động" aria-label="Đang hoạt động"></span>' : '') +
+      '<div class="tc-vis">' + TH.trustRing(c, opt.ring || 'lg', { verifiedTag: true }) + '</div>' +
+      '<div class="tc-body"><div class="tc-name"><b>' + esc(opt.display || c.name) + '</b>' + TH.onlineDot(c) +
         (opt.lock ? '<span class="tc-lock" title="Ẩn họ tên đầy đủ, số điện thoại, email, CV">' + I('lock', 13) + '</span>' : '') + '</div>' +
         '<div class="tc-role">' + esc(c.role) + '</div>' +
         (c.bio ? '<p class="tc-bio" title="' + esc(c.bio) + '">' + esc(c.bio) + '</p>' : '') +

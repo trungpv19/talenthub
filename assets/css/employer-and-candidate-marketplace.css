@@ -39,6 +39,7 @@
 .mk-boost:hover { background: var(--surface-2); }
 .mk-boost .grow { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .mk-boost .t { font-weight: 600; font-size: 14px; }
+.mk-boost-bio { font-size: 12.5px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mk-boost .tc-dots { justify-content: flex-start; width: auto; margin-top: 2px; padding-top: 0; border-top: 0; }
 .mk-boost .d, .mk-boost .s { font-size: 12.5px; color: var(--fg-3); }
 .mk-qc { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }

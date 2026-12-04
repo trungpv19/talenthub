@@ -24,7 +24,7 @@
     return '<div data-tabs><div class="tabs ph-tabs" role="tablist">' + list.map(function (g, i) {
       return '<button class="tab' + (i ? '' : ' is-active') + '" data-tab="ind-' + i + '" role="tab">' + g.name + '</button>';
     }).join('') + '</div>' + list.map(function (g, i) {
-      const cards = g.people.slice(0, 3).map(function (p) { return TH.playerCard(p, { actions: VIEW, verifiedTag: true }); }); /* 3 + "Xem thêm" = one row of 4 */
+      const cards = g.people.slice(0, 3).map(function (p) { return TH.playerCard(p, { actions: VIEW }); }); /* 3 + "Xem thêm" = one row of 4 */
       cards.push('<a class="tc-card tc-player tc-more" target="_blank" rel="noopener" href="' + TH.pageHref('employer', 'e-search') + '"><span class="tc-more-c">+' + (g.more + g.people.length - 3) + '</span><b>Xem thêm</b><span class="tc-foot">ứng viên ngành ' + g.name + '</span></a>');
       return '<div data-panel="ind-' + i + '"' + (i ? ' hidden' : '') + '>' + board(cards, 4) + '</div>';
     }).join('') + '</div>';
@@ -33,7 +33,7 @@
   function rated(list) {
     const sorted = list.slice().sort(function (a, b) { return b.ratings - a.ratings; });
     const cards = sorted.slice(0, 4).map(function (p) {
-      return TH.playerCard(p, { actions: VIEW, verifiedTag: true, foot: '<span class="tc-foot"><b>' + nf.format(p.ratings) + '</b> đánh giá từ NTD</span>' });
+      return TH.playerCard(p, { actions: VIEW, foot: '<span class="tc-foot"><b>' + nf.format(p.ratings) + '</b> đánh giá từ NTD</span>' });
     });
     return board(cards, 4);
   }

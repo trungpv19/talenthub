@@ -24,8 +24,10 @@
     m.querySelector('.modal').innerHTML =
       '<div class="mk-modal-h">' + TH.brandLogo(j.company, 'lg') + '<div class="grow"><h2 id="job-modal-t">' + esc(j.title) + '</h2><div class="soft small">' + esc(j.company) + ' · ' + esc(j.location) + '</div></div>' +
         '<button class="icon-btn" data-close aria-label="Đóng">' + I('x', 18) + '</button></div>' +
-      '<div class="mk-modal-b stack" style="--gap:16px"><div class="mk-facts"><div><span class="hint">Mức lương</span><b>' + esc(j.salary) + '</b></div><div><span class="hint">Thời hạn</span><b>' + esc(j.term) + '</b></div>' +
-        '<div><span class="hint">Ca làm</span><b>' + esc(j.shift) + '</b></div><div><span class="hint">Hạn nộp</span><b>' + esc(j.deadline) + '</b></div></div>' +
+      '<div class="mk-modal-b stack" style="--gap:16px"><div class="mk-facts">' + [
+          ['Loại công việc', j.kind], ['Thời gian làm việc', j.hours], ['Trình độ', j.tier], ['Mức lương', j.salary],
+          ['Thời hạn', j.term], ['Ca làm', j.shift], ['Hạn nộp', j.deadline], ['Số lượng tuyển', j.slots + ' người']
+        ].map(function (f) { return '<div><span class="hint">' + f[0] + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>' +
         '<p class="soft">' + esc(j.summary) + '</p>' + list('Công việc', j.resp) + list('Yêu cầu', j.reqs) + list('Quyền lợi', j.perks) + '</div>' +
       '<div class="card-f"><button class="btn" data-toast="Đã lưu việc">Lưu</button><button class="btn btn-primary" data-close data-toast="Đã ứng tuyển bằng hồ sơ TopCV Flex của bạn">Ứng tuyển bằng hồ sơ</button></div>';
     m.hidden = false;

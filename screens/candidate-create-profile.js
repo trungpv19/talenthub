@@ -31,7 +31,7 @@
               '<div class="mk-avatar-row">' + TH.photo(ME.name, 'lg') + '<button class="btn btn-sm" data-toast="Bản mẫu chưa tải ảnh lên">Đổi ảnh</button></div>' +
               field('Họ và tên', '<input class="input" value="' + ME.name + '">') + field('Vị trí mong muốn', '<input class="input" value="' + ME.role + '">') +
               field('Nhóm ngành', '<select class="select">' + opts(D.fields, ME.field) + '</select>') + field('Địa điểm', '<select class="select">' + opts(D.cities, ME.city) + '</select>') +
-              field('Cấp bậc', '<select class="select">' + opts(D.levels, ME.level) + '</select>') + field('Hình thức mong muốn', '<select class="select"><option>Thời vụ / ngắn hạn</option><option>Theo giờ</option><option>Theo dự án</option></select>') +
+              field('Cấp bậc', '<select class="select">' + opts(D.levels, ME.level) + '</select>') + field('Loại công việc mong muốn', '<select class="select">' + opts(D.jobKinds, 'Thời vụ') + '</select>') +
               field('Giới thiệu ngắn', '<textarea class="textarea">3 năm chạy quảng cáo và nội dung cho chuỗi bán lẻ. Muốn nhận dự án ngắn hạn 1–3 tháng.</textarea>', true) +
               field('Kỹ năng', '<input class="input" value="Meta Ads, Content, Canva">', true) + '</div>') +
 

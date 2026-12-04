@@ -58,6 +58,7 @@
     'Hà Minh Tâm': ['Tuyển dụng số lượng lớn cho bán lẻ và F&B mùa cao điểm.', false],
     'Lưu Thị Yến': ['Hành chính văn phòng, nhận thay thế ngắn hạn và hỗ trợ sự kiện nội bộ.', false]
   };
+  TH.data.profiles = PROFILE; /* also read by sample-marketplace-data.js, so a person has the same bio on every page */
   function p(name, role, rate, ratings, verify, done, orders) {
     const pr = PROFILE[name] || [];
     return { name: name, role: role, rate: rate, ratings: ratings, verify: verify, done: done, orders: orders, bio: pr[0], active: !!pr[1] };

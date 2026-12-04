@@ -122,6 +122,14 @@
      kind: 'Bán thời gian' → time is the shift; 'Thời vụ' → number of weeks/months; 'Theo dự án' → hours per week; 'Theo sản phẩm' → deliverables.
      tier: from level ('Mới đi làm' → Chưa kinh nghiệm, Senior → Chuyên gia, others → Có kinh nghiệm) unless set here. */
   const PT = 'Bán thời gian', SEA = 'Thời vụ', PRJ = 'Theo dự án', OUT = 'Theo sản phẩm';
+  /* Shared lists (job search filters, e-post form). kindTime: what "thời gian làm việc" means for each kind + an example. */
+  TH.data.jobKinds = [PT, SEA, PRJ, OUT];
+  TH.data.jobTiers = ['Chưa kinh nghiệm', 'Có kinh nghiệm', 'Chuyên gia', 'C-level'];
+  TH.data.kindTime = {};
+  TH.data.kindTime[PT] = ['Ca làm việc', 'Ca 18:00–22:00'];
+  TH.data.kindTime[SEA] = ['Thời gian (tuần/tháng)', '2 tháng'];
+  TH.data.kindTime[PRJ] = ['Số giờ mỗi tuần', '20 giờ/tuần'];
+  TH.data.kindTime[OUT] = ['Khối lượng sản phẩm', '20 bài trong 6 tuần'];
   const WORK = {
     'jb-cs': [PT, 'Ca 18:00–22:00'], 'jb-sales': [SEA, '6 tháng'], 'jb-wh': [SEA, '3 tháng'], 'jb-mkt': [SEA, '4 tháng'], 'jb-admin': [PT, 'Ca 08:00–12:00'],
     'jb-tele': [PT, 'Tự chọn ca'], 'jb-fe': [PRJ, '40 giờ/tuần'], 'jb-acc': [SEA, '6 tháng'], 'jb-design': [PRJ, '≈ 12 giờ/tuần'], 'jb-lead': [SEA, '3 tháng'],
