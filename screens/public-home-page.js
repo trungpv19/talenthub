@@ -69,7 +69,7 @@
       col('Dành cho ứng viên', [['Tìm việc ngắn hạn', 'candidate', 'c-jobs'], ['Tạo hồ sơ miễn phí', 'candidate', 'c-profile'], ['Chuyên trang Premium', 'candidate', 'c-landing']]) +
       col('Dành cho nhà tuyển dụng', [['Đăng yêu cầu tuyển', 'employer', 'e-post'], ['Tìm chuyên gia xác minh', 'employer', 'e-search']]) +
       '<div><b>Hỗ trợ &amp; Pháp lý</b><a data-toast="Bản mẫu chưa có trang này">Điều khoản sử dụng</a><a data-toast="Bản mẫu chưa có trang này">Chính sách bảo mật</a></div>' +
-      '</div><p class="ph-credit">Ảnh đại diện minh hoạ: Personas by Draftbit (CC BY 4.0).</p></footer>';
+      '</div></footer>';
   }
 
   TH.register('p-home', {
