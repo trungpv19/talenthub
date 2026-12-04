@@ -114,6 +114,26 @@
     ['jb-recep', 'Lễ tân sự kiện cuối năm (theo buổi)', 'Vietlink Travel', 'Văn phòng', 'Mới đi làm', 'Tại văn phòng', 'Theo giờ', 'Theo giờ', '6 buổi trong tháng 12', 'Theo lịch sự kiện', '500.000 ₫/buổi', 3, 3, 'Hải Châu, Đà Nẵng', 'dn', 1, 6, '05/12/2026',
       'Đón khách và hướng dẫn chỗ ngồi tại 6 sự kiện cuối năm của đối tác.', 'Đón khách và kiểm tra danh sách|Hướng dẫn chỗ ngồi|Hỗ trợ ban tổ chức khi cần', 'Giao tiếp tiếng Anh cơ bản|Ngoại hình gọn gàng|Đúng giờ', 'Trả tiền sau mỗi buổi|Đồng phục được cấp|Ăn uống tại sự kiện'],
     ['jb-entry', 'Nhập liệu hồ sơ khách hàng (2 tuần)', 'GoShip Logistics', 'Văn phòng', 'Mới đi làm', 'Remote', 'Ngắn hạn', 'Dưới 1 tháng', '2 tuần · 07/12 – 20/12', 'Linh hoạt', '5–6 tr/tháng', 5, 6, 'Làm từ xa', 'remote', 0, 5, '05/12/2026',
-      'Nhập 4.000 hồ sơ khách hàng doanh nghiệp từ file scan vào hệ thống mới.', 'Nhập liệu theo mẫu có sẵn|Kiểm tra trùng lặp|Báo cáo tiến độ cuối ngày', 'Gõ phím nhanh, chính xác|Có máy tính riêng|Làm đủ 2 tuần', 'Làm từ xa|Trả tiền khi hoàn thành|Ưu tiên cho đợt sau']
+      'Nhập 4.000 hồ sơ khách hàng doanh nghiệp từ file scan vào hệ thống mới.', 'Nhập liệu theo mẫu có sẵn|Kiểm tra trùng lặp|Báo cáo tiến độ cuối ngày', 'Gõ phím nhanh, chính xác|Có máy tính riêng|Làm đủ 2 tuần', 'Làm từ xa|Trả tiền khi hoàn thành|Ưu tiên cho đợt sau'],
+    ['jb-cfo', 'Fractional CFO – chuẩn bị gọi vốn vòng A (3 tháng)', 'FinNova', 'Tài chính', 'Senior', 'Remote', 'Ngắn hạn', '1–3 tháng', '3 tháng · 05/01 – 05/04', 'Linh hoạt', '45–60 tr/tháng', 45, 60, 'Làm từ xa', 'remote', 1, 1, '22/12/2026',
+      'Dựng mô hình tài chính, chuẩn bị data room và cùng CEO làm việc với quỹ trong vòng gọi vốn A.', 'Dựng mô hình tài chính 3 năm|Chuẩn bị data room cho quỹ|Tham gia buổi gặp nhà đầu tư cùng CEO', '8+ năm tài chính doanh nghiệp|Từng làm CFO hoặc tham gia gọi vốn|Đọc hiểu term sheet', 'Làm từ xa hoàn toàn|Thưởng khi đóng vòng|Có thể gia hạn sau gọi vốn']
   ].map(j));
+  /* What the job card shows (home review 2026-12-04): kind of work, the working time that fits that kind, and the level of the person.
+     kind: 'Bán thời gian' → time is the shift; 'Thời vụ' → number of weeks/months; 'Theo dự án' → hours per week; 'Theo sản phẩm' → deliverables.
+     tier: from level ('Mới đi làm' → Chưa kinh nghiệm, Senior → Chuyên gia, others → Có kinh nghiệm) unless set here. */
+  const PT = 'Bán thời gian', SEA = 'Thời vụ', PRJ = 'Theo dự án', OUT = 'Theo sản phẩm';
+  const WORK = {
+    'jb-cs': [PT, 'Ca 18:00–22:00'], 'jb-sales': [SEA, '6 tháng'], 'jb-wh': [SEA, '3 tháng'], 'jb-mkt': [SEA, '4 tháng'], 'jb-admin': [PT, 'Ca 08:00–12:00'],
+    'jb-tele': [PT, 'Tự chọn ca'], 'jb-fe': [PRJ, '40 giờ/tuần'], 'jb-acc': [SEA, '6 tháng'], 'jb-design': [PRJ, '≈ 12 giờ/tuần'], 'jb-lead': [SEA, '3 tháng'],
+    'jb-data': [PRJ, '≈ 20 giờ/tuần'], 'jb-ops': [PRJ, '40 giờ/tuần'], 'jb-social': [SEA, '3 tháng'], 'jb-seo': [OUT, '20 bài trong 6 tuần'], 'jb-kol': [SEA, '4 tuần'],
+    'jb-live': [PT, 'Ca 19:00–22:00'], 'jb-ads': [PRJ, '≈ 20 giờ/tuần'], 'jb-event': [SEA, '2 tháng'], 'jb-mkt-data': [PRJ, '≈ 15 giờ/tuần'], 'jb-pg': [SEA, '6 tuần'],
+    'jb-bd': [SEA, '5 tháng'], 'jb-cs-en': [PT, 'Ca sáng hoặc chiều'], 'jb-ecom-cs': [SEA, '3 tuần'], 'jb-be': [PRJ, '40 giờ/tuần'], 'jb-qa': [PRJ, '40 giờ/tuần'],
+    'jb-wp': [PRJ, '≈ 10 giờ/tuần'], 'jb-tax': [SEA, '3 tháng'], 'jb-ship': [PT, 'Ca 17:00–23:00'], 'jb-motion': [OUT, '8 video trong 4 tuần'], 'jb-ui': [PRJ, '40 giờ/tuần'],
+    'jb-recep': [PT, '6 buổi trong tháng 12'], 'jb-entry': [SEA, '2 tuần'], 'jb-cfo': [PRJ, '≈ 16 giờ/tuần', 'C-level']
+  };
+  const TIER = { 'Mới đi làm': 'Chưa kinh nghiệm', Senior: 'Chuyên gia' };
+  TH.data.jobs.forEach(function (job) {
+    const w = WORK[job.id] || [job.form === 'Theo giờ' ? PRJ : SEA, job.term.split(' · ')[0]];
+    job.kind = w[0]; job.hours = w[1]; job.tier = w[2] || TIER[job.level] || 'Có kinh nghiệm';
+  });
 })();

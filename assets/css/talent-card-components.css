@@ -36,6 +36,7 @@
 .tc-ring-s { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: 99px; background: var(--fg); color: #CBD5E1; font-size: 11px; white-space: nowrap; box-shadow: 0 0 0 3px var(--surface); }
 .tc-ring-s b { color: #fff; font-size: 15px; font-variant-numeric: tabular-nums; }
 .tc-ring-s.is-high { background: var(--accent-text); color: #D1F5DF; }
+.tc-ring-v { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-text); font-size: 11.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 0 0 1px #BFE8CF, 0 0 0 4px var(--surface); }
 .tc-ring-sm .tc-ring-s { bottom: -8px; padding: 1px 6px; } .tc-ring-sm .tc-ring-s b { font-size: 11.5px; } .tc-ring-sm .tc-ring-s span { display: none; }
 
 /* Player card (candidate) */
@@ -45,8 +46,16 @@
 .tc-name { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; }
 .tc-lock { display: inline-flex; color: var(--fg-3); }
 .tc-role { font-weight: 500; color: var(--fg-2); font-size: 13.5px; }
+.tc-online { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px #BFE8CF; flex: none; }
+/* Self-introduction: two lines, then "…"; the min-height keeps cards in a row level when one bio is shorter. */
+.tc-bio { margin: 0; font-size: 12.5px; line-height: 1.5; min-height: 3em; color: var(--fg-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tc-player .tc-meta, .tc-player .tags { justify-content: center; }
-.tc-dots { display: flex; justify-content: center; gap: 12px; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--line); width: 100%; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tc-dots { position: relative; display: flex; justify-content: center; gap: 12px; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--line); width: 100%; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Tooltip for each value. Anchored to the whole dots row (spans are not positioned) so it always fits inside the card. */
+.tc-tip { cursor: help; border-radius: 6px; }
+.tc-tip::after { content: attr(data-tip); position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); padding: 7px 10px; border-radius: 8px; background: var(--fg); color: #fff; font-size: 12px; font-weight: 500; line-height: 1.45; text-align: center; white-space: normal;
+  opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s var(--ease), transform .15s var(--ease), visibility .15s; pointer-events: none; z-index: 2; }
+.tc-tip:hover::after, .tc-tip:focus-visible::after { opacity: 1; visibility: visible; transform: none; }
 .tc-foot { font-size: 12.5px; color: var(--fg-3); }
 .tc-foot b { color: var(--fg); }
 .tc-actions { display: flex; gap: 8px; width: 100%; margin-top: auto; padding-top: 14px; }
@@ -63,6 +72,9 @@
 .tc-job-h .d { font-size: 12.5px; color: var(--fg-3); }
 .tc-job:hover .t { color: var(--accent-text); }
 .tc-job-s { font-weight: 600; font-size: 13.5px; color: var(--accent-text); }
+.tc-job-k { display: flex; flex-wrap: wrap; gap: 6px; }
+.tc-job-k > span { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--sunken); font-size: 12px; color: var(--fg-2); white-space: nowrap; }
+.tc-job-k .ic { color: var(--fg-3); flex: none; }
 .tc-job-sum { font-size: 13px; line-height: 1.55; color: var(--fg-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tc-job-f { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
 .tc-job-stat { flex: none; text-align: right; font-size: 12px; color: var(--fg-3); }

@@ -18,7 +18,7 @@
 
       return '<section class="card ph-site-h" style="--h:' + TH.brandHue(c.name) + '"><div class="ph-cover"></div><div class="ph-site-id">' + TH.brandLogo(c.name, 'lg') +
           '<div class="grow"><h1>' + esc(c.name) + '</h1><div class="soft">' + esc(c.industry) + ' · ' + esc(c.size) + ' · ' + esc(c.hq) + '</div>' +
-          '<div class="ph-co-stats"><span><b>' + c.open + '</b> việc đang tuyển</span><span><b>' + nf.format(c.followers) + '</b> theo dõi</span><span>Hạng <b>#' + rank + '</b> tuần này</span></div></div>' +
+          '<div class="ph-co-stats"><span><b>' + c.open + '</b> việc đang tuyển</span><span><b>' + nf.format(c.followers) + '</b> theo dõi</span><span><b>' + nf.format(c.completed) + '</b> việc đã hoàn thành</span><span>Hạng <b>#' + rank + '</b> tuần này</span></div></div>' +
           '<div class="row ph-site-a">' + TH.followBtn('') + '<button class="btn" data-toast="Đã sao chép liên kết trang tuyển dụng">Chia sẻ</button></div></div></section>' +
 
         '<div class="grid g-main ph-site">' +

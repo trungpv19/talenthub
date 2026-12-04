@@ -1,9 +1,11 @@
 /* Shared card components used on every page (home, employer, candidate) so they look the same everywhere:
    - TH.trustRing(person, size): 3-arc ring around the avatar, one arc per trust signal
      (one green family: deep = employer rating, brand green = verification %, light = order completion %), score pill below.
-   - TH.playerCard(person, opts): candidate card (ring, name, role, meta, tags, signal dots, actions).
-   - TH.jobCard(job, opts): job card in the same card shell (logo, title, salary, 2-line summary, meta, optional stat).
-   person needs: name, role, rate (/5), ratings, verify (%), done (%); optional city, level, years, skills.
+   - TH.playerCard(person, opts): candidate card (ring, name + active dot, role, 2-line bio, meta, tags, signal dots, actions).
+     Signal dots explain themselves in a tooltip on hover/focus, so pages need no colour legend.
+   - TH.jobCard(job, opts): job card in the same card shell (logo, title, salary, kind · working time · level, 2-line summary, meta, optional stat).
+   person needs: name, role, rate (/5), ratings, verify (%), done (%); optional city, level, years, skills, bio, active.
+   job needs the sample-job-board-data.js fields plus kind, hours, tier.
    Styles: assets/css/talent-card-components.css. Needs TH.photo / TH.brandLogo from public-visual-helpers.js. */
 (function () {
   const TH = window.TH, I = TH.icon, esc = TH.esc;
@@ -15,17 +17,20 @@
   /* Trust score 0–100: plain average of the three signals. */
   TH.trustScore = function (c) { return Math.round((c.rate / 5 * 100 + c.verify + c.done) / 3); };
 
-  /* size: 'sm' (56) | 'md' (96) | 'lg' (116, default) | 'xl' (168) */
-  TH.trustRing = function (c, size) {
+  /* size: 'sm' (56) | 'md' (96) | 'lg' (116, default) | 'xl' (168).
+     o.verifiedTag: show "Đã xác minh" under the avatar (only when verification is 100%) instead of the score pill. */
+  TH.trustRing = function (c, size, o) {
     const arcs = [c.rate / 5 * 100, c.verify, c.done].map(function (p, i) {
       const rot = 'rotate(' + (-90 + i * 120 + (GAP / C) * 180) + ' 50 50)';
       return '<circle class="tc-ring-track" cx="50" cy="50" r="' + R + '" stroke-dasharray="' + SEG.toFixed(1) + ' ' + C.toFixed(1) + '" transform="' + rot + '"/>' +
         '<circle class="tc-ring-fill" cx="50" cy="50" r="' + R + '" style="stroke:' + SIG[i][1] + '" stroke-dasharray="' + (SEG * p / 100).toFixed(1) + ' ' + C.toFixed(1) + '" transform="' + rot + '"/>';
     }).join('');
     const s = TH.trustScore(c);
-    return '<span class="tc-ring tc-ring-' + (size || 'lg') + '" title="Điểm uy tín ' + s + ' = trung bình của đánh giá NTD, mức xác thực, tỉ lệ hoàn thành đơn">' +
-      '<svg viewBox="0 0 100 100" aria-hidden="true">' + arcs + '</svg>' + TH.photo(c.name, 'lg') +
-      '<span class="tc-ring-s' + (s >= 90 ? ' is-high' : '') + '"><b>' + s + '</b><span>uy tín</span></span></span>';
+    const under = o && o.verifiedTag
+      ? (c.verify >= 100 ? '<span class="tc-ring-v">' + I('shield-check', 13) + 'Đã xác minh</span>' : '')
+      : '<span class="tc-ring-s' + (s >= 90 ? ' is-high' : '') + '"><b>' + s + '</b><span>uy tín</span></span>';
+    return '<span class="tc-ring tc-ring-' + (size || 'lg') + '"' + (o && o.verifiedTag ? '' : ' title="Điểm uy tín ' + s + ' = trung bình của đánh giá NTD, mức xác thực, tỉ lệ hoàn thành đơn"') + '>' +
+      '<svg viewBox="0 0 100 100" aria-hidden="true">' + arcs + '</svg>' + TH.photo(c.name, 'lg') + under + '</span>';
   };
 
   /* Three labelled bars, same colours as the ring. */
@@ -35,22 +40,33 @@
       return '<div class="tc-break-r"><span class="k">' + SIG[i][0] + '</span><span class="tc-bar"><span style="width:' + r[1] + '%;background:' + SIG[i][1] + '"></span></span><span class="v">' + r[0] + '</span></div>';
     }).join('') + '</div>';
   };
+  /* Each value carries its own explanation (tooltip on hover or keyboard focus) instead of a legend above the cards. */
   TH.signalDots = function (c) {
     const v = [num(c.rate) + '★', c.verify + '%', c.done + '%'];
-    return '<div class="tc-dots">' + v.map(function (x, i) { return '<span title="' + SIG[i][0] + '"><i style="background:' + SIG[i][1] + '"></i>' + x + '</span>'; }).join('') + '</div>';
+    const tip = [
+      SIG[0][0] + ': ' + num(c.rate) + '/5 từ ' + c.ratings + ' đánh giá',
+      SIG[1][0] + ': ' + c.verify + '% thông tin đã xác minh (danh tính, liên hệ, bằng cấp)',
+      SIG[2][0] + ': ' + c.done + '% đơn hoàn thành' + (c.orders ? ' trên ' + c.orders + ' đơn' : '')
+    ];
+    return '<div class="tc-dots">' + v.map(function (x, i) {
+      return '<span class="tc-tip" tabindex="0" data-tip="' + esc(tip[i]) + '" aria-label="' + esc(tip[i]) + '"><i style="background:' + SIG[i][1] + '"></i>' + x + '</span>';
+    }).join('') + '</div>';
   };
   TH.trustLegend = function () {
     return '<div class="tc-legend">' + SIG.map(function (s) { return '<span><i style="background:' + s[1] + '"></i>' + s[0] + '</span>'; }).join('') + '</div>';
   };
 
-  /* o: { display (name shown), lock, ring, foot (html under the dots), actions (html) } */
+  /* o: { display (name shown), lock, ring, verifiedTag (see trustRing), foot (html under the dots), actions (html) } */
   TH.playerCard = function (c, o) {
     const opt = o || {};
     const meta = [c.city, c.level, c.years ? c.years + ' năm' : ''].filter(Boolean);
     return '<article class="tc-card tc-player">' +
-      '<div class="tc-vis">' + TH.trustRing(c, opt.ring || 'lg') + '</div>' +
-      '<div class="tc-body"><div class="tc-name"><b>' + esc(opt.display || c.name) + '</b>' + (opt.lock ? '<span class="tc-lock" title="Ẩn họ tên đầy đủ, số điện thoại, email, CV">' + I('lock', 13) + '</span>' : '') + '</div>' +
+      '<div class="tc-vis">' + TH.trustRing(c, opt.ring || 'lg', { verifiedTag: opt.verifiedTag }) + '</div>' +
+      '<div class="tc-body"><div class="tc-name"><b>' + esc(opt.display || c.name) + '</b>' +
+        (c.active ? '<span class="tc-online" title="Đang hoạt động" aria-label="Đang hoạt động"></span>' : '') +
+        (opt.lock ? '<span class="tc-lock" title="Ẩn họ tên đầy đủ, số điện thoại, email, CV">' + I('lock', 13) + '</span>' : '') + '</div>' +
         '<div class="tc-role">' + esc(c.role) + '</div>' +
+        (c.bio ? '<p class="tc-bio" title="' + esc(c.bio) + '">' + esc(c.bio) + '</p>' : '') +
         (meta.length ? '<div class="tc-meta">' + meta.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' : '') +
         (c.skills ? TH.tags(c.skills.slice(0, 2)) : '') + TH.signalDots(c) + (opt.foot || '') + '</div>' +
       (opt.actions ? '<div class="tc-actions">' + opt.actions + '</div>' : '') + '</article>';
@@ -65,8 +81,12 @@
       '<span class="tc-job-h">' + TH.brandLogo(j.company, 'lg') + '<span class="grow"><span class="t">' + esc(j.title) + '</span><span class="d">' + esc(j.company) + '</span></span>' +
         '</span>' +
       '<span class="tc-job-s">' + esc(j.salary) + '</span>' +
+      (j.kind ? '<span class="tc-job-k">' +
+        '<span title="Loại công việc">' + I('briefcase', 13) + esc(j.kind) + '</span>' +
+        '<span title="Thời gian làm việc">' + I('clock', 13) + esc(j.hours) + '</span>' +
+        '<span title="Trình độ">' + I('award', 13) + esc(j.tier) + '</span></span>' : '') +
       (j.summary ? '<span class="tc-job-sum">' + esc(j.summary) + '</span>' : '') +
-      '<span class="tc-job-f"><span class="tc-meta"><span>' + esc(j.dept) + '</span><span>' + esc(j.location) + '</span><span>' + esc(j.term.split(' · ')[0]) + '</span></span>' +
+      '<span class="tc-job-f"><span class="tc-meta"><span>' + esc(j.dept) + '</span><span>' + esc(j.location) + '</span>' + (j.kind ? '' : '<span>' + esc(j.term.split(' · ')[0]) + '</span>') + '</span>' +
         (opt.stat ? '<span class="tc-job-stat">' + opt.stat + '</span>' : '') + '</span>' + (opt.href ? '</a>' : '</button>');
   };
 })();

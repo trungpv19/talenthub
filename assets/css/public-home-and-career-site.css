@@ -18,9 +18,6 @@ a.text-btn { text-decoration: none; }
 .ph-entry::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--accent); }
 .ph-entry h2 { font-size: 22px; letter-spacing: -.02em; }
 .ph-entry .eyebrow { margin: 0; }
-.ph-entry-list { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-.ph-entry-list li { display: flex; gap: 8px; align-items: flex-start; }
-.ph-entry-list .ic { color: var(--accent-text); margin-top: 2px; }
 .ph-entry-cta { margin-top: auto; padding-top: 10px; }
 
 /* Company logo (neutral tile, same for every company so cards stay calm) + illustrated avatar */
@@ -52,6 +49,10 @@ a.text-btn { text-decoration: none; }
 .ph-co-id .d { font-size: 12.5px; color: var(--fg-3); }
 .ph-co-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--fg-2); }
 .ph-co-stats b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Home company card: three equal columns (number above its label) so every card in the ranking wraps the same way. */
+.ph-co .ph-co-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 12.5px; line-height: 1.35; }
+.ph-co .ph-co-stats span { display: flex; flex-direction: column; gap: 2px; }
+.ph-co .ph-co-stats b { font-size: 17px; }
 .ph-co-f { --gap: 8px; margin-top: auto; }
 .ph-follow .on, .ph-follow.is-on .off { display: none; }
 .ph-follow.is-on .on { display: inline; }
