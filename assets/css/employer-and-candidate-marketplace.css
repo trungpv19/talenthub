@@ -14,6 +14,17 @@
 .mk-searchbar .input-group { flex: 1 1 260px; }
 .mk-searchbar .select { width: auto; flex: 0 1 170px; }
 .mk-list-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--fg-2); }
+.mk-jobs .mk-list-h [data-count] { font-size: 16px; font-weight: 600; color: var(--fg); }
+/* Job search banner holds the search bar; pager under the results */
+.mk-banner.is-search .mk-banner-in { flex-direction: column; align-items: stretch; gap: 16px; }
+.mk-bsearch { margin-top: 0; padding-left: 8px; }
+.mk-bq { flex: 1; min-width: 0; height: 40px; border: 0; background: transparent; padding: 0 12px; } /* suggestion popup anchors here */
+.mk-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mk-pages { display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.mk-page { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 12px; font-weight: 600; }
+.mk-page:hover { border-color: var(--accent-text); }
+.mk-page.is-active { background: var(--grad); border-color: transparent; color: #fff; }
+.mk-gap { padding: 0 4px; color: var(--fg-2); }
 .mk-list-h b { color: var(--fg); }
 .mk-sort { width: auto; height: 34px; }
 
@@ -148,21 +159,24 @@ body:has(.mk-banner), body:has(.mk-featured) { overflow-x: clip; } /* banner and
 .mk-featured .ph-section-h h2 { font-size: 22px; line-height: 30px; }
 
 /* Job list with filters on the left (cards: talent-card-components.css) */
-.mk-jobs { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: start; }
+.mk-jobs { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
 .mk-jobs > .mk-side { order: -1; }
-.mk-filters { padding: 6px 16px 10px; }
-.mk-filters-h { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.mk-filters-h h2 { font-size: 15px; }
-.mk-fgroup { border-bottom: 1px solid var(--line); padding: 4px 0 10px; }
-.mk-fgroup:last-child { border-bottom: 0; }
-.mk-fgroup summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-weight: 600; font-size: 13.5px; }
-.mk-fgroup summary::-webkit-details-marker { display: none; }
-.mk-fgroup[open] summary .ic { transform: rotate(180deg); }
-.mk-check { align-items: center; }
-.mk-check input { margin: 0; }
+.mk-filters { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.mk-filters-h { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.mk-filters-h h2 { font-size: 16px; line-height: 24px; }
+/* Filter groups are always open (Stitch): a title, then checkbox rows with job counts */
+.mk-fgroup { border: 0; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mk-filters-h + .mk-fgroup { border-top: 0; padding-top: 0; }
+.mk-fgroup legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--fg); }
+.mk-fgroup legend + * { clear: both; }
+.mk-check { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 13px; color: var(--fg); cursor: pointer; }
+.mk-check input { margin: 0; width: 16px; height: 16px; accent-color: var(--accent-text); }
+.mk-check .grow { flex: 1; min-width: 0; }
+.mk-n { font-size: 12px; font-weight: 600; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.mk-check:has(input:checked) .mk-n { color: var(--accent-text); }
 .mk-filter-toggle, .mk-filter-close, .mk-scrim { display: none; }
 /* Filter column stays pinned on the left; long filter lists scroll inside the panel, not with the page */
-.mk-jobs > .mk-side { position: sticky; top: calc(var(--proto-h) + 16px); max-height: calc(100vh - var(--proto-h) - 32px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; border-radius: var(--r-lg); }
+.mk-jobs > .mk-side { position: static; } /* the filter panel runs its full length, like the Stitch design (no inner scroll) */
 
 /* Job modal */
 .mk-modal { width: min(640px, 100%); }
