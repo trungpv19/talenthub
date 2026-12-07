@@ -18,7 +18,7 @@
   TH.href = function (screenId) {
     const s = TH.screens[screenId];
     const page = s ? TH.pageOf(s.portal) : 'hub';
-    const base = (TH.pageLinks && TH.pageLinks[page]) || (TH.pages[page] ? TH.pages[page].file : 'index.html');
+    const base = (TH.pageLinks && TH.pageLinks[page]) || (TH.pages[page] ? TH.pages[page].file : 'tong-quan.html');
     return base + '#' + screenId;
   };
   /* Link to a screen (optionally "id/arg") on a named page, without needing that page's screens loaded. */
