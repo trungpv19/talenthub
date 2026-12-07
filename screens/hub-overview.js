@@ -58,7 +58,7 @@
     title: 'Tổng quan bản mẫu',
     desc: 'Định vị, luồng giá trị và mục lục màn hình.',
     render: function () {
-      /* Animated use-case flows: flows.html on the Worker (built from docs/), the claude.ai artifact elsewhere */
+      /* Animated use-case flows: flows.html on the Worker (built from docs/), TH.pageLinks may override it */
       const flowsHref = (TH.pageLinks && TH.pageLinks.flows) || 'flows.html';
       const deckHref = (TH.pageLinks && TH.pageLinks.deck) || 'trinh-bay.html';
       const total = TH.order.filter(function (k) { return TH.screens[k].portal !== 'hub'; }).length;

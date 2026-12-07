@@ -1,5 +1,5 @@
 /* Shared team notes for the presentation page on the Worker domain (talenthub.<account>.workers.dev).
-   Loaded by docs/project-presentation-deck.html only where claude.ai comments are unavailable.
+   Loaded by docs/project-presentation-deck.html on the Worker domain and local preview.
    - "Ghi chú" button: with text selected it notes that text; otherwise the next click picks any element.
    - Numbered pins mark open notes on the page; "Danh sách" opens the list for the whole team.
    Notes are stored by /api/notes (worker/talenthub-worker-with-notes-api.js). Values from other people are

@@ -5,7 +5,6 @@
 <title>Trình bày dự án TopCV Flex</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Project presentation for TopCV Flex: 8 sections in a vertical menu, one slide-like part at a time.
    Outline and text follow the team's "Khung Website" sheet (v2); market numbers come from the report
@@ -224,17 +223,7 @@ h2,h3,.stat-v{font-weight:650}
 .note{background:linear-gradient(135deg,rgba(0,177,79,.17),rgba(255,255,255,.03));border:1px solid rgba(0,177,79,.24);color:#EAFFF2}.note b{color:#fff}
 .b-uv{background:var(--uv-soft);color:#93C5FD}.b-ph{color:var(--warn)}.b-hi{background:rgba(248,113,113,.15);color:#FCA5A5}
 .tbl th{background:rgba(255,255,255,.03)}
-/* Team notes anywhere: one floating "Ghi chú" button opens claude.ai's own comment composer on selected text,
-   or arms a pick mode where the next click anchors the note to whatever was clicked. Shown only where the
-   comments capability resolves (the claude.ai artifact view), never in present mode. */
 .ph-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.note-fab{position:fixed;right:20px;bottom:20px;z-index:45;display:none;height:44px;padding:0 18px;border-radius:999px;box-shadow:0 10px 28px -8px rgba(0,0,0,.6)}
-body.can-comment:not(.present) .note-fab{display:inline-flex}
-.note-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:45;display:none;padding:8px 14px;border-radius:10px;background:#080D0B;border:1px solid rgba(255,255,255,.15);color:#E2E8F0;font-size:13.5px}
-body.note-pick .note-tip{display:block}
-body.note-pick main{cursor:crosshair}
-body.note-pick main *:hover{outline:2px dashed var(--accent-text);outline-offset:2px}
-@media(max-width:640px){.note-fab{right:12px;bottom:12px}}
 /* Numbered main points (competitor traits): one green number per point so the three read as siblings */
 .pt-h{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .pt-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:18px;font-weight:700}
@@ -1142,35 +1131,8 @@ body.present.idle{cursor:none}
   }, { passive: true });
   fromHash();
 
-  /* Notes anywhere: on claude.ai through the shell's own comment composer; on the Worker domain through the
-     shared notes API (assets/js/presentation-notes-client.js), loaded only there */
-  (async () => {
-    const c = window.claude && window.claude.use ? await window.claude.use('comments').catch(() => null) : null;
-    if (!c) {
-      if (/\.workers\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.body.appendChild(Object.assign(document.createElement('script'), { src: 'assets/js/presentation-notes-client.js' }));
-      return;
-    }
-    const main = document.getElementById('main');
-    document.body.insertAdjacentHTML('beforeend', '<button class="btn btn-primary note-fab" type="button" title="Bôi đen chữ rồi bấm, hoặc bấm rồi chọn chỗ cần ghi chú"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Ghi chú</button><div class="note-tip" role="status">Bấm vào chỗ cần ghi chú · Esc để huỷ</div>');
-    const fab = document.querySelector('.note-fab');
-    document.body.classList.add('can-comment');
-    const stop = (err) => { if (['unavailable', 'not_granted', 'capability_disabled', 'capability_removed', 'forbidden'].includes(err && err.code)) document.body.classList.remove('can-comment', 'note-pick'); };
-    const open = (target) => c.openComposer(target).catch(stop);
-    const pick = (on) => document.body.classList.toggle('note-pick', on);
-    fab.addEventListener('mousedown', (e) => e.preventDefault()); /* keep the reader's text selection */
-    fab.addEventListener('click', () => {
-      const sel = getSelection();
-      if (sel && !sel.isCollapsed && main.contains(sel.anchorNode)) { open({ range: sel.getRangeAt(0) }); return; }
-      pick(!document.body.classList.contains('note-pick'));
-    });
-    /* Pick mode: the next click inside the deck anchors the note to that element instead of following a link */
-    document.addEventListener('click', (e) => {
-      if (!document.body.classList.contains('note-pick') || e.target.closest('.note-fab') || !main.contains(e.target)) return;
-      e.preventDefault(); e.stopPropagation(); pick(false);
-      open({ element: e.target });
-    }, true);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pick(false); });
-  })();
+  /* Shared team notes on the Worker domain (and local preview) through the notes API */
+  if (/\.workers\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.body.appendChild(Object.assign(document.createElement('script'), { src: 'assets/js/presentation-notes-client.js' }));
 })();
 </script>
 </html>
